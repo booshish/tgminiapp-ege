@@ -8,12 +8,12 @@ export const subscriptionTimezone = "Europe/Moscow" as const;
 /** Agreed product prices. They are not a checkout or a payment entitlement. */
 export const subscriptionPrices = {
   currency: "RUB",
-  monthly: { one: 199, upToThree: 299, eachAdditionalAboveThree: 200 },
+  monthly: { one: 500, three: 800, fourOrMore: 1000 },
   season: {
-    autumn: { 1: 1499, 3: 2299, 4: 3799, 5: 5299 },
-    january: { 1: 1099, 3: 1599, 4: 2699, 5: 3799 },
+    autumn: { 1: 500, 3: 800, 4: 1000, 5: 1000 },
+    january: { 1: 500, 3: 800, 4: 1000, 5: 1000 },
   },
-  summer: { 1: 199, 3: 299, 4: 399, 5: 499 },
+  summer: { 1: 500, 3: 800, 4: 1000, 5: 1000 },
   trial: { days: 7, slots: 3, cardRequired: false, autoRenew: false },
 } as const;
 
@@ -52,9 +52,9 @@ export const subscriptionSeasons: readonly ExamSeasonConfig[] = [2026, 2027].map
   verification: { status: "unverified", sourceUrls: [], checkedAt: null },
 }));
 
-/** Two selected subjects use the same up-to-three-slot product as three subjects. */
+/** Two subjects have no agreed price; never normalize them to a paid three-slot plan. */
 export function normalizeSlotCount(slots: number): number | null {
-  return Number.isSafeInteger(slots) && slots > 0 ? (slots === 2 ? 3 : slots) : null;
+  return Number.isSafeInteger(slots) && slots > 0 ? slots : null;
 }
 
 export function getSubscriptionPrice(
@@ -64,13 +64,13 @@ export function getSubscriptionPrice(
 ): number | null {
   if (!["monthly", "season", "summer"].includes(period)) return null;
   const capacity = normalizeSlotCount(slots);
-  if (capacity === null) return null;
+  if (capacity === null || capacity === 2) return null;
   if (period === "monthly") {
     const price = capacity === 1 ? subscriptionPrices.monthly.one :
-      subscriptionPrices.monthly.upToThree + (capacity - 3) * subscriptionPrices.monthly.eachAdditionalAboveThree;
+      capacity === 3 ? subscriptionPrices.monthly.three : subscriptionPrices.monthly.fourOrMore;
     return Number.isSafeInteger(price) && price > 0 ? price : null;
   }
   const prices: Readonly<Record<number, number>> = period === "season"
     ? subscriptionPrices.season[phase] : subscriptionPrices.summer;
-  return prices?.[capacity] ?? null;
+  return capacity >= 4 ? 1000 : prices?.[capacity] ?? null;
 }

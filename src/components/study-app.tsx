@@ -39,6 +39,7 @@ import { useDemoProgress } from "@/hooks/use-demo-progress";
 import { useStudyNavigation } from "@/hooks/use-study-navigation";
 import { useTaskPackages } from "@/hooks/use-task-packages";
 import { usePhoneLayout } from "@/hooks/use-phone-layout";
+import { taskBankAvailable, taskBankViewBlocked } from "@/lib/task-bank-availability";
 import { usePracticeSession } from "@/hooks/use-practice-session";
 import { PracticeWorkspace } from "@/components/practice-workspace";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
@@ -609,6 +610,11 @@ export function StudyApp() {
               </button>
             </div>
           )}
+          {taskBankViewBlocked(route.view, route.bookmarkKind) ? <section className="empty-state" role="status">
+            <h1>Банк заданий временно недоступен</h1>
+            <p>Задания сохранены. Теория и остальные разделы продолжают работать; ваши черновики и история не удалены.</p>
+            <button type="button" className="button button-primary" onClick={() => open("theory")}>Открыть теорию</button>
+          </section> : <>
           {route.view === "home" && (
             <HomeScreen
               exam={state.exam}
@@ -825,7 +831,7 @@ export function StudyApp() {
           </section> : <PremiumScreen onBack={back} onProfile={() => open("profile")} />)}
           {route.view === "help" && <HelpScreen onBack={returnFromHelp} />}
           {(["favorites", "mistakes", "review"] as const).map((view) => route.view === view && (
-            <StudyToolsScreen key={`${view}-${route.bookmarkKind ?? "all"}`} mode={view} bookmarkKind={route.bookmarkKind} events={state.events} tools={studyTools}
+            <StudyToolsScreen key={`${view}-${route.bookmarkKind ?? "all"}`} mode={view} bookmarkKind={!taskBankAvailable && view === "favorites" ? "theory" : route.bookmarkKind} events={state.events} tools={studyTools}
               isPremium={isPremium} onTask={openTaskById} onTheory={openTheory} onBrowseTheory={() => openTheory()} onPremium={openPremium} />
           ))}
           {route.view === "mock" && (route.invalidContext || (route.subjectId !== undefined && route.subjectId !== "math") ? (
@@ -834,6 +840,7 @@ export function StudyApp() {
             <MockExamScreen mock={mock} exam={route.exam ?? state.exam} level={route.level ?? practice.catalog.level}
               onSelectionChange={changeMockSelection} onBack={back} onOpenTheory={openMockTheory} />
           ))}
+          </>}
           {reminder.visible && (
             <aside
               className="break-reminder"

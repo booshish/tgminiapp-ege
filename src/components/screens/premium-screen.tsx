@@ -72,7 +72,7 @@ export function PremiumScreen({ onBack, onProfile, previewNow, seasons }: Premiu
   const customSlots = customOptions.includes(selectedCustomSlots) ? selectedCustomSlots : customOptions[0] ?? 4;
   const plans = [
     { id: "start", title: "Старт", subtitle: "1 предмет", slots: 1, detail: "Когда хочешь сосредоточиться на одном предмете." },
-    { id: "optimal", title: "Оптимальный", subtitle: "До 3 предметов", slots: 3, detail: "Можно выбрать два предмета, а третий слот заполнить позже." },
+    { id: "optimal", title: "Оптимальный", subtitle: "3 предмета", slots: 3, detail: "Тариф для двух предметов пока не определён; оформить его нельзя." },
     { id: "custom", title: "Свой набор", subtitle: "4 и более предметов", slots: customSlots, detail: "" },
   ];
   const dateNote = !calendar ? "Уточняем доступные сроки подписки…" : period === "monthly"
@@ -166,7 +166,7 @@ export function PremiumScreen({ onBack, onProfile, previewNow, seasons }: Premiu
                   onChange={(event) => setSelectedCustomSlots(Number(event.target.value))} aria-describedby="premium-custom-note">
                   {customOptions.length ? customOptions.map((slots) => <option key={slots} value={slots}>{slots} предметов</option>) : <option value="">Пока недоступно</option>}
                 </select><ChevronDown size={19} aria-hidden="true" /></div>
-                <p id="premium-custom-note" className="premium-secondary">{customOptions.length === 0 ? "Пример цены на 4 предмета. Набор пока недоступен." : period !== "monthly" ? "Для этого срока доступны только наборы с утверждённой ценой." : "Стоимость зависит от числа слотов."}</p>
+                <p id="premium-custom-note" className="premium-secondary">Фиксированно 1 000 ₽ за 4 и более предметов, без доплаты за дополнительные предметы.</p>
               </div>}
               {plan.detail && <p className="premium-plan-description">{plan.detail}</p>}
               <p className="premium-plan-includes"><Check size={18} aria-hidden="true" />Все доступные функции Плюса</p>

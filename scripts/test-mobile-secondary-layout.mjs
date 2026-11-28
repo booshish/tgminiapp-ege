@@ -30,7 +30,7 @@ test("phone Premium puts actual terms and prices before explanations without ena
   before(mobile, 'class="premium-plan-grid"', 'class="premium-feature-section"');
   before(mobile, 'class="premium-plan-grid"', 'class="premium-period-note"');
   assert.equal((mobile.match(/<button[^>]*disabled=""/g) ?? []).length, 4);
-  for (const price of [199, 299, 499]) assert.ok(mobile.includes(`${price} ₽`));
+  for (const price of [500, 800, 1000]) assert.ok(mobile.replace(/\s/g, "").includes(`${price}₽`));
   const desktop = render(PremiumScreen, props, false);
   before(desktop, 'class="premium-feature-section"', 'class="premium-pricing"');
   before(desktop, 'class="premium-period-note"', 'class="premium-plan-grid"');

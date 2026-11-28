@@ -120,8 +120,10 @@ test("variant list preserves earlier unfinished attempts when a new attempt exis
   assert.match(html, /История вариантов/);
 });
 
-test("application renders the existing exam mode with one shared attempt controller and rejects an unknown subject route", () => {
+test("re-enabled bank renders the preserved exam mode with one shared controller and rejects an unknown subject route", () => {
   const appLoad = createComponentLoader();
+  // Isolated loader simulates the documented availability switch, not a content rewrite.
+  appLoad("src/lib/task-bank-availability.ts").taskBankAvailable = true;
   const navigation = appLoad("src/hooks/use-study-navigation.ts");
   const progress = appLoad("src/hooks/use-demo-progress.ts");
   const mockHook = appLoad("src/hooks/use-mock-exam.ts");

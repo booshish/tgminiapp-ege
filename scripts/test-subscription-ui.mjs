@@ -49,7 +49,7 @@ test("Premium landing renders three informational plans without fake checkout or
   assert.equal((html.match(/<button[^>]*disabled=""/g) ?? []).length, 4);
   assert.match(html, /<select[^>]*id="premium-custom-slots"[^>]*disabled=""/);
   assert.match(text, /только математика/);
-  for (const price of [199, 299, 499]) assert.ok(text.includes(`${price} ₽`));
+  for (const price of [500, 800, 1000]) assert.ok(text.replace(/\s/g, "").includes(`${price}₽`));
   assert.doesNotMatch(text, /Самый популярный|[679] месяцев|годов(?:ой|ая) тариф|[67] предметов/i);
   assert.doesNotMatch(html, /<table/);
   assert.match(text, /Оплата, аккаунты и серверная проверка подписки ещё не подключены/);
@@ -60,7 +60,7 @@ test("first render waits for the browser clock instead of flashing stale server 
   const html = landing();
   assert.match(html, /aria-busy="true"/);
   assert.match(plain(html), /Уточняем сроки/);
-  assert.doesNotMatch(plain(html), /199 ₽|299 ₽|1499 ₽/);
+  assert.doesNotMatch(plain(html), /500 ₽|800 ₽|500 ₽/);
 });
 
 test("summer UI shows one-off full-period prices and a precise Moscow end time", () => {
@@ -69,7 +69,7 @@ test("summer UI shows one-off full-period prices and a precise Moscow end time",
   assert.match(text, /Точка Лето/);
   assert.match(text, /1 сентября 2027 г\., 00:00 МСК/);
   assert.equal((text.match(/за весь период/g) ?? []).length, 3);
-  for (const price of [199, 299, 399]) assert.ok(text.includes(`${price} ₽`));
+  for (const price of [500, 800, 1000]) assert.ok(text.replace(/\s/g, "").includes(`${price}₽`));
   assert.doesNotMatch(html, /<span>в месяц<\/span>/);
   assert.doesNotMatch(html, />До конца экзаменов<\/button>/);
   assert.match(text, /Один набор возможностей — в каждом тарифе/);

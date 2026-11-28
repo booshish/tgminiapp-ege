@@ -26,22 +26,22 @@ function replace(current, from, to, date, id) {
   return result.record;
 }
 
-test("subscription monthly prices are exact, 2 subjects use 3 slots, and growth has no invented flat cap", () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map((slots) => getSubscriptionPrice("monthly", slots)), [199, 299, 299, 499, 699, 899, 1099]);
-  assert.equal(normalizeSlotCount(2), 3);
+test("subscription prices keep two subjects undefined and four or more flat", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map((slots) => getSubscriptionPrice("monthly", slots)), [500, null, 800, 1000, 1000, 1000, 1000]);
+  assert.equal(normalizeSlotCount(2), 2);
   for (const slots of [0, -1, 1.5, NaN, Infinity]) assert.equal(getSubscriptionPrice("monthly", slots), null);
   assert.equal(getSubscriptionPrice("annual", 1), null);
-  assert.equal(getSubscriptionPrice("monthly", Number.MAX_SAFE_INTEGER), null);
+  assert.equal(getSubscriptionPrice("monthly", Number.MAX_SAFE_INTEGER), 1000);
 });
 
-test("season and summer prices are fixed agreed totals; 6+ has no fabricated price", () => {
-  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("season", slots, "autumn")), [1499, 2299, 2299, 3799, 5299]);
-  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("season", slots, "january")), [1099, 1599, 1599, 2699, 3799]);
-  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("summer", slots)), [199, 299, 299, 399, 499]);
+test("all displayed periods use current totals without a two-subject fallback", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("season", slots, "autumn")), [500, null, 800, 1000, 1000]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("season", slots, "january")), [500, null, 800, 1000, 1000]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((slots) => getSubscriptionPrice("summer", slots)), [500, null, 800, 1000, 1000]);
   for (const slots of [6, 7, 100]) {
-    assert.equal(getSubscriptionPrice("season", slots, "autumn"), null);
-    assert.equal(getSubscriptionPrice("season", slots, "january"), null);
-    assert.equal(getSubscriptionPrice("summer", slots), null);
+    assert.equal(getSubscriptionPrice("season", slots, "autumn"), 1000);
+    assert.equal(getSubscriptionPrice("season", slots, "january"), 1000);
+    assert.equal(getSubscriptionPrice("summer", slots), 1000);
   }
 });
 
@@ -52,9 +52,9 @@ test("season pricing switches exactly at Moscow New Year, not at UTC or the mach
   assert.equal(january.seasonYear, 2027);
   assert.equal(december.phase, "autumn");
   assert.equal(january.phase, "january");
-  assert.equal(previewSubscriptionPrice("season", 3, at("2026-09-01T00:00:00Z"), fixtures, catalog).rubles, 2299);
-  assert.equal(previewSubscriptionPrice("season", 3, at("2026-12-31T20:59:59Z"), fixtures, catalog).rubles, 2299);
-  for (const month of ["01", "02", "03", "04", "05"]) assert.equal(previewSubscriptionPrice("season", 3, at(`2027-${month}-20T12:00:00Z`), fixtures, catalog).rubles, 1599);
+  assert.equal(previewSubscriptionPrice("season", 3, at("2026-09-01T00:00:00Z"), fixtures, catalog).rubles, 800);
+  assert.equal(previewSubscriptionPrice("season", 3, at("2026-12-31T20:59:59Z"), fixtures, catalog).rubles, 800);
+  for (const month of ["01", "02", "03", "04", "05"]) assert.equal(previewSubscriptionPrice("season", 3, at(`2027-${month}-20T12:00:00Z`), fixtures, catalog).rubles, 800);
 });
 
 test("the latest MAIN-period reserve date remains valid through its full Moscow calendar day", () => {
@@ -74,8 +74,8 @@ test("the latest MAIN-period reserve date remains valid through its full Moscow 
 test("summer is fixed-price until September 1 begins and cannot leak into the next school year", () => {
   const july = previewSubscriptionPrice("summer", 5, at("2026-07-02T12:00:00Z"), fixtures, catalog);
   const august = previewSubscriptionPrice("summer", 5, at("2026-08-31T20:59:59.999Z"), fixtures, catalog);
-  assert.equal(july.rubles, 499);
-  assert.equal(august.rubles, 499);
+  assert.equal(july.rubles, 1000);
+  assert.equal(august.rubles, 1000);
   assert.equal(august.endsAt, "2026-08-31T21:00:00.000Z");
   assert.equal(august.configurationAvailable, true);
   const september = getSubscriptionCalendar(at("2026-08-31T21:00:00.000Z"), fixtures);
@@ -124,12 +124,12 @@ test("live subject availability limits selectable capacity without duplicating O
   const one = previewSubscriptionPrice("monthly", 1, at("2026-10-21T12:00:00Z"));
   const three = previewSubscriptionPrice("monthly", 2, at("2026-10-21T12:00:00Z"));
   assert.equal(one.configurationAvailable, true);
-  assert.equal(three.slotCount, 3);
-  assert.equal(three.rubles, 299);
+  assert.equal(three.slotCount, 2);
+  assert.equal(three.rubles, null);
   assert.equal(three.configurationAvailable, false);
   assert.equal(one.requiresServerConfirmation, true);
   assert.equal(previewSubscriptionPrice("monthly", 7, at("2026-10-21T12:00:00Z"), fixtures, catalog).configurationAvailable, true);
-  assert.equal(previewSubscriptionPrice("summer", 6, at("2026-07-05T12:00:00Z"), fixtures, catalog).configurationAvailable, false);
+  assert.equal(previewSubscriptionPrice("summer", 6, at("2026-07-05T12:00:00Z"), fixtures, catalog).configurationAvailable, true);
 });
 
 test("billing months clamp calendar days without drifting activation or using the host timezone", () => {
