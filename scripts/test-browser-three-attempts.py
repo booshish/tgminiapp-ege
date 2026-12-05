@@ -24,12 +24,20 @@ with sync_playwright() as p:
             submit(page,str(91+n));expect(page.locator('.task-verdict-incorrect')).to_be_visible()
             page.reload(wait_until='networkidle');expect(page.locator('#task-answer')).to_be_visible()
         submit(page,'0,375');expect(page.locator('.task-verdict-correct')).to_be_visible()
+        expect(page.get_by_text('Общая серия',exact=True)).to_be_visible()
+        scale=page.get_by_role('progressbar',name='Шкала серии решённых задач').first
+        expect(scale).to_have_attribute('aria-valuenow','1')
+        page.get_by_role('button',name='Лента',exact=True).click()
+        expect(scale).to_have_attribute('aria-valuenow','1')
+        page.get_by_role('button',name='По одному',exact=True).click()
+        expect(scale).to_have_attribute('aria-valuenow','1')
         before=state(page)
         assert len([e for e in before['events'] if e['taskId']==ids[0] and e['kind']=='answer_checked'])==tries
         page.reload(wait_until='networkidle')
         # A solved task can be hidden by the existing preference; expose it explicitly.
         if page.get_by_role('button',name='Показать решённые',exact=True).count():page.get_by_role('button',name='Показать решённые',exact=True).click()
         expect(page.locator('#task-answer')).to_have_attribute('readonly','')
+        expect(scale).to_have_attribute('aria-valuenow','1')
         assert state(page)['game']['xpEvents']==before['game']['xpEvents']
         checks.append(f'correct_on_attempt_{tries}_reload_no_duplicate_XP_{width}px')
         ctx.close()
@@ -41,6 +49,7 @@ with sync_playwright() as p:
     expect(page.locator('#task-answer')).to_have_attribute('readonly','')
     expect(page.get_by_role('button',name='Проверить ответ',exact=True)).to_have_count(0)
     assert len([e for e in state(page)['events'] if e['taskId']==ids[1]])==3
+    expect(page.get_by_role('progressbar',name='Шкала серии решённых задач').first).to_have_attribute('aria-valuenow','0')
     expect(page.get_by_role('button',name='Восстановить серию',exact=True)).to_be_visible()
     for width in [320,390,820,1440]:
         page.set_viewport_size({'width':width,'height':1000})
@@ -56,6 +65,7 @@ with sync_playwright() as p:
     checks.append('three_errors_terminal_across_feed_back_reload_and_all_sizes_themes')
     page.get_by_role('button',name='Восстановить серию',exact=True).click()
     expect(page.get_by_text('Серия восстановлена.',exact=True)).to_be_visible()
+    expect(page.get_by_role('progressbar',name='Шкала серии решённых задач').first).to_have_attribute('aria-valuenow','1')
     assert len(state(page)['game']['streakRecoveries'])==1
     page.reload(wait_until='networkidle');expect(page.get_by_role('button',name='Восстановить серию',exact=True)).to_have_count(0)
     assert len(state(page)['game']['streakRecoveries'])==1

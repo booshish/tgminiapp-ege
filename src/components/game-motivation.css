@@ -235,3 +235,6 @@
     transition: none;
   }
 }
+
+.streak-scale { display: inline-flex; width: 100px; height: 6px; border-radius: 999px; overflow: hidden; background: var(--border, #d0d4d0); flex-shrink: 0; }
+.streak-scale > span { display: block; height: 100%; background: #548665; }

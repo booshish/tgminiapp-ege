@@ -99,3 +99,17 @@ test('extended practice counts confirmations rather than typing; full self-grade
     assert.equal(getGameSummary(s.game).totalXP,xp+finalScore);
   }
 });
+test('first success and sequential successes project from the journal without render side effects',()=>{
+ let s=emptyLearningState;
+ assert.equal(getGameSummary(s.game).winStreak,0);
+ for(let i=0;i<3;i++){
+  s=answer(s,tasks[i],true);
+  for(let render=0;render<4;render++)assert.equal(getGameSummary(s.game).winStreak,i+1);
+  s=roundtrip(s);assert.equal(getGameSummary(s.game).winStreak,i+1);
+ }
+ const xp=s.game.xpEvents;
+ s=appendPracticeSkip(s,tasks[3]);assert.equal(getGameSummary(s.game).winStreak,0);
+ s={...s,game:restoreStreak(s.game,restorationOffer(s.game).lossId,Date.UTC(2026,11,5))};
+ assert.equal(getGameSummary(roundtrip(s).game).winStreak,3);
+ assert.deepEqual(s.game.xpEvents,xp);
+});

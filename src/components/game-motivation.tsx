@@ -38,6 +38,8 @@ function XPScale({
   );
 }
 
+/** Shares the existing highest flame milestone; the actual streak is unbounded. */
+export const streakVisualMax = gameConfig.streakFlames.at(-1)!.minStreak;
 export function WinStreak({ value }: { value: number }) {
   const flame = getStreakFlame(value);
   return (
@@ -52,6 +54,11 @@ export function WinStreak({ value }: { value: number }) {
         />
       </span>
       <span>Серия верных: {value}</span>
+      <span className="streak-scale" role="progressbar" aria-label="Шкала серии решённых задач"
+        aria-valuemin={0} aria-valuemax={streakVisualMax} aria-valuenow={Math.min(value,streakVisualMax)}
+        aria-valuetext={`${value} решённых подряд. Визуальный ориентир — ${streakVisualMax}, серия не ограничена.`}>
+        <span style={{width:`${Math.min(value,streakVisualMax)/streakVisualMax*100}%`}} />
+      </span>
     </span>
   );
 }

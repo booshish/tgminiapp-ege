@@ -13,6 +13,8 @@ import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { subjectTitle } from "@/lib/subjects";
 import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import "./practice-workspace.css";
+import {StreakSummary} from "./game-motivation";
+import {getGameSummary} from "@/lib/gamification";
 
 type Navigation={onNext:()=>void;canNext:boolean;onPrevious:()=>void;canPrevious:boolean};
 type Props={selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
@@ -140,6 +142,7 @@ export function PracticeWorkspace({selection,taskIds,task,drafts,learning,histor
       remember();const nextKey=practiceContextKey(selected);update(p=>({...p,positions:{...p.positions,[nextKey]:zeroPosition()}}));await onApply(selected);
     }}/>}
     </div>
+    <StreakSummary summary={getGameSummary(learning.game)} subjectId={selection.subjectId} subjectTitle={subjectTitle(selection.subjectId)} />
     <div className="practice-content" id="practice-content">
     {storageWarning&&<p role="status">Не удалось сохранить настройки просмотра. Черновики и результаты хранятся отдельно и не сбрасываются.</p>}
     {error&&<p role="alert">{error} <button type="button" className="text-button" onClick={()=>setRetry(value=>value+1)}>Повторить загрузку</button></p>}
