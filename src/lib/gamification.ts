@@ -1,5 +1,6 @@
 import { gameConfig, getGameLevel, getGameRank } from "./game-config";
 import type { XPScoringRule } from "./scoring-types";
+import {streakProjection,parseStreakRecoveries,type StreakRecovery} from "./streak-restoration";
 
 export type { XPScoringRule } from "./scoring-types";
 /** Compatibility name for previously stored, officially reviewed rule snapshots. */
@@ -19,11 +20,14 @@ type GameContext = {
   answerFormat?: "short" | "extended";
 };
 export type GameAttempt = GameContext & {
+  practiceAttempt?:boolean;
+  skipped?:boolean;
   kind: "answer_checked";
   correct: boolean;
   solutionSeenBeforeCheck?: boolean;
 };
 export type GameSelfAssessment = GameContext & {
+  practiceAttempt?:boolean;
   kind: "self_assessed";
   score: number;
   maxScore: number;
@@ -64,7 +68,7 @@ export type GameCheck = {
   correct: boolean;
   createdAt: string;
 };
-export type GameState = { version: 2; xpEvents: XPEvent[]; checks: GameCheck[] };
+export type GameState = { version: 2; xpEvents: XPEvent[]; checks: GameCheck[]; streakRecoveries?:StreakRecovery[] };
 export type GameLevel = ReturnType<typeof getGameLevel>;
 export type SubjectGameSummary = {
   subjectId: string;
@@ -145,7 +149,13 @@ function contributesToStreak(
   priorEvents: readonly GameLearningEvent[],
   checks: readonly GameCheck[],
 ) {
+  if(attempt.practiceAttempt&&attempt.skipped&&validAttempt(attempt))return !checks.some(c=>c.taskId===attempt.taskId);
   if (!automaticContext(attempt)) return false;
+  if(attempt.practiceAttempt){
+    if(checks.some(c=>c.taskId===attempt.taskId))return false;
+    const previous=priorEvents.filter(e=>e.taskId===attempt.taskId&&(e.kind==="answer_checked"||(e.kind==="self_assessed"&&e.practiceAttempt)));
+    return attempt.skipped===true||attempt.correct||previous.length>=2;
+  }
   // A task contributes only its first automatic check, whether right or wrong.
   // Rechecking an old task must not erase a newer series. XP is a separate policy:
   // a later independent correction may still earn its one unique-task award.
@@ -161,6 +171,9 @@ function validSelfAssessment(assessment: GameSelfAssessment) {
   return assessment.kind === "self_assessed" && validContext(assessment)
     && assessment.part === 2 && assessment.answerFormat === "extended"
     && integer(assessment.maxScore, 1, 100) && integer(assessment.score, 0, assessment.maxScore);
+}
+function assessmentAsAttempt(event:GameSelfAssessment):GameAttempt{
+  return {...event,kind:"answer_checked",part:1,answerFormat:"short",correct:event.score===event.maxScore,practiceAttempt:true};
 }
 function dayFor(context: GameContext, options?: DayOptions) {
   const date = new Date(context.createdAt);
@@ -219,6 +232,7 @@ export function recordGameAttempt(
   const day = dayFor(attempt, options);
   if (!day) return checks === game.checks ? game : { ...game, checks };
   return {
+    ...game,
     version: 2,
     checks,
     xpEvents: [...game.xpEvents, {
@@ -246,6 +260,7 @@ export function reconcileUnrewardedAttempts(
   resolveRule: (event: GameAttempt | GameSelfAssessment) => XPScoringRule | null,
 ): GameState {
   let repaired: GameState = {
+    ...previous,
     version: 2,
     checks: [],
     xpEvents: previous.xpEvents.filter((event) => event.kind === "automatic"),
@@ -284,14 +299,14 @@ export function recordSelfAssessment(
     || game.xpEvents.some((event) => event.attemptId === assessment.id)
     || priorEvents.some((event) => event.id === assessment.id)) return game;
   const previous = getSelfAssessment(game, assessment.taskId);
-  if (previous?.score === assessment.score) return game;
+  if (previous?.score === assessment.score) return assessment.practiceAttempt?recordGameAttempt(game,assessmentAsAttempt(assessment),priorEvents,null):game;
   // Never create a new full award when an independently damaged ledger lost its history.
   if (!previous && priorEvents.some((event) =>
     event.kind === "self_assessed" && event.taskId === assessment.taskId)) return game;
   const day = dayFor(assessment, options);
   if (!day) return game;
   const previousScore = previous?.score ?? 0;
-  return {
+  const updated:GameState = {
     ...game,
     xpEvents: [...game.xpEvents, {
       kind: "self_assessment",
@@ -307,6 +322,7 @@ export function recordSelfAssessment(
       scoring: { ...rule },
     }],
   };
+  return assessment.practiceAttempt?recordGameAttempt(updated,assessmentAsAttempt(assessment),priorEvents,null):updated;
 }
 
 function parseRule(value: unknown, legacy: boolean): XPScoringRule | null {
@@ -338,16 +354,17 @@ export function parseGameState(value: unknown, learningEvents: readonly GameLear
   const candidateChecks = Array.isArray(candidate.checks) ? candidate.checks : [];
   const earlierChecks: GameLearningEvent[] = [];
   for (const event of events.values()) {
-    if (event.kind === "answer_checked") {
+    if (event.kind === "answer_checked"||(event.kind==="self_assessed"&&event.practiceAttempt)) {
+      const attempt=event.kind==="answer_checked"?event:assessmentAsAttempt(event);
       const stored = candidateChecks.find((entry) => isObject(entry)
         && entry.attemptId === event.id && entry.taskId === event.taskId
-        && entry.subjectId === event.subjectId && entry.correct === event.correct
+        && entry.subjectId === event.subjectId && entry.correct === attempt.correct
         && entry.createdAt === event.createdAt);
       if (stored && !acceptedChecks.has(event.id)
-        && contributesToStreak(event, earlierChecks, checks)) {
+        && contributesToStreak(attempt, earlierChecks, checks)) {
         acceptedChecks.add(event.id);
         checks.push({ attemptId: event.id, taskId: event.taskId, subjectId: event.subjectId,
-          correct: event.correct, createdAt: event.createdAt });
+          correct: attempt.correct, createdAt: event.createdAt });
       }
     }
     earlierChecks.push(event);
@@ -400,28 +417,14 @@ export function parseGameState(value: unknown, learningEvents: readonly GameLear
     } else continue;
     acceptedAwards.add(event.id);
   }
+  if(Array.isArray(candidate.streakRecoveries))game.streakRecoveries=parseStreakRecoveries(candidate.streakRecoveries,checks);
   return game;
 }
 
 export function getGameSummary(game: GameState, now = new Date()): GameSummary {
   const today = localDayKey(now);
   const subjectIds = new Set(["math", ...game.checks.map((event) => event.subjectId), ...game.xpEvents.map((event) => event.subjectId)]);
-  let winStreak = 0;
-  const subjectStreaks: Record<string, number> = {};
-  const checkedTasks = new Set<string>();
-  for (const check of game.checks) {
-    // Older journals can contain repeated wrong checks. The projection must be
-    // correct even before hydration normalizes that journal in place.
-    if (checkedTasks.has(check.taskId)) continue;
-    if (check.correct) {
-      winStreak++;
-      subjectStreaks[check.subjectId] = (subjectStreaks[check.subjectId] ?? 0) + 1;
-    } else if (!check.correct) {
-      if (gameConfig.streak.resetOverallOnWrong) winStreak = 0;
-      if (gameConfig.streak.resetSubjectOnWrong) subjectStreaks[check.subjectId] = 0;
-    }
-    checkedTasks.add(check.taskId);
-  }
+  const {winStreak,subjectStreaks}=streakProjection(game.checks,game.streakRecoveries);
   const subjects = [...subjectIds].map((subjectId) => {
     const awards = game.xpEvents.filter((event) => event.subjectId === subjectId);
     const totalXP = Math.max(0, awards.reduce((sum, event) => sum + event.xp, 0));

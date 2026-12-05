@@ -21,6 +21,8 @@ export function SelfAssessmentScreen({
   maxPrimaryScore,
   selfAssessment,
   onSelfAssessment,
+  attemptStatus,
+  recoveryPanel,
   onNext,
   canNext,
   onPrevious,
@@ -32,6 +34,8 @@ export function SelfAssessmentScreen({
 }: TaskScreenProps) {
   const [feedback, setFeedback] = useState("");
   const confirmedScore = useRef<number | null>(null);
+  const pending=useRef(false);
+  const [saving,setSaving]=useState(false);
   const sampleVisible = value.selfSolutionVisible === true || selfAssessment != null;
   const maxScore =
     typeof maxPrimaryScore === "number" &&
@@ -47,18 +51,19 @@ export function SelfAssessmentScreen({
     confirmedScore.current = null;
   }, [selfAssessment?.score]);
 
-  function confirmAssessment() {
+  async function confirmAssessment() {
     if (
-      maxScore === null ||
+      pending.current || maxScore === null ||
       !onSelfAssessment ||
-      confirmedScore.current === draftScore ||
-      selfAssessment?.score === draftScore
+      (!attemptStatus&&confirmedScore.current === draftScore) ||
+      (!attemptStatus&&selfAssessment?.score === draftScore)
     )
       return;
 
     confirmedScore.current = draftScore;
+    pending.current=true;setSaving(true);
     try {
-      const result = onSelfAssessment(task, draftScore);
+      const result = await onSelfAssessment(task, draftScore);
       if (result.deltaXP > 0) {
         setFeedback(`Самопроверка сохранена. +${result.deltaXP} XP`);
       } else if (result.deltaXP < 0) {
@@ -69,7 +74,7 @@ export function SelfAssessmentScreen({
     } catch {
       confirmedScore.current = null;
       setFeedback("Не удалось сохранить самопроверку. Попробуй подтвердить ещё раз.");
-    }
+    }finally{pending.current=false;setSaving(false);}
   }
 
   return (
@@ -96,10 +101,12 @@ export function SelfAssessmentScreen({
       </header>
 
       <div className="task-card">
+        {recoveryPanel}
         <TaskCondition task={task}/>
         <div className="self-work-field">
           <label htmlFor="self-work">Твоё решение (необязательно)</label>
           <textarea
+            readOnly={attemptStatus?.closed || saving}
             id="self-work"
             name="solution"
             rows={5}
@@ -208,7 +215,7 @@ export function SelfAssessmentScreen({
               </p>
             ) : (
               <>
-                <fieldset className="self-score-picker">
+                <fieldset className="self-score-picker" disabled={attemptStatus?.closed || saving}>
                   <legend>Первичные баллы — твоя самопроверка</legend>
                   <div role="group" aria-label="Количество баллов за решение">
                     {Array.from({ length: maxScore + 1 }, (_, score) => (
@@ -234,12 +241,12 @@ export function SelfAssessmentScreen({
                 </p>
                 <p className="self-score-explanation">
                   1 балл самопроверки = 1 игровой XP. При исправлении оценки меняется
-                  только разница. Самопроверка не влияет на серию верных ответов.
+                  только разница. {attemptStatus?"Полный балл по вашей самопроверке сохраняет серию. Доступно не более трёх подтверждений.":"Самопроверка не влияет на серию верных ответов."}
                 </p>
                 <button
                   type="button"
                   className="button button-primary task-check-button"
-                  disabled={!onSelfAssessment || selfAssessment?.score === draftScore}
+                  disabled={saving || !onSelfAssessment || (!attemptStatus&&selfAssessment?.score === draftScore)}
                   onClick={confirmAssessment}
                 >
                   Подтвердить самопроверку

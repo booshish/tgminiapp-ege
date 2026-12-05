@@ -26,6 +26,8 @@ type EventContext = {
 };
 
 export type AnswerEvent = EventContext & {
+  practiceAttempt?: boolean;
+  skipped?: boolean;
   kind: "answer_checked";
   answer: string;
   correct: boolean;
@@ -41,6 +43,7 @@ export type SolutionEvent = EventContext & {
 };
 
 export type SelfAssessmentEvent = EventContext & {
+  practiceAttempt?:boolean;
   kind: "self_assessed";
   score: number;
   maxScore: number;
@@ -229,12 +232,15 @@ function parseEvents(value: unknown): LearningEvent[] {
         continue;
       const task = tasks.find((candidate) => candidate.id === context.taskId)!;
       const result = checkTaskAnswer(event.answer, task.answerRule);
-      if (!result.valid || result.correct !== event.correct) continue;
+      const skipped=event.skipped===true&&event.practiceAttempt===true&&event.answer===""&&event.correct===false;
+      if (!skipped&&(!result.valid || result.correct !== event.correct)) continue;
       candidates.push({
         ...context,
         kind: "answer_checked",
         answer: event.answer,
         correct: event.correct,
+        ...(event.practiceAttempt===true?{practiceAttempt:true}:{}),
+        ...(skipped?{skipped:true}:{}),
         ...(event.solutionSeenBeforeCheck === true
           ? { solutionSeenBeforeCheck: true }
           : {}),
@@ -273,6 +279,7 @@ function parseEvents(value: unknown): LearningEvent[] {
       candidates.push({
         ...context,
         kind: "self_assessed",
+        ...(event.practiceAttempt===true?{practiceAttempt:true}:{}),
         score: event.score,
         maxScore: event.maxScore as number,
       });

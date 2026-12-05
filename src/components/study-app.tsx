@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   BadgePlus,
@@ -42,6 +42,8 @@ import { usePhoneLayout } from "@/hooks/use-phone-layout";
 import { taskBankAvailable, taskBankViewBlocked, isTaskAvailableToUser } from "@/lib/task-bank-availability";
 import { usePracticeSession } from "@/hooks/use-practice-session";
 import { PracticeWorkspace } from "@/components/practice-workspace";
+import {practiceAttemptStatus} from "@/lib/practice-attempts";
+import {restorationOffer} from "@/lib/streak-restoration";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { useCatalogScroll } from "@/hooks/use-catalog-scroll";
 import { useBreakReminder } from "@/hooks/use-break-reminder";
@@ -112,6 +114,8 @@ export function StudyApp() {
     setFocusMode,
     setBreakReminderMinutes,
     recordAnswer,
+    recordPracticeAnswer,recordSkip,recoverStreak,
+    confirmPracticeSelfAssessment,
     confirmSelfAssessment,
     recordSolutionViewed,
     recordSolutionExposed,
@@ -212,6 +216,11 @@ export function StudyApp() {
   }, [offerVisible, reserveOfferDuringEdit, phoneLayout, concentrating, ready]);
   const activeView = route.view === "tasks" || route.view === "mock" || (route.view === "favorites" && route.bookmarkKind === "task") ? "catalog" : route.view === "review" ? "trainer" : route.view;
   const { currentTask, session } = practice;
+  const recovery=useMemo(()=>restorationOffer(state.game),[state.game]);
+  const currentAttemptStatus=useMemo(()=>currentTask?practiceAttemptStatus(state,currentTask.id):undefined,[state,currentTask]);
+  const [recoveryMessage,setRecoveryMessage]=useState("");
+  const [recovering,setRecovering]=useState(false);
+  const recoveryPanel=<>{recovery&&<section className="empty-state" aria-label="Восстановление серии"><p>Серия из {recovery.value} решённых заданий прервалась. Можно восстановить её один раз в 7 суток. Ошибка или пропуск останется в истории.</p><button className="button button-secondary" disabled={recovering} onClick={async()=>{if(recovering)return;setRecovering(true);try{await recoverStreak(recovery.lossId);setRecoveryMessage("Серия восстановлена.");}catch(e){setRecoveryMessage(e instanceof Error?e.message:"Восстановление недоступно.");}finally{setRecovering(false);}}}>Восстановить серию</button></section>}{recoveryMessage&&<p role="status">{recoveryMessage}</p>}</>;
   const openMockAttempt = mock.open;
   const currentIndex = currentTask
     ? tasks.findIndex((task) => task.id === currentTask.id)
@@ -705,6 +714,8 @@ export function StudyApp() {
               </section>
             ) : !session.invalidContext ? (
               <PracticeWorkspace selection={session.selection} taskIds={session.taskIds} task={currentTask}
+                onSkip={recordSkip}
+                recoveryPanel={recoveryPanel}
                 focusExit={concentrating ? <button type="button" className="focus-toggle practice-focus-exit" aria-label="Выйти из режима концентрации" aria-pressed="true" onClick={toggleConcentration}><X size={21} aria-hidden="true"/><span>Выйти</span></button> : undefined}
                 drafts={session.states} learning={state} historical={session.historicalContext}
                 onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={practice.returnToCatalog}>
@@ -730,12 +741,14 @@ export function StudyApp() {
                 }
                 value={session.states[currentTask.id] ?? emptyTaskState()}
                 onChange={practice.changeTask}
-                onAnswer={recordAnswer}
+                onAnswer={recordPracticeAnswer}
+                attemptStatus={currentAttemptStatus}
+                recoveryPanel={recoveryPanel}
                 maxPrimaryScore={
                   getTaskXPScoringRule(currentTask)?.maxPrimaryScore ?? null
                 }
                 selfAssessment={getSelfAssessment(state.game, currentTask.id)}
-                onSelfAssessment={confirmSelfAssessment}
+                onSelfAssessment={confirmPracticeSelfAssessment}
                 onSolutionViewed={recordSolutionViewed}
                 focusMode={concentrating}
                 {...nav}

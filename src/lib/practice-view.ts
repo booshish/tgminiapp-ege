@@ -27,8 +27,9 @@ export function practiceStatuses(state:LearningState,drafts:Record<string,Practi
     }
     if(!statuses.has(id)&&(draft.answer||draft.selfWork))statuses.set(id,{kind:"draft",label:"Черновик",completed:false});
   }
+  const practiceAssessments=new Set(state.events.filter(e=>e.kind==="self_assessed"&&e.practiceAttempt).map(e=>e.id));
   for(const assessment of state.game.xpEvents)if(assessment.kind==="self_assessment"){
-    statuses.set(assessment.taskId,{kind:"self-assessed",label:`Самопроверка: ${assessment.score} из ${assessment.scoring.maxPrimaryScore}`,completed:true});
+    statuses.set(assessment.taskId,{kind:"self-assessed",label:`Самопроверка: ${assessment.score} из ${assessment.scoring.maxPrimaryScore}`,completed:!practiceAssessments.has(assessment.attemptId)||assessment.score===assessment.scoring.maxPrimaryScore});
   }
   return statuses;
 }

@@ -38,12 +38,12 @@ with sync_playwright() as p:
     # Draft and skip are separate from validation/events.
     visit(route(tasks[0]));page.locator('#task-answer').fill('черновик')
     before=page.evaluate("localStorage.getItem('tochka-learning-v2')")
-    page.get_by_role('button',name='Пропустить / Следующее',exact=True).click()
-    page.get_by_role('button',name='Предыдущее задание',exact=True).click()
+    page.get_by_role('button',name='Лента',exact=True).click()
+    page.get_by_role('button',name='По одному',exact=True).click()
     expect(page.locator('#task-answer')).to_have_value('черновик')
     assert page.evaluate("localStorage.getItem('tochka-learning-v2')")==before
     page.reload(wait_until='networkidle');expect(page.locator('#task-answer')).to_have_value('черновик')
-    checks.append('skip_back_reload_preserve_draft_without_answer_or_XP')
+    checks.append('mode_switch_reload_preserve_draft_without_answer_or_XP')
     page.get_by_label('Скрыть решённые',exact=True).uncheck()
     for task in tasks:
         visit(route(task))

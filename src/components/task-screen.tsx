@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,7 +31,9 @@ export type TaskScreenProps = {
   onAnswer: (task: Task, input: string, correct: boolean, solutionSeen?: boolean) => {
     id: string;
     xpAwarded: number;
-  };
+  } | Promise<{id:string;xpAwarded:number}>;
+  attemptStatus?:{attempts:number;closed:boolean;correct:boolean;skipped:boolean};
+  recoveryPanel?:ReactNode;
   onSolutionViewed: (task: Task, attemptId: string) => void;
   maxPrimaryScore?: number | null;
   selfAssessment?: { score: number; maxScore: number } | null;
@@ -39,7 +41,7 @@ export type TaskScreenProps = {
     score: number;
     maxScore: number;
     deltaXP: number;
-  };
+  } | Promise<{score:number;maxScore:number;deltaXP:number}>;
   onNext: () => void;
   canNext: boolean;
   onPrevious: () => void;
@@ -53,7 +55,7 @@ export type TaskScreenProps = {
 /** Drafts belong to the practice session; revisiting a task never checks it again. */
 export function TaskScreen(props: TaskScreenProps) {
   if (props.task.answerRule.type === "self") {
-    return <SelfAssessmentScreen key={props.task.id} {...props} />;
+    return <>{props.attemptStatus&&<p role="status">{props.attemptStatus.closed?"Задание завершено. Новые подтверждения недоступны.":`Подтверждений самопроверки: ${props.attemptStatus.attempts} из 3. Полный балл сохраняет серию; это ваша самооценка, а не экспертная проверка.`}</p>}<SelfAssessmentScreen key={props.task.id} {...props} onSelfAssessment={props.attemptStatus?.closed?undefined:props.onSelfAssessment}/></>;
   }
   return <TaskAttempt key={props.task.id} {...props} />;
 }
@@ -77,6 +79,8 @@ function TaskAttempt({
   focusMode = false,
   bookmarked = false,
   onBookmark,
+  attemptStatus,
+  recoveryPanel,
 }: TaskScreenProps) {
   const phoneLayout = usePhoneLayout();
   const { answer, validationMessage, attempt } = value;
@@ -84,15 +88,17 @@ function TaskAttempt({
   const submittedAttemptRef = useRef(value.attempt);
   const solutionViewedRef = useRef(value.solutionViewed);
   const [awardedXP, setAwardedXP] = useState(0);
+  const [checking,setChecking]=useState(false);
+  const pending=useRef(false);
   const isSetAnswer = task.answerRule.type === "set";
   const maxScore =
     typeof maxPrimaryScore === "number" && Number.isSafeInteger(maxPrimaryScore) && maxPrimaryScore > 0
       ? maxPrimaryScore
       : null;
 
-  function checkAnswer(event: FormEvent<HTMLFormElement>) {
+  async function checkAnswer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (attempt || submittedAttemptRef.current) return;
+    if (attempt || submittedAttemptRef.current || attemptStatus?.closed || pending.current) return;
 
     const result = checkTaskAnswer(answer, task.answerRule);
     if (!result.valid) {
@@ -104,7 +110,9 @@ function TaskAttempt({
       return;
     }
 
-    const recorded = onAnswer(
+    pending.current=true;setChecking(true);
+    try{
+    const recorded = await onAnswer(
       task,
       answer,
       result.correct,
@@ -120,6 +128,8 @@ function TaskAttempt({
       solutionVisible: false,
       solutionViewed: value.solutionViewed || solutionViewedRef.current,
     });
+    }catch(error){onChange({...value,validationMessage:error instanceof Error?error.message:"Не удалось сохранить попытку. Повторите."});}
+    finally{pending.current=false;setChecking(false);}
   }
 
   function toggleSolution() {
@@ -197,9 +207,9 @@ function TaskAttempt({
               spellCheck={false}
               maxLength={256}
               value={answer}
-              readOnly={attempt?.correct === true}
+              readOnly={attempt?.correct === true || attemptStatus?.closed || checking}
               onChange={(event) => {
-                if (attempt?.correct || event.target.value === answer) return;
+                if (attempt?.correct || attemptStatus?.closed || checking || event.target.value === answer) return;
                 submittedAttemptRef.current = null;
                 setAwardedXP(0);
                 onChange({
@@ -228,9 +238,12 @@ function TaskAttempt({
               {validationMessage}
             </p>
           )}
-          {!attempt && (
+          {attemptStatus && <p role="status">{attemptStatus.closed?attemptStatus.correct?"Задание решено.":attemptStatus.skipped?"Задание пропущено и засчитано как ошибка.":"Три попытки использованы. Задание засчитано как ошибка.":`Использовано попыток: ${attemptStatus.attempts} из 3.`}</p>}
+          {attemptStatus&&!attemptStatus.closed&&<p className="muted">Правильный ответ в пределах трёх попыток сохраняет серию. Кнопка «Пропустить / Следующее» засчитает ошибку и обнулит серию.</p>}
+          {!attempt && !attemptStatus?.closed && (
             <button
               type="submit"
+              disabled={checking}
               className="button button-primary task-check-button"
             >
               Проверить ответ
@@ -243,6 +256,7 @@ function TaskAttempt({
           aria-live="polite"
           aria-atomic="true"
         >
+          {recoveryPanel}
           {attempt && (
             <>
               <p

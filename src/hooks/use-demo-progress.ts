@@ -19,7 +19,9 @@ import {
 } from "@/lib/gamification";
 import { getTaskXPScoringRule } from "@/lib/exam-scores";
 import type { Exam } from "@/lib/navigation";
-import { appendCheckedAnswer, appendMockSolutionExposure } from "@/lib/learning-mutations";
+import { appendCheckedAnswer, appendMockSolutionExposure,appendPracticeSkip } from "@/lib/learning-mutations";
+import {restoreStreak,trustedStreakTime} from "@/lib/streak-restoration";
+import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import { getTaskOrigin } from "@/lib/task-placement";
 
 function eventId() {
@@ -195,18 +197,31 @@ export function useDemoProgress(enabled = true) {
     [updateState],
   );
   const recordAnswer = useCallback(
-    (task: Task, answer: string, correct: boolean, solutionSeenBeforeCheck = false, requestId?: string) => {
+    (task: Task, answer: string, correct: boolean, solutionSeenBeforeCheck = false, requestId?: string, practiceAttempt=false) => {
       const id = requestId ?? eventId();
       let xpAwarded = 0;
       updateState((previous) => {
-        const result = appendCheckedAnswer(previous, task, answer, correct, id, solutionSeenBeforeCheck);
+        const result = appendCheckedAnswer(previous, task, answer, correct, id, solutionSeenBeforeCheck,new Date().toISOString(),practiceAttempt);
         xpAwarded = result.xpAwarded;
         return result.state;
-      }, Boolean(requestId));
+      }, Boolean(requestId)||practiceAttempt);
       return { id, xpAwarded };
     },
     [updateState],
   );
+  const recordPracticeAnswer=useCallback(async(task:Task,answer:string,correct:boolean,seen=false)=>{
+    const commit=()=>recordAnswer(task,answer,correct,seen,undefined,true);
+    return navigator.locks?navigator.locks.request("tochka-learning-transaction",commit):commit();
+  },[recordAnswer]);
+  const recordSkip=useCallback(async(task:Task)=>{
+    const commit=()=>updateState(previous=>appendPracticeSkip(previous,task),true);
+    if(navigator.locks)await navigator.locks.request("tochka-learning-transaction",commit);else commit();
+  },[updateState]);
+  const recoverStreak=useCallback(async(lossId:string)=>{
+    if(!navigator.locks)throw Error("Для безопасного восстановления обновите браузер.");
+    const time=await trustedStreakTime();
+    await navigator.locks.request("tochka-learning-transaction",()=>updateState(previous=>({...previous,game:restoreStreak(previous.game,lossId,time)}),true));
+  },[updateState]);
   const recordSolutionExposed = useCallback(
     (task: Task, mockSessionId: string) => {
       updateState((previous) => appendMockSolutionExposure(previous, task, mockSessionId), true);
@@ -214,7 +229,7 @@ export function useDemoProgress(enabled = true) {
     [updateState],
   );
   const confirmSelfAssessment = useCallback(
-    (task: Task, score: number, requirePersistence = false) => {
+    (task: Task, score: number, requirePersistence = false, practiceAttempt=false) => {
       task=getTaskOrigin(task);
       const rule = getTaskXPScoringRule(task);
       if (
@@ -227,10 +242,12 @@ export function useDemoProgress(enabled = true) {
         throw new Error("Invalid self-assessment");
       let result = { score, maxScore: rule.maxPrimaryScore, deltaXP: 0 };
       updateState((previous) => {
+        if(practiceAttempt&&practiceAttemptStatus(previous,task.id).closed)throw Error("Задание завершено. Новые попытки недоступны.");
         const current = getSelfAssessment(previous.game, task.id);
-        if (current?.score === score) return previous;
+        if (current?.score === score&&!practiceAttempt) return previous;
         const event: SelfAssessmentEvent = {
           kind: "self_assessed",
+          ...(practiceAttempt?{practiceAttempt:true}:{}),
           id: eventId(),
           taskId: task.id,
           topicId: task.topicId,
@@ -359,7 +376,12 @@ export function useDemoProgress(enabled = true) {
     setBreakReminderMinutes,
     rememberTask,
     recordAnswer,
+    recordPracticeAnswer,recordSkip,recoverStreak,
     confirmSelfAssessment,
+    confirmPracticeSelfAssessment:async(task:Task,score:number)=>{
+      const commit=()=>confirmSelfAssessment(task,score,true,true);
+      return navigator.locks?navigator.locks.request("tochka-learning-transaction",commit):commit();
+    },
     recordSolutionViewed,
     recordSolutionExposed,
     clearLocalData,

@@ -11,15 +11,17 @@ import { NumberTrainingFilters } from "./number-training-filters";
 import { TaskCondition } from "./task-condition";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { subjectTitle } from "@/lib/subjects";
+import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import "./practice-workspace.css";
 
 type Navigation={onNext:()=>void;canNext:boolean;onPrevious:()=>void;canPrevious:boolean};
 type Props={selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
+  onSkip?:(task:Task)=>Promise<void>;recoveryPanel?:ReactNode;
   focusExit?:ReactNode;onApply:(selection:CatalogSelection)=>Promise<void>;onOpenTask:(id:string)=>Promise<boolean|void>;onBack:()=>void;children:(nav:Navigation)=>ReactNode};
 const zeroPosition=():PracticeViewPosition=>({page:0,top:0,ancestors:[]});
 
 /** Presentation only: the existing session, drafts and answer engine remain authoritative. */
-export function PracticeWorkspace({selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children}:Props){
+export function PracticeWorkspace({selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children,onSkip,recoveryPanel}:Props){
   const key=practiceContextKey(selection);
   const [preferences,setPreferences]=useState<PracticeViewPreferences>(emptyPracticeView);
   const [initialized,setInitialized]=useState(false);
@@ -113,7 +115,7 @@ export function PracticeWorkspace({selection,taskIds,task,drafts,learning,histor
   const index=task?taskIds.indexOf(task.id):-1;
   const previousId=[...ids].reverse().find(id=>taskIds.indexOf(id)<index);
   const nextId=ids.find(id=>taskIds.indexOf(id)>index);
-  const nav:Navigation={onNext:()=>{if(nextId)void onOpenTask(nextId);},canNext:Boolean(nextId),onPrevious:()=>{if(previousId)void onOpenTask(previousId);},canPrevious:Boolean(previousId)};
+  const nav:Navigation={onNext:()=>{void(async()=>{try{if(task&&onSkip)await onSkip(task);if(nextId)await onOpenTask(nextId);}catch(e){setError(e instanceof Error?e.message:"Не удалось сохранить пропуск.");}})();},canNext:Boolean(nextId)||Boolean(task&&onSkip&&!practiceAttemptStatus(learning,task.id).closed),onPrevious:()=>{if(previousId)void onOpenTask(previousId);},canPrevious:Boolean(previousId)};
   const bank=new Map(getPracticeBankView().map(t=>[t.id,t]));
   const chooseTheme=()=>{
     const button=document.querySelector<HTMLButtonElement>(".number-topic-toggle");
@@ -122,6 +124,7 @@ export function PracticeWorkspace({selection,taskIds,task,drafts,learning,histor
   if(!initialized)return <p role="status">Открываем практику…</p>;
 
   return <section className="practice-workspace" aria-label="Практика выбранного номера">
+    {preferences.mode==="feed"&&recoveryPanel}
     <div className="practice-heading-row">
       <button type="button" className="back-link" onClick={onBack}><span aria-hidden="true">←</span> К выбору заданий</button>
       <span>{selection.exam} · {subjectTitle(selection.subjectId)}{selection.level ? ` · ${selection.level === "profile" ? "Профильный" : "Базовый"} уровень` : ""}</span>
