@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContentLoader} from './content-source-loader.mjs';
+import {oge10PilotIds} from './original-oge10-pilot.mjs';
+const retained=ids=>ids.filter(id=>!oge10PilotIds.includes(id));
 
 test('indexed queries preserve pre-optimization task order/counts for every active exam number and part',()=>{
  const load=createContentLoader(),old=createContentLoader({revision:'49a1fd7'}),now=load('src/lib/tasks.ts'),before=old('src/lib/tasks.ts');
@@ -11,8 +13,9 @@ test('indexed queries preserve pre-optimization task order/counts for every acti
   const selection={examType:model.examType,subjectId:model.subjectId,level:model.level};
   for(const examNumber of [undefined,...model.numbers.map(n=>n.number),99])for(const part of [undefined,1,2,3]){
    const filter={...selection,examNumber,part};
-   assert.deepEqual(now.getPracticeTaskIds(filter),before.getPracticeTaskIds(filter),JSON.stringify(filter));
-   assert.equal(now.getPracticeTaskCount(filter),before.getPracticeTaskCount(filter));
+   const ids=now.getPracticeTaskIds(filter),previous=before.getPracticeTaskIds(filter);
+   assert.deepEqual(retained(ids),previous,JSON.stringify(filter));
+   assert.equal(now.getPracticeTaskCount(filter),previous.length+ids.filter(id=>oge10PilotIds.includes(id)).length);
    assert.deepEqual(now.getPracticeTasks(filter),before.getPracticeTasks(filter));
   }
  }
@@ -28,8 +31,9 @@ test('query cache composes all taxonomy/source/prototype constraints, bounds chu
   for(const [,c]of group.filter((_,i)=>i%Math.max(1,Math.floor(group.length/8))===0)){
    const filter={examType:model.examType,subjectId:model.subjectId,level:model.level,examNumber:c[1],taxonomyTopicId:c[2],subtopicId:c[3],subtypeId:c[4],sourceCategoryId:c[5]};
    for(const variant of [filter,{...filter,sourceCategoryId:'fipi-demo'},{...filter,prototypeId:'unavailable-prototype'}]){
-    assert.deepEqual(now.getPracticeTaskIds(variant),before.getPracticeTaskIds(variant));
-    assert.equal(now.getPracticeTaskCount(variant),before.getPracticeTaskCount(variant));
+    const ids=now.getPracticeTaskIds(variant),previous=before.getPracticeTaskIds(variant);
+    assert.deepEqual(retained(ids),previous);
+    assert.equal(now.getPracticeTaskCount(variant),previous.length+ids.filter(id=>oge10PilotIds.includes(id)).length);
    }
   }
  }

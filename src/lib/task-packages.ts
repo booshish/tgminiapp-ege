@@ -2,12 +2,14 @@ import { taskPackageIndex } from "./task-package-index";
 import { registerTaskPackage, type Task, type PracticeTaskFilter } from "./tasks";
 import { getMetadataPlacement } from "./task-placement";
 import { matchesTaskTaxonomy } from "./task-taxonomy";
+import { isTaskAvailableToUser } from "./task-bank-availability";
 
 const pending = new Map<string, Promise<void>>();
 export async function ensureTaskPackages(filter?: PracticeTaskFilter, savedText = "", options: {maxPackages?:number;taskIds?:readonly string[]} = {}): Promise<void> {
   const exactIds = new Set(options.taskIds ?? []);
   const saved = taskPackageIndex.filter(p=>p.tasks.some(t=>exactIds.has(t.id)||savedText.includes(t.id)));
   const matching = taskPackageIndex.filter((p) => p.tasks.some((t) => (filter &&
+    (!filter.publicOnly || isTaskAvailableToUser(t)) &&
     t.examType[0] === filter.examType && t.subjectId === filter.subjectId &&
     (t.subjectId !== "math" || t.level === (filter.examType === "ЕГЭ" ? filter.level ?? "profile" : null)) &&
     (filter.examNumber !== undefined || filter.topicId || filter.prototypeId) &&

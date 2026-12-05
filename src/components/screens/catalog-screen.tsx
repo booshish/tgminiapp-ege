@@ -62,6 +62,7 @@ export function CatalogScreen({
     level: selection.level,
   });
   const filter = {
+    publicOnly: true,
     examType: selection.exam,
     subjectId: selection.subjectId,
     level: selection.level,
@@ -71,7 +72,7 @@ export function CatalogScreen({
   // This screen intentionally remains mounted to preserve its scroll/selection.
   // Draft keystrokes elsewhere must not rerun its whole prototype catalogue.
   const {availableTopics,availablePrototypes}=useMemo(()=>{
-  const filter={examType:selection.exam,subjectId:selection.subjectId,level:selection.level};
+  const filter={examType:selection.exam,subjectId:selection.subjectId,level:selection.level,publicOnly:true};
   const availableTasks = getPracticeTasks(filter);
   const availableTopics = theoryTopics
     .filter((topic) => topic.subjectId === selection.subjectId)

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "cataloguePrototypeId": "oge36-n10-count-ratio",
+  "records": [
+    {
+      "id": "oge-math-count-ratio-20261205-light",
+      "exact": "3/8",
+      "method": "enumeration-and-complement",
+      "expertReviewed": false,
+      "sha256": "040625b6db1cd47907c0b73b843499fe8547f18509fc5d472797cbf6ab271f12",
+      "family": "oge-10-not-red-ball",
+      "triple": [
+        "Вероятность",
+        "Случайные события",
+        "Равновозможные исходы"
+      ]
+    },
+    {
+      "id": "oge-math-count-ratio-20261205-models",
+      "exact": "37/100",
+      "method": "category-enumeration-and-complement",
+      "expertReviewed": false,
+      "sha256": "dee8d8e83d326ef0355688938836a7cd0f269493440d3942c71d79cc9ab15cb6",
+      "family": "oge-10-not-red-ball",
+      "triple": [
+        "Вероятность",
+        "Случайные события",
+        "Равновозможные исходы"
+      ]
+    },
+    {
+      "id": "oge-math-count-ratio-20261205-sequence",
+      "exact": "7/20",
+      "method": "exact-binomial-position-count",
+      "expertReviewed": false,
+      "sha256": "8696e0f7bd6b737c9c00dac6cdf791c349dcc088b17e5d7c972138e243224800",
+      "family": "oge-10-not-red-ball",
+      "triple": [
+        "Вероятность",
+        "Случайные события",
+        "Равновозможные исходы"
+      ]
+    }
+  ]
+}

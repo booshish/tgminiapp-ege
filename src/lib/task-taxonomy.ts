@@ -1,5 +1,6 @@
 import { taskTaxonomyData } from "./content/task-taxonomy-data";
 import { getExamDefinition, type ExamSelection } from "./exams";
+import { isTaskAvailableToUser } from "./task-bank-availability";
 
 export type TaxonomyFilters = { subtypeId?:string; taxonomyTopicId?:string; subtopicId?:string; sourceCategoryId?:string };
 export const taxonomyFilterKeys = ["subtypeId","taxonomyTopicId","subtopicId","sourceCategoryId"] as const;
@@ -31,9 +32,9 @@ export function clearNumberThemes(filters:TaxonomyFilters):TaxonomyFilters {
   return {taxonomyTopicId:undefined,subtopicId:undefined,subtypeId:undefined,sourceCategoryId:filters.sourceCategoryId};
 }
 /** Metadata only. Opening filters never downloads task conditions or answers. */
-export function getNumberTaxonomyOptions(selection:ExamSelection&{examNumber?:number}&TaxonomyFilters){
+export function getNumberTaxonomyOptions(selection:ExamSelection&{examNumber?:number;publicOnly?:boolean}&TaxonomyFilters){
   const model=getExamDefinition(selection);
-  const entries=Object.entries(taskTaxonomyData.assignments).filter(([,r])=>r[0]===model?.id&&r[1]===selection.examNumber);
+  const entries=Object.entries(taskTaxonomyData.assignments).filter(([id,r])=>r[0]===model?.id&&r[1]===selection.examNumber&&(!selection.publicOnly||isTaskAvailableToUser({id})));
   const options=(kind:TaxonomyNode["kind"],column:2|3|4)=>{
     const scoped=entries.filter(([,r])=>(!selection.sourceCategoryId||r[5]===selection.sourceCategoryId)&&(column===2||(!selection.taxonomyTopicId||r[2]===selection.taxonomyTopicId)&&(column!==4||!selection.subtopicId||r[3]===selection.subtopicId)));
     // Unreviewed broad labels stay in the general bank, not a claimed detailed taxonomy.

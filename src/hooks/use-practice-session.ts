@@ -3,17 +3,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Exam, Route, Selection, View } from "@/lib/navigation";
 import { getPracticeBankView } from "@/lib/tasks";
+import { isTaskAvailableToUser } from "@/lib/task-bank-availability";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { ensureTaskIds } from "@/lib/task-packages";
 import { useTaskPackages } from "@/hooks/use-task-packages";
 import { orderPracticeTasks } from "@/lib/practice-order";
 import { practiceViewStorageKey } from "@/lib/practice-view";
 import {
-  createPracticeSession,
+  createPracticeSession as createStoredPracticeSession,
   findRecentPracticeSession,
   getSessionTaskId,
   practiceContextKey,
-  practiceTaskIds,
+  practiceTaskIds as allPracticeTaskIds,
   rememberPracticePosition,
   defaultCatalogSelection,
   normalizeCatalogSelection,
@@ -36,6 +37,14 @@ type Props = {
   exam: Exam;
   setExam: (exam: Exam) => void;
 };
+
+const practiceTaskIds = (selection: CatalogSelection) => allPracticeTaskIds(selection).filter(id=>isTaskAvailableToUser({id}));
+function createPracticeSession(...args: Parameters<typeof createStoredPracticeSession>) {
+  const session=createStoredPracticeSession(...args);
+  session.taskIds=session.taskIds.filter(id=>isTaskAvailableToUser({id}));
+  session.lastPosition=Math.max(0,session.taskIds.indexOf(args[2]??session.taskIds[0]));
+  return session;
+}
 
 export function catalogRoute(selection: CatalogSelection): Selection {
   return {
@@ -177,12 +186,20 @@ export function usePracticeSession({
       route.level &&
       (route.exam ?? routeTask?.examType[0]) === "ОГЭ"),
   );
-  const cachedSession = requestedId && Object.hasOwn(sessions, requestedId)
+  const storedSession = requestedId && Object.hasOwn(sessions, requestedId)
     ? sessions[requestedId]
     : undefined;
+  // The lossless parser retains historical IDs. Scope only the screen projection,
+  // never delete saved attempts/drafts when a release is temporarily unavailable.
+  const cachedSession = useMemo(() => {
+    if (!storedSession) return undefined;
+    const taskIds=storedSession.taskIds.filter(id=>isTaskAvailableToUser({id}));
+    const anchor=storedSession.lastTaskId??storedSession.taskIds[storedSession.lastPosition];
+    return {...storedSession,taskIds,lastPosition:Math.max(0,taskIds.indexOf(anchor))};
+  },[storedSession]);
   const selectionMatches =
     !cachedSession ||
-    ((!route.exam || route.exam === cachedSession.selection.exam) &&
+    (cachedSession.taskIds.every(id=>isTaskAvailableToUser({id})) && (!route.exam || route.exam === cachedSession.selection.exam) &&
       (!route.subjectId || route.subjectId === cachedSession.selection.subjectId) &&
       (!route.level ||
         cachedSession.selection.exam === "ОГЭ" ||
@@ -342,7 +359,8 @@ export function usePracticeSession({
       starting.current = true;
       const origin = latestRoute.current;
       setPackageError("");
-      const recent = findRecentPracticeSession(sessions, selection, true, activeId);
+      const found = findRecentPracticeSession(sessions, selection, true, activeId);
+      const recent = found?.taskIds.every(id=>isTaskAvailableToUser({id})) ? found : undefined;
       const candidate = initialTaskId ?? (recent ? getSessionTaskId(recent) : undefined) ?? practiceTaskIds(selection)[0];
       try {
         await ensureTaskIds(candidate ? [candidate] : []);

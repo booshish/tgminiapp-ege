@@ -45,8 +45,11 @@ test("catalogue puts the working full-variant entry after selection and before i
       if(variants.length)assert.match(html, /Начать вариант/);
       else assert.doesNotMatch(html,/Начать вариант/);
       assert.equal((html.match(/<option value="[1-5]"/g) ?? []).length, variants.length);
-      const firstCount = getPracticeTaskCount({ examType: definition.examType, subjectId: "math", level: definition.level, examNumber: 1 });
-      assert.ok(html.includes(`Задач: ${firstCount} ·`));
+      const firstCount = getPracticeTaskCount({ examType: definition.examType, subjectId: "math", level: definition.level, examNumber: 1, publicOnly:true });
+      const firstCard=html.match(/<button[^>]*data-catalog-number="1"[^>]*>[\s\S]*?<\/button>/)?.[0];
+      assert.ok(firstCard);
+      if(firstCount)assert.ok(firstCard.includes(`Задач: ${firstCount} ·`));
+      else assert.match(firstCard,/<button[^>]*disabled=""/);
       if (definition.level === "base") assert.doesNotMatch(html, /id="catalog-part-2"|часть 2 — самопроверка/);
     }
   }

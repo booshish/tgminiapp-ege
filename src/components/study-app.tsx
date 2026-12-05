@@ -39,7 +39,7 @@ import { useDemoProgress } from "@/hooks/use-demo-progress";
 import { useStudyNavigation } from "@/hooks/use-study-navigation";
 import { useTaskPackages } from "@/hooks/use-task-packages";
 import { usePhoneLayout } from "@/hooks/use-phone-layout";
-import { taskBankAvailable, taskBankViewBlocked } from "@/lib/task-bank-availability";
+import { taskBankAvailable, taskBankViewBlocked, isTaskAvailableToUser } from "@/lib/task-bank-availability";
 import { usePracticeSession } from "@/hooks/use-practice-session";
 import { PracticeWorkspace } from "@/components/practice-workspace";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
@@ -610,7 +610,7 @@ export function StudyApp() {
               </button>
             </div>
           )}
-          {taskBankViewBlocked(route.view, route.bookmarkKind) ? <section className="empty-state" role="status">
+          {taskBankViewBlocked(route.view, route.bookmarkKind, route.taskId ?? practice.currentTask?.id) ? <section className="empty-state" role="status">
             <h1>Банк заданий временно недоступен</h1>
             <p>Задания сохранены. Теория и остальные разделы продолжают работать; ваши черновики и история не удалены.</p>
             <button type="button" className="button button-primary" onClick={() => open("theory")}>Открыть теорию</button>
@@ -651,9 +651,9 @@ export function StudyApp() {
               onShuffle={shufflePractice}
               mockState={mock.state}
               mockReady={mock.ready}
-              onVariant={startVariant}
-              onResumeVariant={resumeVariant}
-              onOpenVariants={() => { catalogScroll.capture(); mock.open(null); navigate("mock", { exam: practice.catalog.exam, subjectId: practice.catalog.subjectId, level: practice.catalog.level }); }}
+              onVariant={taskBankAvailable ? startVariant : undefined}
+              onResumeVariant={taskBankAvailable ? resumeVariant : undefined}
+              onOpenVariants={taskBankAvailable ? () => { catalogScroll.capture(); mock.open(null); navigate("mock", { exam: practice.catalog.exam, subjectId: practice.catalog.subjectId, level: practice.catalog.level }); } : undefined}
               onMistakes={() => open("mistakes")}
               onSaved={() => navigate("favorites", { bookmarkKind: "task" })}
               onContinue={practice.resumeTarget ? continuePractice : undefined}
@@ -707,7 +707,7 @@ export function StudyApp() {
               <PracticeWorkspace selection={session.selection} taskIds={session.taskIds} task={currentTask}
                 focusExit={concentrating ? <button type="button" className="focus-toggle practice-focus-exit" aria-label="Выйти из режима концентрации" aria-pressed="true" onClick={toggleConcentration}><X size={21} aria-hidden="true"/><span>Выйти</span></button> : undefined}
                 drafts={session.states} learning={state} historical={session.historicalContext}
-                onApply={selected=>practice.start(selected,practiceTaskIds(selected)[0])} onOpenTask={practice.openTask} onBack={practice.returnToCatalog}>
+                onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={practice.returnToCatalog}>
               {nav=>currentTask?<TaskScreen
                 key={`${session.id}:${currentTask.id}`}
                 task={currentTask}

@@ -16,7 +16,7 @@ export function NumberTrainingFilters({ selection, onApply }: {
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   if (selection.mode !== "number" || !selection.examNumber) return null;
-  const options = getNumberTaxonomyOptions({ ...selection, examType: selection.exam });
+  const options = getNumberTaxonomyOptions({ ...selection, examType: selection.exam, publicOnly:true });
   const filtered = taxonomyFilterKeys.some(key => selection[key]);
   const themed = Boolean(selection.taxonomyTopicId || selection.subtopicId || selection.subtypeId);
   const selectedId = selection.subtypeId ?? selection.subtopicId ?? selection.taxonomyTopicId;

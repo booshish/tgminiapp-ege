@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-27",
+  "checkedAt": "2026-12-05",
   "structureVersion": "2027-placement-v1",
   "nodes": {
     "math-topic-feacf3291f17": {
@@ -53649,6 +53649,30 @@
       "informatics-topic-2f43186d9890",
       "informatics-subtopic-acc428328299",
       "informatics-subtype-expression-file",
+      "tochka-original"
+    ],
+    "oge-math-count-ratio-20261205-light": [
+      "oge-math",
+      10,
+      "math-topic-d958bcca6b73",
+      "math-subtopic-998449d41307",
+      "math-subtype-oge-10-not-red-ball",
+      "tochka-original"
+    ],
+    "oge-math-count-ratio-20261205-models": [
+      "oge-math",
+      10,
+      "math-topic-d958bcca6b73",
+      "math-subtopic-998449d41307",
+      "math-subtype-oge-10-not-red-ball",
+      "tochka-original"
+    ],
+    "oge-math-count-ratio-20261205-sequence": [
+      "oge-math",
+      10,
+      "math-topic-d958bcca6b73",
+      "math-subtopic-998449d41307",
+      "math-subtype-oge-10-not-red-ball",
       "tochka-original"
     ]
   },
@@ -331896,6 +331920,126 @@
         }
       },
       "sourceContentSha256": "e5437cfdfd16475d500e8051211a1dfb4404c8d7be8c154568dfaa8466793b35"
+    },
+    {
+      "taskId": "oge-math-count-ratio-20261205-light",
+      "modelId": "oge-math",
+      "number": 10,
+      "active": true,
+      "topicId": "math-topic-d958bcca6b73",
+      "subtopicId": "math-subtopic-998449d41307",
+      "subtypeId": "math-subtype-oge-10-not-red-ball",
+      "reviewStatus": "authored-family-reviewed",
+      "evidence": "docs/oge10-pilot-verification.json",
+      "skill": "Равновозможные исходы",
+      "difficulty": {
+        "value": "standard",
+        "status": "author-level-not-official-difficulty"
+      },
+      "source": {
+        "category": "tochka-original",
+        "sourceIds": [
+          "tochka-project-original"
+        ],
+        "originYear": null,
+        "requirementsYear": 2027,
+        "identifier": "oge-math-count-ratio-20261205-light",
+        "sourceFiles": [
+          "scripts/original-oge10-pilot.mjs"
+        ],
+        "evidenceSourceIds": [
+          "tochka-project-original"
+        ],
+        "rightsStatus": "project-authorship-declared-not-independent-legal-opinion"
+      },
+      "codifier": {
+        "status": "pending-individual-mapping",
+        "requirementsReference": {
+          "url": "https://examlab.ru/fipi/oge-2027-matematika-specifikaciya.pdf",
+          "pdfPage": 9
+        }
+      },
+      "sourceContentSha256": "040625b6db1cd47907c0b73b843499fe8547f18509fc5d472797cbf6ab271f12"
+    },
+    {
+      "taskId": "oge-math-count-ratio-20261205-models",
+      "modelId": "oge-math",
+      "number": 10,
+      "active": true,
+      "topicId": "math-topic-d958bcca6b73",
+      "subtopicId": "math-subtopic-998449d41307",
+      "subtypeId": "math-subtype-oge-10-not-red-ball",
+      "reviewStatus": "authored-family-reviewed",
+      "evidence": "docs/oge10-pilot-verification.json",
+      "skill": "Равновозможные исходы",
+      "difficulty": {
+        "value": "standard",
+        "status": "author-level-not-official-difficulty"
+      },
+      "source": {
+        "category": "tochka-original",
+        "sourceIds": [
+          "tochka-project-original"
+        ],
+        "originYear": null,
+        "requirementsYear": 2027,
+        "identifier": "oge-math-count-ratio-20261205-models",
+        "sourceFiles": [
+          "scripts/original-oge10-pilot.mjs"
+        ],
+        "evidenceSourceIds": [
+          "tochka-project-original"
+        ],
+        "rightsStatus": "project-authorship-declared-not-independent-legal-opinion"
+      },
+      "codifier": {
+        "status": "pending-individual-mapping",
+        "requirementsReference": {
+          "url": "https://examlab.ru/fipi/oge-2027-matematika-specifikaciya.pdf",
+          "pdfPage": 9
+        }
+      },
+      "sourceContentSha256": "dee8d8e83d326ef0355688938836a7cd0f269493440d3942c71d79cc9ab15cb6"
+    },
+    {
+      "taskId": "oge-math-count-ratio-20261205-sequence",
+      "modelId": "oge-math",
+      "number": 10,
+      "active": true,
+      "topicId": "math-topic-d958bcca6b73",
+      "subtopicId": "math-subtopic-998449d41307",
+      "subtypeId": "math-subtype-oge-10-not-red-ball",
+      "reviewStatus": "authored-family-reviewed",
+      "evidence": "docs/oge10-pilot-verification.json",
+      "skill": "Равновозможные исходы",
+      "difficulty": {
+        "value": "standard",
+        "status": "author-level-not-official-difficulty"
+      },
+      "source": {
+        "category": "tochka-original",
+        "sourceIds": [
+          "tochka-project-original"
+        ],
+        "originYear": null,
+        "requirementsYear": 2027,
+        "identifier": "oge-math-count-ratio-20261205-sequence",
+        "sourceFiles": [
+          "scripts/original-oge10-pilot.mjs"
+        ],
+        "evidenceSourceIds": [
+          "tochka-project-original"
+        ],
+        "rightsStatus": "project-authorship-declared-not-independent-legal-opinion"
+      },
+      "codifier": {
+        "status": "pending-individual-mapping",
+        "requirementsReference": {
+          "url": "https://examlab.ru/fipi/oge-2027-matematika-specifikaciya.pdf",
+          "pdfPage": 9
+        }
+      },
+      "sourceContentSha256": "8696e0f7bd6b737c9c00dac6cdf791c349dcc088b17e5d7c972138e243224800"
     }
   ],
   "directions": [
@@ -332333,7 +332477,7 @@
           },
           "status": "PARTIAL",
           "complete": false,
-          "taskCount": 13,
+          "taskCount": 16,
           "groups": [
             {
               "subtypeId": null,
@@ -332348,7 +332492,7 @@
               "topicId": "math-topic-d958bcca6b73",
               "subtopicId": "math-subtopic-998449d41307",
               "sourceCategory": "tochka-original",
-              "count": 10,
+              "count": 13,
               "status": "authored-family-reviewed"
             }
           ],
@@ -359665,9 +359809,9 @@
     "subtypes": 240,
     "topics": 168,
     "subtopics": 138,
-    "sourceTasks": 6279,
-    "activeTasks": 6258,
-    "reviewedDetailedTasks": 5025,
+    "sourceTasks": 6282,
+    "activeTasks": 6261,
+    "reviewedDetailedTasks": 5028,
     "broadTopicOnlyTasks": 1233,
     "unconfirmedOriginTasks": 0,
     "individualCodifierMappingsConfirmed": 0,
@@ -359679,6 +359823,6 @@
     "Все связи с кодификатором пока уровня номера; индивидуальная привязка требует содержательной проверки",
     "Происхождение собственных задач подтверждено декларацией и файлами проекта, не независимой правовой экспертизой",
     "Год экзамена не выдаётся за год происхождения материала",
-    "Новые материалы не создавались и не импортировались"
+    "Классификатор не создаёт и не импортирует задания; новые авторские партии учитываются только после отдельного проверенного релиза"
   ]
 }

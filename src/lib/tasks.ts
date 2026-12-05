@@ -16,6 +16,7 @@ import type { SubjectId } from "./subjects";
 import { taskPackageIndex } from "./task-package-index";
 import { getTaskView, getMetadataPlacement } from "./task-placement";
 import { matchesTaskTaxonomy, type TaxonomyFilters } from "./task-taxonomy";
+import { isTaskAvailableToUser } from "./task-bank-availability";
 export type { SubjectId } from "./subjects";
 
 export type { Exam } from "./navigation";
@@ -24,6 +25,8 @@ export type AnswerRule =
 
 export type Task = {
   id: string;
+  /** Editorial catalogue reference; runtime prototype and grading stay unchanged. */
+  editorialPrototypeId?: string;
   originExam?: Pick<Task,"examVersionId"|"examYear"|"examNumber"|"part"|"scoring"|"availability">;
   activeTheoryTopicId?: string;
   placementReview?: {version:string;compatible:boolean;criteriaCompatible:boolean;reason:string};
@@ -74,6 +77,7 @@ export type Task = {
 
 /** Task topics may exist before a corresponding theory article is published. */
 export const taskTopicLabels: Record<string, string> = {
+  "oge-math-n10": "Вероятность",
   "trigonometric-equations": "Тригонометрические уравнения",
   "number-theory": "Теория чисел",
 };
@@ -1243,6 +1247,7 @@ export const practicePrototypes = [...prototypes, ...informaticsPrototypes, ...p
 const selectableTasks = practiceBank.filter((task) => task.publication.id === task.id && getPublicationDecision(task.publication).allowed);
 
 export type PracticeTaskFilter = TaxonomyFilters & {
+  publicOnly?: boolean;
   examType: Exam;
   subjectId?: SubjectId;
   level?: ExamLevel | null;
@@ -1302,6 +1307,7 @@ export function getPracticeTasks(filter: PracticeTaskFilter): Task[] {
       task.subjectId === definition.subjectId &&
       task.level === definition.level &&
       task.availability !== "history-only" &&
+      (!filter.publicOnly || isTaskAvailableToUser(task)) &&
       (filter.examNumber === undefined ||
         task.examNumber === filter.examNumber) &&
       (!filter.topicId || task.topicId === filter.topicId) &&
@@ -1318,7 +1324,7 @@ function practiceCandidateIds(filter:PracticeTaskFilter):readonly string[]{
   const definition = getExamDefinition(filter);
   if (!definition?.available || (filter.examNumber !== undefined && !definition.numbers.some(n=>n.number===filter.examNumber))) return [];
   if(candidateRevision!==selectableTasks.length){candidateQueries.clear();candidateRevision=selectableTasks.length;}
-  const key=JSON.stringify([definition.id,filter.examNumber,filter.topicId,filter.prototypeId,filter.part,filter.subtypeId,filter.taxonomyTopicId,filter.subtopicId,filter.sourceCategoryId]);
+  const key=JSON.stringify([definition.id,filter.examNumber,filter.topicId,filter.prototypeId,filter.part,filter.subtypeId,filter.taxonomyTopicId,filter.subtopicId,filter.sourceCategoryId,filter.publicOnly]);
   const cached=candidateQueries.get(key);
   if(cached){candidateQueries.delete(key);candidateQueries.set(key,cached);return cached;}
   // Stable order does not depend on which shard happened to arrive first.
@@ -1327,7 +1333,7 @@ function practiceCandidateIds(filter:PracticeTaskFilter):readonly string[]{
     getMetadataPlacement(t).available && (filter.examNumber === undefined || getMetadataPlacement(t).number === filter.examNumber) &&
     (!filter.topicId || t.topicId === filter.topicId) && (!filter.prototypeId || t.prototypeId === filter.prototypeId) &&
     (!filter.part || definition.numbers.find(n=>n.number===getMetadataPlacement(t).number)?.part===filter.part) &&
-    t.level === definition.level && matchesTaskTaxonomy(t,filter)).map(t=>t.id)];
+    t.level === definition.level && (!filter.publicOnly || isTaskAvailableToUser(t)) && matchesTaskTaxonomy(t,filter)).map(t=>t.id)];
   candidateQueries.set(key,ids);
   if(candidateQueries.size>256)candidateQueries.delete(candidateQueries.keys().next().value!);
   return ids;

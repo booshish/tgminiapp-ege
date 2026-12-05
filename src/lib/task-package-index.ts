@@ -58929,5 +58929,50 @@ export const taskPackageIndex: {file: string; sha256: string; tasks: (Pick<Task,
         "examYear": 2027
       }
     ]
+  },
+  {
+    "file": "oge-math-2027-draft-n10-338a35afd7ec0b63.json",
+    "sha256": "338a35afd7ec0b63a0e888ab6d9c0115cc952be13783455ef851268d44029e66",
+    "tasks": [
+      {
+        "id": "oge-math-count-ratio-20261205-light",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 10,
+        "topicId": "oge-math-n10",
+        "prototypeId": "oge-math-n10-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-count-ratio-20261205-models",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 10,
+        "topicId": "oge-math-n10",
+        "prototypeId": "oge-math-n10-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-count-ratio-20261205-sequence",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 10,
+        "topicId": "oge-math-n10",
+        "prototypeId": "oge-math-n10-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      }
+    ]
   }
 ];
