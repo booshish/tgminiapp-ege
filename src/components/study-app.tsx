@@ -42,6 +42,7 @@ import { usePhoneLayout } from "@/hooks/use-phone-layout";
 import { taskBankAvailable, taskBankViewBlocked, isTaskAvailableToUser } from "@/lib/task-bank-availability";
 import { usePracticeSession } from "@/hooks/use-practice-session";
 import { PracticeWorkspace } from "@/components/practice-workspace";
+import {lastSuccessfulSolution,repetitionPeriod} from "@/lib/task-repetition";
 import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import {restorationOffer} from "@/lib/streak-restoration";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
@@ -114,7 +115,7 @@ export function StudyApp() {
     setFocusMode,
     setBreakReminderMinutes,
     recordAnswer,
-    recordPracticeAnswer,recordSkip,recoverStreak,
+    recordPracticeAnswer,recordSkip,recoverStreak,setRepetitionHours,
     confirmPracticeSelfAssessment,
     confirmSelfAssessment,
     recordSolutionViewed,
@@ -217,7 +218,7 @@ export function StudyApp() {
   const activeView = route.view === "tasks" || route.view === "mock" || (route.view === "favorites" && route.bookmarkKind === "task") ? "catalog" : route.view === "review" ? "trainer" : route.view;
   const { currentTask, session } = practice;
   const recovery=useMemo(()=>restorationOffer(state.game),[state.game]);
-  const currentAttemptStatus=useMemo(()=>currentTask?practiceAttemptStatus(state,currentTask.id):undefined,[state,currentTask]);
+  const currentAttemptStatus=useMemo(()=>currentTask?practiceAttemptStatus(state,currentTask.id,now.getTime()):undefined,[state,currentTask,now]);
   const [recoveryMessage,setRecoveryMessage]=useState("");
   const [recovering,setRecovering]=useState(false);
   const recoveryPanel=<>{recovery&&<section className="empty-state" aria-label="Восстановление серии"><p>Серия из {recovery.value} решённых заданий прервалась. Можно восстановить её один раз в 7 суток. Ошибка или пропуск останется в истории.</p><button className="button button-secondary" disabled={recovering} onClick={async()=>{if(recovering)return;setRecovering(true);try{await recoverStreak(recovery.lossId);setRecoveryMessage("Серия восстановлена.");}catch(e){setRecoveryMessage(e instanceof Error?e.message:"Восстановление недоступно.");}finally{setRecovering(false);}}}>Восстановить серию</button></section>}{recoveryMessage&&<p role="status">{recoveryMessage}</p>}</>;
@@ -290,6 +291,14 @@ export function StudyApp() {
       document.removeEventListener("visibilitychange", update);
     };
   }, []);
+
+  useEffect(()=>{
+    const deadlines=[...new Set(state.events.map(e=>e.taskId))].map(id=>lastSuccessfulSolution(state,id).timestamp)
+      .filter((t):t is number=>t!==null).map(t=>t+repetitionPeriod(state)*3600000).filter(t=>t>now.getTime());
+    if(!deadlines.length)return;
+    const timer=window.setTimeout(()=>setNow(new Date()),Math.min(2147483647,Math.max(1,Math.min(...deadlines)-Date.now())));
+    return()=>window.clearTimeout(timer);
+  },[state,now]);
 
   // History/query changes and phone/tablet transitions can bypass open(view).
   // Close the drawer on navigation, breakpoint changes, or concentration.
@@ -713,14 +722,14 @@ export function StudyApp() {
                 <h1>Открываем подборку</h1>
               </section>
             ) : !session.invalidContext ? (
-              <PracticeWorkspace selection={session.selection} taskIds={session.taskIds} task={currentTask}
+              <PracticeWorkspace now={now.getTime()} selection={session.selection} taskIds={session.taskIds} task={currentTask}
                 onSkip={recordSkip}
                 recoveryPanel={recoveryPanel}
                 focusExit={concentrating ? <button type="button" className="focus-toggle practice-focus-exit" aria-label="Выйти из режима концентрации" aria-pressed="true" onClick={toggleConcentration}><X size={21} aria-hidden="true"/><span>Выйти</span></button> : undefined}
                 drafts={session.states} learning={state} historical={session.historicalContext}
                 onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={practice.returnToCatalog}>
               {nav=>currentTask?<TaskScreen
-                key={`${session.id}:${currentTask.id}`}
+                key={`${session.id}:${currentTask.id}:${currentAttemptStatus?.cycleStart}`}
                 task={currentTask}
                 bookmarked={studyTools.isBookmarked("task", currentTask.id)}
                 onBookmark={studyTools.ready ? () => studyTools.toggleBookmark({
@@ -820,6 +829,7 @@ export function StudyApp() {
               onThemeChange={setTheme}
               onFocusModeChange={setFocusMode}
               onBreakReminderChange={setBreakReminderMinutes}
+              onRepetitionHours={setRepetitionHours}
               onHelp={openHelp}
               onClear={() => {
                 const practiceCleared = practice.reset();

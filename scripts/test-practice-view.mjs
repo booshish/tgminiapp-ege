@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createContentLoader,projectRoot } from "./content-source-loader.mjs";
+Date.now=()=>Date.parse('2026-10-28T12:02:00.000Z');
 const load=createContentLoader(),view=load("src/lib/practice-view.ts"),bank=load("src/lib/tasks.ts"),practice=load("src/lib/practice.ts");
 const {emptyLearningState}=load("src/lib/learning-events.ts"),{emptyGameState,recordSelfAssessment}=load("src/lib/gamification.ts");
 const {appendCheckedAnswer}=load("src/lib/learning-mutations.ts"),{getTaskXPScoringRule}=load("src/lib/exam-scores.ts");
@@ -23,13 +24,13 @@ test("viewing, skipping, drafts and wrong answers do not complete tasks or mutat
   assert.deepEqual(view.visiblePracticeIds([task.id],view.practiceStatuses(correct),false),[task.id]);
   assert.equal(appendCheckedAnswer(correct,task,"0.8",true,"view-correct").xpAwarded,0);
 });
-test("legacy correct results survive filtering; an unchecked form never invents a completion",()=>{
+test("undated legacy results remain in history but are available for repetition",()=>{
   const state={...fresh(),legacyRecords:[{taskId:task.id,correct:true,attempts:1}]};
-  assert.equal(view.practiceStatus(view.practiceStatuses(state),task.id).completed,true);
+  assert.equal(view.practiceStatus(view.practiceStatuses(state),task.id).completed,false);
   const forged={...practice.emptyTaskState(),answer:"99",attempt:{id:"forged",correct:true}};
   assert.equal(view.practiceStatus(view.practiceStatuses(fresh(),{[task.id]:forged}),task.id).completed,false);
 });
-test("only a committed self-assessment, including zero, completes a self-check without claiming expert correctness",()=>{
+test("partial self-assessment does not invent a successful timestamp",()=>{
   const self=load("src/lib/task-placement.ts").getTaskOrigin(bank.getPracticeBankView().find(t=>t.answerRule.type==="self"&&getTaskXPScoringRule(t)));
   assert.ok(self);
   const draft={...practice.emptyTaskState(),selfWork:"Мой черновик",selfDraftScore:1,selfSolutionVisible:true};
@@ -38,7 +39,7 @@ test("only a committed self-assessment, including zero, completes a self-check w
   const event={kind:"self_assessed",id:"view-self-zero",taskId:self.id,subjectId:self.subjectId,examType:self.examType[0],level:self.level,examNumber:self.examNumber,examVersionId:self.examVersionId,examYear:self.examYear,part:2,answerFormat:"extended",createdAt:"2026-10-28T12:00:00.000Z",score:0,maxScore:rule.maxPrimaryScore};
   const state=fresh();state.game=recordSelfAssessment(state.game,event,[],rule);
   const status=view.practiceStatus(view.practiceStatuses(state),self.id);
-  assert.equal(status.completed,true);assert.equal(status.kind,"self-assessed");assert.match(status.label,/Самопроверка: 0/);
+  assert.equal(status.completed,false);assert.equal(status.kind,"self-assessed");assert.match(status.label,/Самопроверка: 0/);
   assert.equal(state.game.xpEvents[0].xp,0);assert.deepEqual(state.game.checks,[]);
 });
 test("view preferences are bounded, lossless and separate from drafts/events; defaults hide solved",()=>{

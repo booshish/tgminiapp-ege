@@ -374,6 +374,7 @@ export function useDemoProgress(enabled = true) {
     setTheme,
     setFocusMode,
     setBreakReminderMinutes,
+    setRepetitionHours:(repetitionHours:24|72|168)=>updateState(previous=>({...previous,repetitionHours})),
     rememberTask,
     recordAnswer,
     recordPracticeAnswer,recordSkip,recoverStreak,

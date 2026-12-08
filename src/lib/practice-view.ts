@@ -2,13 +2,15 @@ import type { LearningState } from "./learning-events";
 import type { PracticeTaskState } from "./practice";
 import { checkTaskAnswer, getPracticeBankView } from "./tasks";
 
+import {currentlySolved} from "./task-repetition";
+
 export const practiceViewStorageKey="tochka-practice-view-v1";
 export const practicePageSize=12;
 export type PracticeStatus={kind:"new"|"draft"|"incorrect"|"correct"|"self-assessed";label:string;completed:boolean};
 const fresh:PracticeStatus={kind:"new",label:"Не решено",completed:false};
 
 /** Read-only projection of existing verified ledgers. Looking/skipping is never completion. */
-export function practiceStatuses(state:LearningState,drafts:Record<string,PracticeTaskState>={}):Map<string,PracticeStatus>{
+export function practiceStatuses(state:LearningState,drafts:Record<string,PracticeTaskState>={},now=Date.now()):Map<string,PracticeStatus>{
   const statuses=new Map<string,PracticeStatus>();
   const answer=(id:string,correct:boolean)=>{
     if(statuses.get(id)?.completed&&!correct)return;
@@ -30,6 +32,12 @@ export function practiceStatuses(state:LearningState,drafts:Record<string,Practi
   const practiceAssessments=new Set(state.events.filter(e=>e.kind==="self_assessed"&&e.practiceAttempt).map(e=>e.id));
   for(const assessment of state.game.xpEvents)if(assessment.kind==="self_assessment"){
     statuses.set(assessment.taskId,{kind:"self-assessed",label:`Самопроверка: ${assessment.score} из ${assessment.scoring.maxPrimaryScore}`,completed:!practiceAssessments.has(assessment.attemptId)||assessment.score===assessment.scoring.maxPrimaryScore});
+  }
+  for(const e of state.events)if(e.kind==="self_assessed"&&e.score===e.maxScore&&currentlySolved(state,e.taskId,now)){
+    statuses.set(e.taskId,{kind:"self-assessed",label:`Самопроверка: ${e.score} из ${e.maxScore}`,completed:true});
+  }
+  for(const [id,status] of statuses){
+    if(status.completed&&!currentlySolved(state,id,now))statuses.set(id,status.kind==="self-assessed"?{...status,completed:false}:{...fresh});
   }
   return statuses;
 }

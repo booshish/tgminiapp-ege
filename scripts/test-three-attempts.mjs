@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createContentLoader} from './content-source-loader.mjs';
+Date.now=()=>Date.parse('2026-12-05T12:01:00.000Z');
 const load=createContentLoader(),{practiceBank}=load('src/lib/tasks.ts');
 const {emptyLearningState,parseLearningState}=load('src/lib/learning-events.ts');
 const {appendCheckedAnswer,appendPracticeSkip}=load('src/lib/learning-mutations.ts');

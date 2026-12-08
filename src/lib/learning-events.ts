@@ -67,6 +67,7 @@ export type LearningState = {
   theme: "light" | "dark";
   focusMode: boolean;
   breakReminderMinutes: 0 | 90 | 120;
+  repetitionHours?: 24 | 72 | 168;
   game: GameState;
 };
 
@@ -83,6 +84,7 @@ export const emptyLearningState: LearningState = {
   theme: "light",
   focusMode: false,
   breakReminderMinutes: 120,
+  repetitionHours: 72,
   game: emptyGameState(),
 };
 
@@ -362,6 +364,7 @@ export function parseLearningState(
     legacyRecords: parseLegacyRecords(
       modern ? modern.legacyRecords : legacy?.records,
     ),
+    repetitionHours: modern?.repetitionHours === 24 || modern?.repetitionHours === 168 ? modern.repetitionHours : 72,
     fontScale: modern?.fontScale === "large" || modern?.fontScale === "huge"
       ? modern.fontScale : "standard",
     // Removed system/comfort options migrate to the original light theme.

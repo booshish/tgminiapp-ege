@@ -19,6 +19,7 @@ type Props = {
   onThemeChange: (theme: "light" | "dark") => void;
   onFocusModeChange: (enabled: boolean) => void;
   onBreakReminderChange: (minutes: 90 | 120 | 0) => void;
+  onRepetitionHours: (hours:24|72|168) => void;
   onHelp: () => void;
   onClear: () => boolean;
   onPremium: () => void;
@@ -34,6 +35,7 @@ export function ProfileScreen({
   onThemeChange,
   onFocusModeChange,
   onBreakReminderChange,
+  onRepetitionHours,
   onHelp,
   onClear,
   onPremium,
@@ -51,6 +53,12 @@ export function ProfileScreen({
     setConfirm(false);
     deleteButton.current?.focus();
   };
+  const repetitionSetting=<div key="repetition" className="setting-row">
+    <div><h3>Повторное появление решённых заданий</h3><p>От последнего успешного решения каждой задачи. История и XP сохраняются.</p></div>
+    <select aria-label="Повторное появление решённых заданий" value={state.repetitionHours??72} onChange={e=>onRepetitionHours(Number(e.target.value) as 24|72|168)}>
+      <option value={24}>1 день</option><option value={72}>3 дня</option><option value={168}>1 неделя</option>
+    </select>
+  </div>;
   const textSetting = (
     <div key="text" data-setting="text" className="setting-row">
       <div>
@@ -198,8 +206,8 @@ export function ProfileScreen({
     <section key="settings" className="settings-card profile-settings">
       <h2>Настройки</h2>
       {isPhone
-        ? [appearanceSetting, focusSetting, breaksSetting, textSetting]
-        : [textSetting, appearanceSetting, focusSetting, breaksSetting]}
+        ? [appearanceSetting, focusSetting, breaksSetting, textSetting, repetitionSetting]
+        : [textSetting, appearanceSetting, focusSetting, breaksSetting, repetitionSetting]}
 
     </section>
   );

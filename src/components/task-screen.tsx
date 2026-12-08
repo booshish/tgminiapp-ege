@@ -32,7 +32,7 @@ export type TaskScreenProps = {
     id: string;
     xpAwarded: number;
   } | Promise<{id:string;xpAwarded:number}>;
-  attemptStatus?:{attempts:number;closed:boolean;correct:boolean;skipped:boolean};
+  attemptStatus?:{attempts:number;closed:boolean;correct:boolean;skipped:boolean;cycleStart?:number;attemptIds?:string[]};
   recoveryPanel?:ReactNode;
   onSolutionViewed: (task: Task, attemptId: string) => void;
   maxPrimaryScore?: number | null;
@@ -83,9 +83,10 @@ function TaskAttempt({
   recoveryPanel,
 }: TaskScreenProps) {
   const phoneLayout = usePhoneLayout();
-  const { answer, validationMessage, attempt } = value;
+  const { answer, validationMessage } = value;
+  const attempt = value.attempt && (!attemptStatus?.cycleStart || attemptStatus.attemptIds?.includes(value.attempt.id)) ? value.attempt : null;
   const solutionVisible = attempt !== null && value.solutionVisible;
-  const submittedAttemptRef = useRef(value.attempt);
+  const submittedAttemptRef = useRef(attempt);
   const solutionViewedRef = useRef(value.solutionViewed);
   const [awardedXP, setAwardedXP] = useState(0);
   const [checking,setChecking]=useState(false);

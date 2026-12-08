@@ -17,13 +17,13 @@ import {StreakSummary} from "./game-motivation";
 import {getGameSummary} from "@/lib/gamification";
 
 type Navigation={onNext:()=>void;canNext:boolean;onPrevious:()=>void;canPrevious:boolean};
-type Props={selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
+type Props={now?:number;selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
   onSkip?:(task:Task)=>Promise<void>;recoveryPanel?:ReactNode;
   focusExit?:ReactNode;onApply:(selection:CatalogSelection)=>Promise<void>;onOpenTask:(id:string)=>Promise<boolean|void>;onBack:()=>void;children:(nav:Navigation)=>ReactNode};
 const zeroPosition=():PracticeViewPosition=>({page:0,top:0,ancestors:[]});
 
 /** Presentation only: the existing session, drafts and answer engine remain authoritative. */
-export function PracticeWorkspace({selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children,onSkip,recoveryPanel}:Props){
+export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children,onSkip,recoveryPanel}:Props){
   const key=practiceContextKey(selection);
   const [preferences,setPreferences]=useState<PracticeViewPreferences>(emptyPracticeView);
   const [initialized,setInitialized]=useState(false);
@@ -57,7 +57,7 @@ export function PracticeWorkspace({selection,taskIds,task,drafts,learning,histor
     // context's saved feed page rather than erasing its presentation state.
   },[key]);
 
-  const statuses=useMemo(()=>practiceStatuses(learning,drafts),[learning,drafts]);
+  const statuses=useMemo(()=>practiceStatuses(learning,drafts,now),[learning,drafts,now]);
   const ids=useMemo(()=>visiblePracticeIds(taskIds,statuses,preferences.hideSolved&&!historical),[taskIds,statuses,preferences.hideSolved,historical]);
   const completed=task?practiceStatus(statuses,task.id).completed:false;
   useEffect(()=>{if(task&&!completed)pinned.current=task.id;},[task,completed,preferences.hideSolved]);
