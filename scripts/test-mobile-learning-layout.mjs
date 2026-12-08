@@ -45,7 +45,12 @@ test("phone restores original secondary routes; desktop retains six groups and n
 test("phone profile settings precede subscription and help with exactly two theme choices", () => {
   const props = { state: emptyLearningState, isPremium: false, demoAllowed: false, onToggleDemo: noop, onExamChange: noop, onFontScale: noop, onThemeChange: noop, onFocusModeChange: noop, onBreakReminderChange: noop, onHelp: noop, onClear: noop, onPremium: noop };
   const phone = render(ProfileScreen, props);
-  ordered(phone, ["Гостевой профиль", ">Настройки<", ">Оформление<", "Режим концентрации", "Напоминания о перерыве", ">Подписка «Плюс»<", "Помощь и объяснения", "Данные на устройстве"]);
+  ordered(phone, ["Гостевой профиль", ">Настройки<", ">Оформление<", "Режим концентрации", "Напоминания о перерыве", ">Подписка «Плюс»<", "Помощь и объяснения"]);
+  assert.doesNotMatch(phone,/Данные на устройстве|Удалить локальные данные|reset-confirm/);
+  const repetition=phone.split('aria-label="Повторное появление решённых заданий"')[1].split('</div>')[0];
+  assert.equal((repetition.match(/<button/g)??[]).length,3);
+  assert.match(repetition,/aria-pressed="true"[^>]*>3 дня/);
+  assert.doesNotMatch(repetition,/<select/);
   const themes = phone.split('aria-label="Тема оформления"')[1].split('</div>')[0];
   assert.equal((themes.match(/<button/g) ?? []).length, 2);
   assert.match(themes, /Светлая/);

@@ -31,20 +31,14 @@ const controller = (state) => ({
   position: noop, skip: noop, reset: noop, finish: noop, retryPublish: noop, reveal: noop, assess: noop,
 });
 
-test("catalogue puts the working full-variant entry after selection and before individual numbers on phone and tablet", () => {
+test("catalogue keeps selection and numbers without quick cards or a full-variant banner", () => {
   for (const definition of examDefinitions.filter((entry) => entry.available)) {
     const selection = { exam: definition.examType, subjectId: "math", level: definition.level ?? undefined, mode: "number" };
     for (const phone of [true, false]) {
       const html = render(CatalogScreen, { selection, onChange: noop, onStart: noop, onTheory: noop,
         onVariant: noop, onResumeVariant: noop, mockReady: true, mockState: engine.emptyMockState(), game }, phone);
-      assert.ok(html.indexOf('class="course-picker"') < html.indexOf('class="variant-launch-card"'));
-      assert.ok(html.indexOf('class="variant-launch-card"') < html.indexOf('class="segmented catalog-mode-switch"'));
-      assert.ok(html.indexOf('class="variant-launch-card"') < html.indexOf('data-catalog-number="1"'));
-      const current=load("src/lib/exams.ts").getExamDefinition({examType:definition.examType,level:definition.level});
-      const variants=engine.getMockVariants(current,tasks);
-      if(variants.length)assert.match(html, /Начать вариант/);
-      else assert.doesNotMatch(html,/Начать вариант/);
-      assert.equal((html.match(/<option value="[1-5]"/g) ?? []).length, variants.length);
+      assert.doesNotMatch(html,/Начать вариант|preparation-modes|variant-launch-card/);
+      assert.ok(html.indexOf('class="course-picker"')<html.indexOf('class="segmented catalog-mode-switch"'));
       const firstCount = getPracticeTaskCount({ examType: definition.examType, subjectId: "math", level: definition.level, examNumber: 1, publicOnly:true });
       const firstCard=html.match(/<button[^>]*data-catalog-number="1"[^>]*>[\s\S]*?<\/button>/)?.[0];
       assert.ok(firstCard);

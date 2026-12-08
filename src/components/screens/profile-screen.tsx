@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CircleHelp, Focus, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
+import { ArrowRight, CircleHelp, Focus, Moon, Sun, UserRound } from "lucide-react";
 import { ExamPicker, PageIntro } from "@/components/ui";
 import { SubscriptionStatusCard } from "@/components/subscription-status-card";
 import type { LearningState } from "@/lib/learning-events";
@@ -37,27 +36,17 @@ export function ProfileScreen({
   onBreakReminderChange,
   onRepetitionHours,
   onHelp,
-  onClear,
   onPremium,
 }: Props) {
   const isPhone = usePhoneLayout();
-  const [confirm, setConfirm] = useState(false);
-  const [deleted, setDeleted] = useState(false);
-  const [deleteError, setDeleteError] = useState(false);
-  const cancel = useRef<HTMLButtonElement>(null);
-  const deleteButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (confirm) cancel.current?.focus();
-  }, [confirm]);
-  const cancelDeletion = () => {
-    setConfirm(false);
-    deleteButton.current?.focus();
-  };
   const repetitionSetting=<div key="repetition" className="setting-row">
     <div><h3>Повторное появление решённых заданий</h3><p>От последнего успешного решения каждой задачи. История и XP сохраняются.</p></div>
-    <select aria-label="Повторное появление решённых заданий" value={state.repetitionHours??72} onChange={e=>onRepetitionHours(Number(e.target.value) as 24|72|168)}>
-      <option value={24}>1 день</option><option value={72}>3 дня</option><option value={168}>1 неделя</option>
-    </select>
+    <div className="segmented reminder-options" role="group" aria-label="Повторное появление решённых заданий">
+      {([{value:24,label:"1 день"},{value:72,label:"3 дня"},{value:168,label:"1 неделя"}] as const).map(option=><button
+        key={option.value} type="button" aria-pressed={(state.repetitionHours??72)===option.value}
+        className={(state.repetitionHours??72)===option.value?"selected":""}
+        onClick={()=>onRepetitionHours(option.value)}>{option.label}</button>)}
+    </div>
   </div>;
   const textSetting = (
     <div key="text" data-setting="text" className="setting-row">
@@ -216,77 +205,6 @@ export function ProfileScreen({
     <SubscriptionStatusCard key="subscription" onPremium={onPremium} developerPreview={isPremium} />
   );
 
-  const dataSection = (
-    <section key="data" className="settings-card profile-data">
-      <h2>
-        <ShieldCheck size={22} /> Данные на устройстве
-      </h2>
-      <p>
-        Ответы, опыт XP, настройки, черновики, время проверки и факт просмотра решения хранятся в этом
-        браузере для будущего анализа. Имя, контакты и платёжные данные не
-        запрашиваются. На сервер эти события не отправляются.
-      </p>
-      <p>
-        Очистка браузера может удалить данные. Перенос между устройствами и
-        надёжная серверная сохранность пока недоступны.
-      </p>
-      <button
-        ref={deleteButton}
-        className="subtle-button"
-        onClick={() => {
-          setConfirm(true);
-          setDeleted(false);
-          setDeleteError(false);
-        }}
-      >
-        Удалить локальные данные
-      </button>
-      {confirm && (
-        <div
-          className="reset-confirm"
-          role="alertdialog"
-          aria-labelledby="delete-title"
-          aria-describedby="delete-description"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") cancelDeletion();
-          }}
-        >
-          <h3 id="delete-title">Удалить данные этого браузера?</h3>
-          <p id="delete-description">
-            Ответы, черновики, опыт XP, уровни, серии и выбранные настройки будут удалены с этого устройства. Восстановить их без резервной копии не получится.
-          </p>
-          <div>
-            <button
-              ref={cancel}
-              className="button button-secondary"
-              onClick={cancelDeletion}
-            >
-              Отмена
-            </button>
-            <button
-              className="button button-primary"
-              onClick={() => {
-                const success = onClear();
-                setConfirm(false);
-                setDeleted(success);
-                setDeleteError(!success);
-                deleteButton.current?.focus();
-              }}
-            >
-              Удалить данные
-            </button>
-          </div>
-        </div>
-      )}
-      {deleted && <p role="status">Локальные данные удалены.</p>}
-      {deleteError && (
-        <p role="alert">
-          Браузер не разрешил удалить данные. Попробуй ещё раз или очисти
-          данные сайта в настройках браузера.
-        </p>
-      )}
-    </section>
-  );
 
   return (
     <>
@@ -295,8 +213,8 @@ export function ProfileScreen({
       </PageIntro>
       <div className="profile-screen-layout">
         {isPhone
-          ? [accountSection, settingsSection, subscriptionSection, helpSection, dataSection]
-          : [helpSection, accountSection, settingsSection, subscriptionSection, dataSection]}
+          ? [accountSection, settingsSection, subscriptionSection, helpSection]
+          : [helpSection, accountSection, settingsSection, subscriptionSection]}
       </div>
       {demoAllowed && (
         <section className="developer-panel">
