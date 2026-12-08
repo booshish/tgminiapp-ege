@@ -21,6 +21,7 @@ type CatalogScreenProps = {
   onStart: (selection: CatalogSelection) => void;
   onTheory: (topicId?: string) => void;
   onShuffle?: () => void;
+  onAnswered?: () => void;
   mockState?: MockState;
   mockReady?: boolean;
   onVariant?: (variantNumber: number, replace: boolean) => void;
@@ -39,6 +40,7 @@ export function CatalogScreen({
   onStart:startPractice,
   onTheory,
   onShuffle,
+  onAnswered,
   game,
 }: CatalogScreenProps) {
   const onStart=(next:CatalogSelection)=>{
@@ -138,6 +140,7 @@ export function CatalogScreen({
         Выбери экзамен, затем номер задания или учебную тему.
       </PageIntro>
 
+      <button type="button" className="button button-secondary" onClick={onAnswered}>Уже отвеченные задания</button>
       <details className="catalog-subjects">
         <summary>Все предметы {selection.exam}</summary>
         <div className="catalog-topic-grid">

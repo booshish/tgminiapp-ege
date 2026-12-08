@@ -7,8 +7,9 @@ import { clearNumberThemes, getNumberTaxonomyOptions, taxonomyFilterKeys, type T
 import "./number-training-filters.css";
 
 /** One inline disclosure; route/session and the existing lazy loader own filtering. */
-export function NumberTrainingFilters({ selection, onApply }: {
+export function NumberTrainingFilters({ selection, onApply, availableCount }: {
   selection: CatalogSelection;
+  availableCount?:number;
   onApply: (selection: CatalogSelection) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -50,7 +51,7 @@ export function NumberTrainingFilters({ selection, onApply }: {
         <span>Выбрать тему<span className="number-topic-current">{selectedTitle}</span></span>
         <ChevronDown size={18} aria-hidden="true" className={open ? "number-topic-chevron-open" : ""} />
       </button>
-      <span className="number-filter-count" role="status">Заданий: {options.matching} из {options.total}{selection.sourceCategoryId ? " · фильтр источника" : ""}</span>
+      <span className="number-filter-count" role="status">{availableCount===undefined?`Заданий: ${options.matching} из ${options.total}`:`Для решения: ${availableCount} · В банке: ${options.matching} из ${options.total}`}{selection.sourceCategoryId ? " · фильтр источника" : ""}</span>
     </div>
     <div id={panelId} className="number-filter-panel" hidden={!open} aria-busy={busy}>
       <div className="number-filter-actions">

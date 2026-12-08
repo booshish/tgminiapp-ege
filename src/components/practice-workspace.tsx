@@ -5,25 +5,26 @@ import type { LearningState } from "@/lib/learning-events";
 import { getPracticeBankView, type Task } from "@/lib/tasks";
 import { practiceContextKey, type CatalogSelection, type PracticeTaskState } from "@/lib/practice";
 import { ensureTaskIds } from "@/lib/task-packages";
-import { emptyPracticeView, parsePracticeView, practicePage, practicePageSize, practiceStatuses, practiceStatus, practiceViewStorageKey, visiblePracticeIds, type PracticeViewPreferences, type PracticeViewPosition } from "@/lib/practice-view";
+import { emptyPracticeView, parsePracticeView, practicePage, practicePageSize, practiceStatuses, practiceStatus, practiceViewStorageKey, type PracticeViewPreferences, type PracticeViewPosition } from "@/lib/practice-view";
 import { captureViewportPosition, restoreViewportPosition } from "@/lib/viewport-position";
 import { NumberTrainingFilters } from "./number-training-filters";
 import { TaskCondition } from "./task-condition";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { subjectTitle } from "@/lib/subjects";
+import {answeredResults,pendingPracticeIds} from "@/lib/answered-tasks";
 import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import "./practice-workspace.css";
 import {StreakSummary} from "./game-motivation";
 import {getGameSummary} from "@/lib/gamification";
 
 type Navigation={onNext:()=>void;canNext:boolean;onPrevious:()=>void;canPrevious:boolean};
-type Props={now?:number;selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
+type Props={answered?:boolean;onAnswered?:()=>void;now?:number;selection:CatalogSelection;taskIds:string[];task?:Task;drafts:Record<string,PracticeTaskState>;learning:LearningState;historical?:boolean;
   onSkip?:(task:Task)=>Promise<void>;recoveryPanel?:ReactNode;
   focusExit?:ReactNode;onApply:(selection:CatalogSelection)=>Promise<void>;onOpenTask:(id:string)=>Promise<boolean|void>;onBack:()=>void;children:(nav:Navigation)=>ReactNode};
 const zeroPosition=():PracticeViewPosition=>({page:0,top:0,ancestors:[]});
 
 /** Presentation only: the existing session, drafts and answer engine remain authoritative. */
-export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children,onSkip,recoveryPanel}:Props){
+export function PracticeWorkspace({answered=false,onAnswered,now=Date.now(),selection,taskIds,task,drafts,learning,historical,focusExit,onApply,onOpenTask,onBack,children,onSkip,recoveryPanel}:Props){
   const key=practiceContextKey(selection);
   const [preferences,setPreferences]=useState<PracticeViewPreferences>(emptyPracticeView);
   const [initialized,setInitialized]=useState(false);
@@ -46,10 +47,10 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
     if(canPersist.current)try{localStorage.setItem(practiceViewStorageKey,JSON.stringify(next));}catch{setStorageWarning(true);}
   },[]);
   useEffect(()=>{
-    try{const restored=parsePracticeView(localStorage.getItem(practiceViewStorageKey));latest.current=restored;setPreferences(restored);canPersist.current=true;}
+    try{const restored=parsePracticeView(localStorage.getItem(practiceViewStorageKey));if(answered)restored.mode="one";latest.current=restored;setPreferences(restored);canPersist.current=true;}
     catch{setStorageWarning(true);}
     setInitialized(true);
-  },[]);
+  },[answered]);
   useEffect(()=>{
     if(previousKey.current===key)return;
     previousKey.current=key;pinned.current=undefined;
@@ -58,10 +59,10 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
   },[key]);
 
   const statuses=useMemo(()=>practiceStatuses(learning,drafts,now),[learning,drafts,now]);
-  const ids=useMemo(()=>visiblePracticeIds(taskIds,statuses,preferences.hideSolved&&!historical),[taskIds,statuses,preferences.hideSolved,historical]);
+  const ids=useMemo(()=>historical?taskIds:answered?taskIds.filter(id=>answeredResults(learning).has(id)):pendingPracticeIds(taskIds,learning,now),[taskIds,learning,now,answered,historical]);
   const completed=task?practiceStatus(statuses,task.id).completed:false;
   useEffect(()=>{if(task&&!completed)pinned.current=task.id;},[task,completed,preferences.hideSolved]);
-  const showTask=Boolean(task&&(historical||!preferences.hideSolved||!completed||pinned.current===task.id));
+  const showTask=Boolean(task&&(historical||ids.includes(task.id)));
   const position=preferences.positions[key]??zeroPosition();
   const page=practicePage(ids,position.page);
   const pageKey=JSON.stringify([key,preferences.hideSolved,page.ids]);
@@ -106,7 +107,6 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
     remember();
     update(p=>({...p,mode,positions:mode==="feed"&&!p.positions[key]?{...p.positions,[key]:{...zeroPosition(),page:Math.max(0,Math.floor(ids.indexOf(task?.id??"")/practicePageSize))}}:p.positions}));
   };
-  const setHide=(hideSolved:boolean)=>{pinned.current=undefined;update(p=>({...p,hideSolved,positions:{...p.positions,[key]:zeroPosition()}}));};
   const turnPage=(next:number)=>update(p=>({...p,positions:{...p.positions,[key]:{...zeroPosition(),page:next}}}));
   async function solve(id:string){
     if(opening)return;
@@ -126,7 +126,7 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
   if(!initialized)return <p role="status">Открываем практику…</p>;
 
   return <section className="practice-workspace" aria-label="Практика выбранного номера">
-    {preferences.mode==="feed"&&recoveryPanel}
+    {!showTask&&recoveryPanel}
     <div className="practice-heading-row">
       <button type="button" className="back-link" onClick={onBack}><span aria-hidden="true">←</span> К выбору заданий</button>
       <span>{selection.exam} · {subjectTitle(selection.subjectId)}{selection.level ? ` · ${selection.level === "profile" ? "Профильный" : "Базовый"} уровень` : ""}</span>
@@ -137,8 +137,8 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
         <button type="button" aria-pressed={preferences.mode==="one"} onClick={()=>chooseMode("one")}>По одному</button>
         <button type="button" aria-pressed={preferences.mode==="feed"} onClick={()=>chooseMode("feed")}>Лента</button>
       </div>
-      <label className="practice-hide-solved"><input type="checkbox" checked={preferences.hideSolved} onChange={event=>setHide(event.target.checked)}/>Скрыть решённые</label>
-    {!historical&&<NumberTrainingFilters selection={selection} onApply={async selected=>{
+      <button type="button" className="button button-secondary" onClick={onAnswered}>Уже отвеченные задания</button>
+    {!historical&&!answered&&<NumberTrainingFilters availableCount={ids.length} selection={selection} onApply={async selected=>{
       remember();const nextKey=practiceContextKey(selected);update(p=>({...p,positions:{...p.positions,[nextKey]:zeroPosition()}}));await onApply(selected);
     }}/>}
     </div>
@@ -147,14 +147,14 @@ export function PracticeWorkspace({now=Date.now(),selection,taskIds,task,drafts,
     {storageWarning&&<p role="status">Не удалось сохранить настройки просмотра. Черновики и результаты хранятся отдельно и не сбрасываются.</p>}
     {error&&<p role="alert">{error} <button type="button" className="text-button" onClick={()=>setRetry(value=>value+1)}>Повторить загрузку</button></p>}
     {ids.length===0&&<section className="empty-state practice-empty" role="status">
-      <h2>{preferences.hideSolved&&taskIds.length?"Нерешённых заданий в этой подборке больше нет":taxonomyFilterKeys.some(field=>selection[field])?"По выбранным фильтрам заданий нет":"В этой подборке заданий пока нет"}</h2>
-      {preferences.hideSolved&&<button type="button" className="button button-secondary" onClick={()=>setHide(false)}>Показать решённые</button>}
+      <h2>{!answered&&taskIds.length?"Нерешённых заданий в этой подборке больше нет":taxonomyFilterKeys.some(field=>selection[field])?"По выбранным фильтрам заданий нет":"В этой подборке заданий пока нет"}</h2>
+      {<button type="button" className="button button-secondary" onClick={onAnswered}>Открыть уже отвеченные</button>}
       <button type="button" className="button button-secondary" onClick={chooseTheme}>Выбрать другую тему</button>
     </section>}
     {preferences.mode==="one"?<>
       {showTask?children(nav):task&&ids.length>0?<section className="empty-state practice-empty">
-        <p>Текущее задание скрыто фильтром решённых. Его ответ и история сохранены.</p>
-        <button type="button" className="button button-secondary" onClick={()=>setHide(false)}>Показать решённые</button>
+        <p>Ответ сохранён. Задача перенесена в «Уже отвеченные».</p>
+        <button type="button" className="button button-secondary" onClick={onAnswered}>Открыть уже отвеченные</button>
         <button type="button" className="button button-secondary" onClick={()=>void onOpenTask(nextId??ids[0])}>Перейти к нерешённым</button>
       </section>:initialId?<p role="status">Открываем задание… <button type="button" className="text-button" onClick={()=>void onOpenTask(initialId)}>Повторить</button></p>:null}
       <button type="button" className="button button-secondary practice-return-feed" onClick={()=>chooseMode("feed")}>Вернуться в ленту</button>

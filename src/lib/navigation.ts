@@ -5,6 +5,7 @@ import { taxonomyFilterKeys, type TaxonomyFilters } from "./task-taxonomy";
 
 export type View =
   | "home"
+  | "answered"
   | "catalog"
   | "tasks"
   | "theory"
@@ -19,6 +20,7 @@ export type View =
   | "mock";
 
 export type Selection = TaxonomyFilters & {
+  answered?: boolean;
   taskIndex?: number;
   taskId?: string;
   part?: 1 | 2 | 3;
@@ -42,6 +44,7 @@ export type Route = Omit<Selection, "taskIndex"> & {
 export const viewTitles: Record<View, string> = {
   home: "Главная",
   catalog: "Задания",
+  answered: "Уже отвеченные",
   tasks: "Задания",
   theory: "Теория",
   trainer: "Мой тренер",
@@ -70,6 +73,7 @@ export function parseStudyRoute(hash: string, taskCount: number): Route {
   const part = params.get("part");
   const bookmarkKind = params.get("kind");
   return {
+    answered: params.get("answered")==="1",
     view: Object.hasOwn(viewTitles, view) ? (view as View) : "home",
     taskIndex:
       Number.isInteger(taskIndex) && taskIndex >= 0 && taskIndex < taskCount

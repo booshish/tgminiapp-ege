@@ -419,7 +419,7 @@ export function usePracticeSession({
     try {
       await ensureTaskIds([taskId]);
       if(latestRoute.current!==origin)return false;
-      navigate("tasks",{...catalogRoute(session.selection),taskId,
+      navigate("tasks",{...catalogRoute(session.selection),answered:origin.answered,taskId,
         taskIndex:getPracticeBankView().findIndex(task=>task.id===taskId),sessionId:session.id});
       return true;
     } catch {setPackageError("Не удалось загрузить задание. Повторите выбор. Черновики сохранены.");return false;}

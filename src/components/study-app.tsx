@@ -21,6 +21,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Brand } from "@/components/ui";
+import {AnsweredScreen} from "@/components/screens/answered-screen";
+import {ensureTaskIds} from "@/lib/task-packages";
 import { TaskScreen } from "@/components/task-screen";
 import { HomeScreen } from "@/components/screens/home-screen";
 import { CatalogScreen } from "@/components/screens/catalog-screen";
@@ -215,7 +217,7 @@ export function StudyApp() {
     if (mobileNav) observer.observe(mobileNav);
     return () => observer.disconnect();
   }, [offerVisible, reserveOfferDuringEdit, phoneLayout, concentrating, ready]);
-  const activeView = route.view === "tasks" || route.view === "mock" || (route.view === "favorites" && route.bookmarkKind === "task") ? "catalog" : route.view === "review" ? "trainer" : route.view;
+  const activeView = route.view === "answered" || route.view === "tasks" || route.view === "mock" || (route.view === "favorites" && route.bookmarkKind === "task") ? "catalog" : route.view === "review" ? "trainer" : route.view;
   const { currentTask, session } = practice;
   const recovery=useMemo(()=>restorationOffer(state.game),[state.game]);
   const currentAttemptStatus=useMemo(()=>currentTask?practiceAttemptStatus(state,currentTask.id,now.getTime()):undefined,[state,currentTask,now]);
@@ -667,6 +669,7 @@ export function StudyApp() {
               onStart={startFromCatalog}
               onTheory={openTheory}
               onShuffle={shufflePractice}
+              onAnswered={()=>navigate("answered",{exam:practice.catalog.exam,subjectId:practice.catalog.subjectId})}
               mockState={mock.state}
               mockReady={mock.ready}
               onVariant={taskBankAvailable ? startVariant : undefined}
@@ -722,12 +725,12 @@ export function StudyApp() {
                 <h1>Открываем подборку</h1>
               </section>
             ) : !session.invalidContext ? (
-              <PracticeWorkspace now={now.getTime()} selection={session.selection} taskIds={session.taskIds} task={currentTask}
+              <PracticeWorkspace answered={route.answered} onAnswered={()=>navigate("answered",{exam:session.selection.exam,subjectId:session.selection.subjectId})} now={now.getTime()} selection={session.selection} taskIds={session.taskIds} task={currentTask}
                 onSkip={recordSkip}
                 recoveryPanel={recoveryPanel}
                 focusExit={concentrating ? <button type="button" className="focus-toggle practice-focus-exit" aria-label="Выйти из режима концентрации" aria-pressed="true" onClick={toggleConcentration}><X size={21} aria-hidden="true"/><span>Выйти</span></button> : undefined}
                 drafts={session.states} learning={state} historical={session.historicalContext}
-                onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={practice.returnToCatalog}>
+                onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={route.answered?()=>navigate("answered",{exam:session.selection.exam,subjectId:session.selection.subjectId}):practice.returnToCatalog}>
               {nav=>currentTask?<TaskScreen
                 key={`${session.id}:${currentTask.id}:${currentAttemptStatus?.cycleStart}`}
                 task={currentTask}
@@ -761,7 +764,7 @@ export function StudyApp() {
                 onSolutionViewed={recordSolutionViewed}
                 focusMode={concentrating}
                 {...nav}
-                onBack={practice.returnToCatalog}
+                onBack={route.answered?()=>navigate("answered",{exam:session.selection.exam,subjectId:session.selection.subjectId}):practice.returnToCatalog}
               />:null}
               </PracticeWorkspace>
             ) : (
@@ -852,6 +855,9 @@ export function StudyApp() {
             <h1>Точка Плюс</h1><p>Инструменты Плюса доступны. Информация о подписке находится в профиле.</p>
             <button type="button" className="button button-secondary" onClick={() => open("profile")}>Подписка «Плюс» в профиле</button>
           </section> : <PremiumScreen onBack={back} onProfile={() => open("profile")} />)}
+          {route.view === "answered" && <AnsweredScreen state={state} exam={route.exam??state.exam} subject={route.subjectId??practice.catalog.subjectId}
+            onSelection={(exam,subjectId)=>navigate("answered",{exam,subjectId})} onBack={()=>practice.openCatalog()}
+            onOpen={async id=>{const origin=window.location.hash;await ensureTaskIds([id]);if(window.location.hash!==origin)return;const task=tasks.find(t=>t.id===id);if(!task)throw Error("Задание недоступно");navigate("tasks",{taskId:id,exam:task.examType[0],subjectId:task.subjectId,level:task.level??undefined,catalogMode:"number",examNumber:task.examNumber??undefined,answered:true});}} />}
           {route.view === "help" && <HelpScreen onBack={returnFromHelp} />}
           {(["favorites", "mistakes", "review"] as const).map((view) => route.view === view && (
             <StudyToolsScreen key={`${view}-${route.bookmarkKind ?? "all"}`} mode={view} bookmarkKind={!taskBankAvailable && view === "favorites" ? "theory" : route.bookmarkKind} events={state.events} tools={studyTools}

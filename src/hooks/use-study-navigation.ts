@@ -43,6 +43,7 @@ export function useStudyNavigation() {
             ? -1
             : 0;
       const params = new URLSearchParams();
+      if(selected.answered)params.set("answered","1");
       if (selected.topicId) params.set("topic", selected.topicId);
       if (selected.taskId) params.set("task", selected.taskId);
       if (selected.part) params.set("part", String(selected.part));
