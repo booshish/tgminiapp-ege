@@ -40,7 +40,7 @@ export function ProfileScreen({
 }: Props) {
   const isPhone = usePhoneLayout();
   const repetitionSetting=<div key="repetition" className="setting-row">
-    <div><h3>Повторное появление решённых заданий</h3><p>От последнего успешного решения каждой задачи. История и XP сохраняются.</p></div>
+    <div><h3>Повторное появление решённых заданий</h3></div>
     <div className="segmented reminder-options" role="group" aria-label="Повторное появление решённых заданий">
       {([{value:24,label:"1 день"},{value:72,label:"3 дня"},{value:168,label:"1 неделя"}] as const).map(option=><button
         key={option.value} type="button" aria-pressed={(state.repetitionHours??72)===option.value}
@@ -52,7 +52,7 @@ export function ProfileScreen({
     <div key="text" data-setting="text" className="setting-row">
       <div>
         <h3>Размер текста</h3>
-        <p>Выбери удобный размер для чтения.</p>
+
       </div>
       <div className="segmented font-options" role="group" aria-label="Размер текста">
         <button
@@ -84,15 +84,11 @@ export function ProfileScreen({
     <div key="appearance" data-setting="appearance" className="setting-row appearance-setting">
       <div>
         <h3>Оформление</h3>
-        <p id="appearance-description">
-          Для всех страниц, включая концентрацию. Выбор сохраняется в этом браузере.
-        </p>
       </div>
       <div
         className="segmented theme-options"
         role="group"
         aria-label="Тема оформления"
-        aria-describedby="appearance-description"
       >
         {([
           { value: "light", label: "Светлая", icon: Sun },
@@ -117,9 +113,6 @@ export function ProfileScreen({
     <div key="focus" data-setting="focus" className="setting-row focus-setting">
       <div>
         <h3><Focus size={19} aria-hidden="true" /> Режим концентрации</h3>
-        <p id="focus-description">
-          Убирает лишние панели в заданиях и теории. Кнопка «Выйти» остаётся вверху страницы.
-        </p>
       </div>
       <button
         type="button"
@@ -127,7 +120,6 @@ export function ProfileScreen({
         role="switch"
         aria-checked={state.focusMode}
         aria-label="Режим концентрации"
-        aria-describedby="focus-description"
         onClick={() => onFocusModeChange(!state.focusMode)}
       >
         <span className="focus-switch-track" aria-hidden="true"><span /></span>
@@ -140,12 +132,8 @@ export function ProfileScreen({
     <div key="breaks" data-setting="breaks" className="setting-row appearance-setting">
       <div>
         <h3>Напоминания о перерыве</h3>
-        <p id="break-description">
-          После непрерывной работы, без прерывания решения. После 15 минут
-          неактивности отсчёт начинается заново.
-        </p>
       </div>
-      <div className="segmented reminder-options" role="group" aria-label="Интервал напоминания о перерыве" aria-describedby="break-description">
+      <div className="segmented reminder-options" role="group" aria-label="Интервал напоминания о перерыве">
         {([
           { value: 90, label: "1,5 часа" },
           { value: 120, label: "2 часа" },

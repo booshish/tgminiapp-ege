@@ -51,6 +51,7 @@ test("phone profile settings precede subscription and help with exactly two them
   assert.equal((repetition.match(/<button/g)??[]).length,3);
   assert.match(repetition,/aria-pressed="true"[^>]*>3 дня/);
   assert.doesNotMatch(repetition,/<select/);
+  assert.doesNotMatch(phone,/appearance-description|focus-description|break-description|Выбери удобный размер|От последнего успешного решения/);
   const themes = phone.split('aria-label="Тема оформления"')[1].split('</div>')[0];
   assert.equal((themes.match(/<button/g) ?? []).length, 2);
   assert.match(themes, /Светлая/);

@@ -39,6 +39,9 @@ test("catalogue keeps selection and numbers without quick cards or a full-varian
         onVariant: noop, onResumeVariant: noop, mockReady: true, mockState: engine.emptyMockState(), game }, phone);
       assert.doesNotMatch(html,/Начать вариант|preparation-modes|variant-launch-card/);
       assert.ok(html.indexOf('class="course-picker"')<html.indexOf('class="segmented catalog-mode-switch"'));
+      const history=html.indexOf('>Решённые задачи</button>');
+      assert.ok(history>html.lastIndexOf('data-catalog-number='));
+      assert.equal((html.match(/>Решённые задачи<\/button>/g)??[]).length,1);
       const firstCount = getPracticeTaskCount({ examType: definition.examType, subjectId: "math", level: definition.level, examNumber: 1, publicOnly:true });
       const firstCard=html.match(/<button[^>]*data-catalog-number="1"[^>]*>[\s\S]*?<\/button>/)?.[0];
       assert.ok(firstCard);

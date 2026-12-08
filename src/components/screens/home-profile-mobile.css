@@ -173,3 +173,12 @@
   .profile-settings > [data-setting="breaks"] { order: 3; }
   .profile-settings > [data-setting="text"] { order: 4; }
 }
+
+/* Settings retain their heading and row separators without a second card frame. */
+.app-shell .profile-screen-layout > .profile-settings {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}

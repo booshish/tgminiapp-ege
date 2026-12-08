@@ -67,7 +67,9 @@
   overflow-wrap: anywhere;
 }
 .catalog-number-card {
-  min-height: 205px;
+  min-height: 0;
+  padding: 16px;
+  gap: 10px;
 }
 .catalog-number-card:hover,
 .catalog-topic-card:hover {
@@ -192,7 +194,8 @@
 .catalog-scope-note li + li {
   margin-top: 10px;
 }
-.catalog-parts { display: grid; gap: 32px; }
+.catalog-parts { display: grid; gap: 28px; min-width: 0; }
+.catalog-part { min-width: 0; }
 .catalog-part-heading { margin-bottom: 16px; }
 .catalog-part-heading h3 { font-size: 21px; margin-bottom: 7px; }
 .catalog-part-heading p, .catalog-part-note { color: var(--muted); font-size: var(--secondary-size); }
@@ -339,10 +342,16 @@
   padding-right: max(clamp(12px, 2vw, 24px), env(safe-area-inset-right, 0px));
 }
 .exam-catalog .catalog-number-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
 }
 @media (max-width: 767px) {
   .exam-catalog .catalog-number-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
   }
 }
+
+/* Each part shares the same track sizing. A long label cannot stretch its neighbours. */
+.exam-catalog .catalog-number-grid { align-items: start; }
+.exam-catalog :is(.catalog-part-heading, .catalog-number-card) { scroll-margin-block: 1rem; }
+.catalog-answered-link { margin-block: 20px; }
+.exam-catalog > .page-intro { margin-bottom: 16px; }

@@ -140,21 +140,6 @@ export function CatalogScreen({
         Выбери экзамен, затем номер задания или учебную тему.
       </PageIntro>
 
-      <button type="button" className="button button-secondary" onClick={onAnswered}>Уже отвеченные задания</button>
-      <details className="catalog-subjects">
-        <summary>Все предметы {selection.exam}</summary>
-        <div className="catalog-topic-grid">
-          {getSubjects(selection.exam).map(([id, title]) => <FeatureCard key={id} icon={BookOpen} label={title}
-            description={id === "math" ? "Действующая математика" : id === "informatics" || id === "russian" || (id === "physics" && selection.exam === "ЕГЭ") ? "Проект 2027 · задания и открытые пробелы" : "Структура и задания готовятся"}
-            onClick={() => changeSubject(id)} />)}
-        </div>
-      </details>
-      {selection.subjectId !== "math" && <div className="info-note" role="status"><p>
-        {definition ? definition.verificationNote : `${subjectTitle(selection.subjectId)}: спецификация ещё не сверена. Номера и баллы появятся после проверки источников; заданий другого предмета здесь нет.`}
-      </p></div>}
-
-      {selection.subjectId === "math" && practiceExtras}
-
       <ExamPicker exam={selection.exam} onChange={changeExam} subjectId={selection.subjectId} onSubjectChange={changeSubject} />
 
       {selection.exam === "ЕГЭ" && selection.subjectId === "math" && (
@@ -276,6 +261,7 @@ export function CatalogScreen({
                         type="button"
                         key={item.number}
                         disabled={taskCount === 0}
+                        title={taskCount === 0 ? item.pendingReason : undefined}
                         data-catalog-number={item.number}
                         className={`catalog-number-card${selection.examNumber === item.number ? " catalog-card-selected" : ""}`}
                         aria-pressed={selection.examNumber === item.number}
@@ -289,7 +275,7 @@ export function CatalogScreen({
                         <span className="catalog-card-status">
                           {taskCount > 0
                             ? `Задач: ${taskCount} · ${item.answerFormat === "extended" ? "самопроверка" : "открыть практику"}`
-                            : item.pendingReason ?? "Авторское задание ещё не подготовлено"}
+                            : "Задания готовятся"}
                         </span>
                       </button>
                     );
@@ -367,6 +353,23 @@ export function CatalogScreen({
         </div>
       )}
 
+
+      <div className="catalog-answered-link">
+        <button type="button" className="button button-secondary" onClick={onAnswered}>Решённые задачи</button>
+      </div>
+      <details className="catalog-subjects">
+        <summary>Все предметы {selection.exam}</summary>
+        <div className="catalog-topic-grid">
+          {getSubjects(selection.exam).map(([id, title]) => <FeatureCard key={id} icon={BookOpen} label={title}
+            description={id === "math" ? "Действующая математика" : id === "informatics" || id === "russian" || (id === "physics" && selection.exam === "ЕГЭ") ? "Проект 2027 · задания и открытые пробелы" : "Структура и задания готовятся"}
+            onClick={() => changeSubject(id)} />)}
+        </div>
+      </details>
+      {selection.subjectId !== "math" && <div className="info-note" role="status"><p>
+        {definition ? definition.verificationNote : `${subjectTitle(selection.subjectId)}: спецификация ещё не сверена. Номера и баллы появятся после проверки источников; заданий другого предмета здесь нет.`}
+      </p></div>}
+
+      {selection.subjectId === "math" && practiceExtras}
 
       <section className="catalog-theory-link">
         <div>
