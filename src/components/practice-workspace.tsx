@@ -62,7 +62,7 @@ export function PracticeWorkspace({answered=false,onAnswered,now=Date.now(),sele
   const ids=useMemo(()=>historical?taskIds:answered?taskIds.filter(id=>answeredResults(learning).has(id)):pendingPracticeIds(taskIds,learning,now),[taskIds,learning,now,answered,historical]);
   const completed=task?practiceStatus(statuses,task.id).completed:false;
   useEffect(()=>{if(task&&!completed)pinned.current=task.id;},[task,completed,preferences.hideSolved]);
-  const showTask=Boolean(task&&(historical||ids.includes(task.id)));
+  const showTask=Boolean(task);
   const position=preferences.positions[key]??zeroPosition();
   const page=practicePage(ids,position.page);
   const pageKey=JSON.stringify([key,preferences.hideSolved,page.ids]);
@@ -126,7 +126,6 @@ export function PracticeWorkspace({answered=false,onAnswered,now=Date.now(),sele
   if(!initialized)return <p role="status">Открываем практику…</p>;
 
   return <section className="practice-workspace" aria-label="Практика выбранного номера">
-    {!showTask&&recoveryPanel}
     <div className="practice-heading-row">
       <button type="button" className="back-link" onClick={onBack}><span aria-hidden="true">←</span> К выбору заданий</button>
       <span>{selection.exam} · {subjectTitle(selection.subjectId)}{selection.level ? ` · ${selection.level === "profile" ? "Профильный" : "Базовый"} уровень` : ""}</span>
@@ -144,19 +143,16 @@ export function PracticeWorkspace({answered=false,onAnswered,now=Date.now(),sele
     </div>
     <StreakSummary summary={getGameSummary(learning.game)} subjectId={selection.subjectId} subjectTitle={subjectTitle(selection.subjectId)} />
     <div className="practice-content" id="practice-content">
+    {preferences.mode==="feed"&&recoveryPanel}
     {storageWarning&&<p role="status">Не удалось сохранить настройки просмотра. Черновики и результаты хранятся отдельно и не сбрасываются.</p>}
     {error&&<p role="alert">{error} <button type="button" className="text-button" onClick={()=>setRetry(value=>value+1)}>Повторить загрузку</button></p>}
-    {ids.length===0&&<section className="empty-state practice-empty" role="status">
+    {ids.length===0&&!showTask&&<section className="empty-state practice-empty" role="status">
       <h2>{!answered&&taskIds.length?"Нерешённых заданий в этой подборке больше нет":taxonomyFilterKeys.some(field=>selection[field])?"По выбранным фильтрам заданий нет":"В этой подборке заданий пока нет"}</h2>
       {<button type="button" className="button button-secondary" onClick={onAnswered}>Открыть уже отвеченные</button>}
       <button type="button" className="button button-secondary" onClick={chooseTheme}>Выбрать другую тему</button>
     </section>}
     {preferences.mode==="one"?<>
-      {showTask?children(nav):task&&ids.length>0?<section className="empty-state practice-empty">
-        <p>Ответ сохранён. Задача перенесена в «Уже отвеченные».</p>
-        <button type="button" className="button button-secondary" onClick={onAnswered}>Открыть уже отвеченные</button>
-        <button type="button" className="button button-secondary" onClick={()=>void onOpenTask(nextId??ids[0])}>Перейти к нерешённым</button>
-      </section>:initialId?<p role="status">Открываем задание… <button type="button" className="text-button" onClick={()=>void onOpenTask(initialId)}>Повторить</button></p>:null}
+      {showTask?children(nav):null}
       <button type="button" className="button button-secondary practice-return-feed" onClick={()=>chooseMode("feed")}>Вернуться в ленту</button>
     </>:<>
       {ids.length>0&&pageReady!==pageKey&&!error&&<p role="status">Загружаем страницу ленты…</p>}

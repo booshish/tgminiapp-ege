@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -87,6 +87,7 @@ function TaskAttempt({
   const attempt = value.attempt && (!attemptStatus?.cycleStart || attemptStatus.attemptIds?.includes(value.attempt.id)) ? value.attempt : null;
   const solutionVisible = attempt !== null && value.solutionVisible;
   const submittedAttemptRef = useRef(attempt);
+  useEffect(()=>{submittedAttemptRef.current=attempt;},[attemptStatus?.cycleStart,attempt]);
   const solutionViewedRef = useRef(value.solutionViewed);
   const [awardedXP, setAwardedXP] = useState(0);
   const [checking,setChecking]=useState(false);
@@ -239,7 +240,7 @@ function TaskAttempt({
               {validationMessage}
             </p>
           )}
-          {attemptStatus && <p role="status">{attemptStatus.closed?attemptStatus.correct?"Задание решено.":attemptStatus.skipped?"Задание пропущено и засчитано как ошибка.":"Три попытки использованы. Задание засчитано как ошибка.":`Использовано попыток: ${attemptStatus.attempts} из 3.`}</p>}
+          {attemptStatus && <p role="status">{attemptStatus.closed?attemptStatus.correct?"Задание решено.":attemptStatus.skipped?"Задание пропущено и засчитано как ошибка.":"Три попытки использованы. Задание засчитано как ошибка.":`Использовано попыток: ${attemptStatus.attempts} из 3. Осталось: ${Math.max(0,3-attemptStatus.attempts)}.`}</p>}
           {attemptStatus&&!attemptStatus.closed&&<p className="muted">Правильный ответ в пределах трёх попыток сохраняет серию. Кнопка «Пропустить / Следующее» засчитает ошибку и обнулит серию.</p>}
           {!attempt && !attemptStatus?.closed && (
             <button

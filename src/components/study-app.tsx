@@ -732,7 +732,7 @@ export function StudyApp() {
                 drafts={session.states} learning={state} historical={session.historicalContext}
                 onApply={selected=>practice.start(selected,practiceTaskIds(selected).find(id=>isTaskAvailableToUser({id})))} onOpenTask={practice.openTask} onBack={route.answered?()=>navigate("answered",{exam:session.selection.exam,subjectId:session.selection.subjectId}):practice.returnToCatalog}>
               {nav=>currentTask?<TaskScreen
-                key={`${session.id}:${currentTask.id}:${currentAttemptStatus?.cycleStart}`}
+                key={`${session.id}:${currentTask.id}`}
                 task={currentTask}
                 bookmarked={studyTools.isBookmarked("task", currentTask.id)}
                 onBookmark={studyTools.ready ? () => studyTools.toggleBookmark({

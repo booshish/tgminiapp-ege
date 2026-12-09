@@ -9,11 +9,16 @@ const {answeredResults,pendingPracticeIds,answeredGroups}=load('src/lib/answered
 const tasks=practiceBank.filter(t=>t.part===1&&t.answerRule.type==='number'&&t.examNumber).slice(0,3);
 const base=Date.parse('2026-12-08T12:00:00.000Z');Date.now=()=>base;
 const answer=(s,t,correct)=>appendCheckedAnswer(s,t,correct?t.answerRule.value:'9876543',correct,`history:${t.id}`,false,new Date(base).toISOString(),true).state;
-test('correct and wrong committed answers leave main practice; drafts and views do not',()=>{
+test('only terminal results leave main practice; intermediate wrong answers retain the task',()=>{
  let s=emptyLearningState;const ids=tasks.map(t=>t.id);const before=JSON.stringify(s);
  assert.deepEqual(pendingPracticeIds(ids,s),ids);assert.equal(JSON.stringify(s),before);
  s=answer(s,tasks[0],true);s=answer(s,tasks[1],false);
- assert.deepEqual(pendingPracticeIds(ids,s),[tasks[2].id]);
+ assert.deepEqual(pendingPracticeIds(ids,s),[tasks[1].id,tasks[2].id]);
+ assert.equal(answeredResults(s).has(tasks[1].id),false);
+ s=appendCheckedAnswer(s,tasks[1],'9876543',false,'second',false,new Date(base).toISOString(),true).state;
+ assert.ok(pendingPracticeIds(ids,s).includes(tasks[1].id));
+ assert.equal(answeredResults(s).has(tasks[1].id),false);
+ s=appendCheckedAnswer(s,tasks[1],'9876543',false,'third',false,new Date(base).toISOString(),true).state;
  assert.equal(answeredResults(s).get(tasks[0].id).label,'Верно');
  assert.equal(answeredResults(s).get(tasks[1].id).label,'Неверно');
  const loaded=parseLearningState(JSON.stringify(s));
@@ -36,7 +41,7 @@ test('history groups distinct records by exam, subject and number, not theme',()
  const ids=load('src/lib/task-bank-availability.ts').availableTaskIds.filter(id=>id.startsWith('oge-math-count-ratio-20261205-'));
  const meta=load('src/lib/task-package-index.ts').taskPackageIndex.flatMap(p=>p.tasks).filter(t=>ids.includes(t.id));
  const rows=meta.map((t,i)=>({...t,examNumber:i===2?11:10}));
- const s={...emptyLearningState,legacyRecords:ids.map((id,i)=>({taskId:id,correct:i===0,attempts:1}))};
+ const s={...emptyLearningState,legacyRecords:ids.map((id,i)=>({taskId:id,correct:i===0,attempts:3}))};
  const groups=answeredGroups(s,'ОГЭ','math',rows);
  assert.deepEqual(groups.map(g=>[g.number,g.items.length]),[[10,2],[11,1]]);
  assert.equal(new Set(groups.flatMap(g=>g.items.map(i=>i.id))).size,3);

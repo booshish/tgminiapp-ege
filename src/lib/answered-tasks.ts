@@ -1,5 +1,5 @@
 import type {LearningState} from "./learning-events";
-import {repetitionCycle} from "./task-repetition";
+import {practiceAttemptStatus} from "./practice-attempts";
 import {taskPackageIndex} from "./task-package-index";
 import {getPracticeBankView} from "./tasks";
 import {getMetadataPlacement} from "./task-placement";
@@ -12,15 +12,17 @@ export function answeredResults(state:LearningState){
   if(e.kind==="answer_checked")results.set(e.taskId,{label:e.skipped?"Пропущено":e.correct?"Верно":"Неверно",correct:e.correct,skipped:Boolean(e.skipped)});
   if(e.kind==="self_assessed")results.set(e.taskId,{label:`Самопроверка: ${e.score} из ${e.maxScore}`,correct:e.score===e.maxScore,skipped:false});
  }
+ for(const [id,result] of results){
+  if(result.correct||result.skipped||practiceAttemptStatus(state,id).closed)continue;
+  const previous=state.events.findLast(e=>e.taskId===id&&(e.kind==="answer_checked"&&e.correct||e.kind==="self_assessed"&&e.score===e.maxScore));
+  if(previous)results.set(id,{label:previous.kind==="self_assessed"?`Самопроверка: ${previous.score} из ${previous.maxScore}`:"Верно",correct:true,skipped:false});
+  else if(state.legacyRecords.some(r=>r.taskId===id&&r.correct))results.set(id,{label:"Верно",correct:true,skipped:false});
+  else results.delete(id);
+ }
  return results;
 }
 export function pendingPracticeIds(ids:readonly string[],state:LearningState,now=Date.now()){
- const answered=answeredResults(state);
- return ids.filter(id=>{
-  if(!answered.has(id))return true;
-  const cycle=repetitionCycle(state,id,now);
-  return (cycle.expired||cycle.undated)&&!cycle.events.some(e=>e.taskId===id&&(e.kind==="answer_checked"||e.kind==="self_assessed"));
- });
+ return ids.filter(id=>!practiceAttemptStatus(state,id,now).closed);
 }
 /** Metadata only; opening one item uses the existing lazy loader. */
 export function answeredGroups(state:LearningState,exam?:string,subject?:string,rows=[...taskPackageIndex.flatMap(p=>p.tasks),...getPracticeBankView()]){
