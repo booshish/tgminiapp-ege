@@ -1,0 +1,1487 @@
+{
+  "sourceCommit": "9dd0035e44241be66a51d76be8eb41b4ec350e7e",
+  "removed": 6279,
+  "bundled": 1816,
+  "packages": 202,
+  "lazyRecords": 4463,
+  "preserved": [
+    {
+      "id": "oge-math-count-ratio-20261205-light",
+      "sha256": "040625b6db1cd47907c0b73b843499fe8547f18509fc5d472797cbf6ab271f12"
+    },
+    {
+      "id": "oge-math-count-ratio-20261205-models",
+      "sha256": "dee8d8e83d326ef0355688938836a7cd0f269493440d3942c71d79cc9ab15cb6"
+    },
+    {
+      "id": "oge-math-count-ratio-20261205-sequence",
+      "sha256": "8696e0f7bd6b737c9c00dac6cdf791c349dcc088b17e5d7c972138e243224800"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-01",
+      "sha256": "280199aa279488394e4826a78b6072c26188dc50bfb68b0958d6296a94acdf73"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-02",
+      "sha256": "1f6015b71a860c21086e82bab5b6958b2fd4b013ff2e86af111b081e57fbc242"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-03",
+      "sha256": "edf8637ce6ae341ea7290b1160782b9532f0ac2205095285d56cf1250a4c442e"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-04",
+      "sha256": "e59ee6f03d6f0428a89a9bcd930670e54c4e55d7a500fb86238dc0d00ff5c499"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-05",
+      "sha256": "d3a5bf74d29b6fd65f61d116d466383999966190ac37201ccbe590c2e45e8841"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-06",
+      "sha256": "cd7ddc03cbc0a1b32fffbea409e5e9db4274a3d4bf5b51bb3716fb27052a498d"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-07",
+      "sha256": "1c02237331359504bc865fc9b9b3edc509b04b8e1ef82f334783fe8aeccbb885"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-08",
+      "sha256": "24076060047ec23028846d81290f90364243684020a40c73488f4d1893c2e828"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-09",
+      "sha256": "16adb1be5017e86abc1b50f2967712896445fbe9f3fb03436c6294037913d93b"
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-10",
+      "sha256": "142ab60993dd432767bcd6aa87d3cbd4de2035e450fae5750a8624724d4e2a21"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-01",
+      "sha256": "34dd57315ddef9d70c7f8e7aa31204dfe4900dd683d1735aca5b4a870d105c43"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-02",
+      "sha256": "6c6401d2a0700d1848ee138d041f6ee82caa726a4a6e31b963a07646993bb906"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-03",
+      "sha256": "aa277a0a6689a602bc013e6d52d65b24eadcbec112720f75f4bc4dc5d9664623"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-04",
+      "sha256": "c37f122179fbcd0567bb5140ef1eceeab5ac4b72bcd74907170dc8a43eecc68f"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-05",
+      "sha256": "2e1022a659baa1092e0c25277ea38b385ae8356e5bd82f46d4cb1ab122cba18e"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-06",
+      "sha256": "2de58ce4814a22dcf1db3400c9e9424145c0f69e8617fa1243ac49196d5aa692"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-07",
+      "sha256": "37af72cb04229ec32c81d69aaa9a14dbeec56e46a85182336509d653cd0098ed"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-08",
+      "sha256": "173d44315f9427abe161a6bf9b3d2092762b5830a52b01b08633d432b613cd3d"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-09",
+      "sha256": "56ed1c3dece2210ca6d65948f8899d5a63974988073e52ee778d3e558fb931e1"
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-10",
+      "sha256": "987afcdd36d3c69bcbff0881627d1bd2224cdf09ccc11c25c999decb6330ee35"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-01",
+      "sha256": "cb00e68edf6d47f18b7b81bbc51311695c8d506539c50c51f117e2bddd453ce6"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-02",
+      "sha256": "6856c54415ed5f2906ac81d1530dfb369d5ef3f7a578b924840fa665cff74f9a"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-03",
+      "sha256": "c8ddf9a0a65d7907f3ee27c6b0f20c30275eec29018e8df32627d3f2522a879b"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-04",
+      "sha256": "0244506d5f460288bf30bbb55e1a77caa099476f60b9251cb67c0386b3605781"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-05",
+      "sha256": "111e5bc01094dae7f50d3708aa744b57310e92cd098272e46deb2bfcdc36a0c7"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-06",
+      "sha256": "d5ea6de7c35f9366342c8dbc3f876f727dcce9cc0feeb995de29c75400104fc0"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-07",
+      "sha256": "542d88b47d3fe2ceb5a96ced1d6afa52634d3c7ade97b5eb1871a77887a1467e"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-08",
+      "sha256": "8569770e5823fb8908994e393427b0d16c94e69adc3cb9a5dc184b768cf4d5b8"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-09",
+      "sha256": "bca4333860ee92a2fa2eec8abffc425898d9a3521bf46be7f948ddbc1eea391a"
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-10",
+      "sha256": "cadd4a950bdbca8106f8d042b5bd6949cbce6912fc66d3c87282fcd7777d1ce0"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-01",
+      "sha256": "680d973415de168565ad4873d584e3bf1d9279024460e2fc9a694286152ce816"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-02",
+      "sha256": "45d743021c9bf183a930cae206c07f784b8cb810a6d35868c9cdc53442c0ab8a"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-03",
+      "sha256": "52f5d1be42e957680a5362f70348044fd2a112b113a5c168a48905a7a30bf0fb"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-04",
+      "sha256": "8d1d1d149931410cb427d26f456058a06487b0ce977f7e723bec7746ee6c7f81"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-05",
+      "sha256": "918ec49a3f99c615a8e7ad74cd1677e37ef191986ec6912aac5958b655cdf035"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-06",
+      "sha256": "1dbfb12697f0afd752844d43794dc5e81edbf9f699bdb16c69c676b31fa49a74"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-07",
+      "sha256": "6ba938b5e27048d388a23f587ca26e72b8ed6e075f2369ebe422d99d56ee1f8d"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-08",
+      "sha256": "95f5ce8a7d2e64a6754bc774f4aa6b96d2558134960b5209121c468dc7faec87"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-09",
+      "sha256": "0474b55ec747ba7dda2e3f7d48530be357975cecef6122827f4884f905e89298"
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-10",
+      "sha256": "bb154a8c4fe7a8e4a11dce27deae245b5e8db26e54e11b7c529dd6c86ec3b492"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-01",
+      "sha256": "f2d39e584f561eee300b9f7888b3f3ce5bab82373c5c14b54bfd155c3fb87572"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-02",
+      "sha256": "56f5325e486c4f1d5bae18afb53f0829ea6b52badc660640df18a494cc88e02e"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-03",
+      "sha256": "6468a00d213cdc271ff443058a3a3a63893ac7e3d951177904b46a02cd0dcbca"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-04",
+      "sha256": "03cc0da31b1465c4ef149883473282bbf6b4c2446099d617e579279858128ed7"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-05",
+      "sha256": "4b3d75b93281e249b94cd06132fc0a457352eb28c3018e9ea4902a1fadfe42e4"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-06",
+      "sha256": "a52082450c6fd10ca0a6762d9a4481f4ab9b560a6aa1c590f26999ef440327af"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-07",
+      "sha256": "59ac9e31e8ccb06fdeb17af706431e388b17ae1d322837cf8691d1321e60054e"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-08",
+      "sha256": "a5b55168a4b50fdc44def6e7c7685cff281ca9f35701e6f5e52b2d054edb42c1"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-09",
+      "sha256": "43fee831a97a21b1681824777f06dc351702690b9b6b0e261fc4d31cb2ea5b4c"
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-10",
+      "sha256": "bb35d283a3b1d1ac91b5dc330579462021a677682d5ad776a533a3c6aaa4716f"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-01",
+      "sha256": "2e882099070a346da67afd855a214359a71208ad55a8cdc57cbe1d0c6284c108"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-02",
+      "sha256": "505b64a405f7cf35332ef8781358013c5b2b6679582565cca42a289d98d23902"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-03",
+      "sha256": "95319e04780a088b8fa034d7734fed822cf7603afce78d91de0d60893369b0f6"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-04",
+      "sha256": "b3883a568879104ed72d2790770bbd9b654212c94c8183a1be96369c8991e5c6"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-05",
+      "sha256": "f53dc1be28be150dce17bc92f8f0eac39742a7ca8bf0de47d1469df0d1d74473"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-06",
+      "sha256": "ede687777a0c984f51fa712957808430e41b95a6649aa6a6843861f7b8284442"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-07",
+      "sha256": "b54af84fc22402b3c6ed2cfc7b319f849e817c473897348727eb3fdbfb6e5bb3"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-08",
+      "sha256": "f04f2c67cada9531f1cf2a444c84defd83bddf072922954d9b8bb66d5efa4777"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-09",
+      "sha256": "2743738fedb6a8aeeaf08f3f57d25c4854b9435511d50c400041ad09a5c9a890"
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-10",
+      "sha256": "554549d7f2361abe180c4deb7087e5e87553bcf089093e248f50650792a76e30"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-01",
+      "sha256": "9615b94eb336490393ae2b53e4bbb793e19c0ba75356a035db50715be2e1035c"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-02",
+      "sha256": "4b315d0a24626190c5cc0bdc99d0c7affb5ec0c5df7a0cb6bb4dccc72d0f94f7"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-03",
+      "sha256": "a8a89b6c4e350f330a0662b5927ba35c6b7630ec75c0b838980dc3555e556b85"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-04",
+      "sha256": "c8d47c9e4730d69f04d8a1b376627f1cf2f733cbf4975404a6b426737772b739"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-05",
+      "sha256": "ee8f81311c21c4d06a17cb4d5aca8b4fe7209f06dfa0caefd4c8a88bfc20f45c"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-06",
+      "sha256": "20bd6ebdaedeeb1d91ff928d34632b57e84097b0aed84cd63d7bcaf8f305128a"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-07",
+      "sha256": "5c379b9d1496c173b7225f39b88f98f066096be5428b0d07050263f480e040e5"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-08",
+      "sha256": "329c0b8989b42847104d47b5ba65fd453b8e22ac804a35e9d9a35c29c2d120ce"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-09",
+      "sha256": "5c2d9afabef61b2393e298deadd9d4c7ff1820883f6f936e617908a6c17006e3"
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-10",
+      "sha256": "7b74493d9ff7d3164ddc26722cb444f0a534d71e322c2c45721ac3113df97d13"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-01",
+      "sha256": "1d805b93ea384a6c6cd0f7c3bf359552ef7df55581e3f3eee591f7bf5f4eb67d"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-02",
+      "sha256": "5b23b0b8028fb637c25529141898507efa4c10e05c776ed060e9b2668f7efcfd"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-03",
+      "sha256": "9833c09c80b81f4c11f78e71419820a01d0e167c696bfd28cd6f415e37097795"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-04",
+      "sha256": "e79ed5ec92e11fa79a9414ff71163437ed4bda756aa04b3e134edf27eda8703a"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-05",
+      "sha256": "b1c608fff0fc135e3713fc3cefdfff9400c25135cb5223b99910754a72f04761"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-06",
+      "sha256": "aadb066d3b916f15a684a4f089feaad445e53fe5f0136f04145929e2895d38f1"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-07",
+      "sha256": "98b0ae159a815b230aaa3298f4d26b7e9675a3d7d970e23a82854e061b9db1b3"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-08",
+      "sha256": "57b610a927f456fc3aec4dbc0ffbafced7d5ef879f5423754f74692afef28c73"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-09",
+      "sha256": "8345507aa4cd9ab2f2648ed1b93f646276ff201cbe86decf6880c127dd61315d"
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-10",
+      "sha256": "9f3368b3fbddf308c66268667ee5981599cdea0e8ae046bcc811a9faf31e27cc"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-01",
+      "sha256": "1e5e04c24043ef6e774e444257026f24391d8465441cc31dedd7892fc5c7f41e"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-02",
+      "sha256": "871bd110c4fe8b8928f6f9052907e372404b5cb7a2cdb62dc9a8029d96bee584"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-03",
+      "sha256": "dba42165f03e94170d6315ab329dee447e0bd981d6b4e952eda27f4b313dbe10"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-04",
+      "sha256": "cb2e366def7814d9f12a5e54439cd65557738f50f67472a194691ec4e53477e9"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-05",
+      "sha256": "46eb36042aa9359a8c1d889beef48c733e1e872e9d6ad2c0797614766f396e2c"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-06",
+      "sha256": "390856ea0dc54af00a572f4a59b87d45552952fb26fa50ad81560408751eabdc"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-07",
+      "sha256": "70bdfa6dcfe223a8d74109123aeab1fca69c02237cce24c78189c6de2b609823"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-08",
+      "sha256": "374319b7beed3f31349b3d517f53718af15a78aa437ffa75a021bda583d472e8"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-09",
+      "sha256": "45054cdac33212f125a316484916595c6dfeeb5ad61a157190b7c0289ad09539"
+    },
+    {
+      "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-10",
+      "sha256": "e48371b308303227d5127c6160753083581f40cd2aa0e36fde6ba71270791211"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-01",
+      "sha256": "fa96c45f3c30fec798c92ccce11ec19e2d08745802d2a011aed711f508ccbbec"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-02",
+      "sha256": "305af9fe6ce1a4e761d9c2d20b0a5435cbc3e8d9478885bc9b594c8c5453f50e"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-03",
+      "sha256": "fc7092f0d3f12f2213f7ebe5d0d2ad91eac24dca1cf93225951c773e533fb26a"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-04",
+      "sha256": "8f29582f0dc50bc8c03bfb64ca8bee25f7c559c5298fa4f4376d883a3ba0e5b2"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-05",
+      "sha256": "98f9f6f71e96eefb8d596b7e8c7e5ee88c95a6587272ffc690ce7d6da1582f1c"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-06",
+      "sha256": "23c7dcf0c7dfb7a3bceb3a1a07658982ac219f4f56b96e63268eeeb79d2dff07"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-07",
+      "sha256": "3406be287102850dd50503f09f8500c679b4679c6281ad513db51eb5cac53dd3"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-08",
+      "sha256": "d8c555e13160a56d8301db134ecffca6f56a375ad48250557e2015b94a4c9f0e"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-09",
+      "sha256": "677965c1c170166a416d5cd07402a4fa28bf405bbe8ef8518eed4c532da9a973"
+    },
+    {
+      "id": "oge-math-oge36-n6-scientific-powers-20261209-10",
+      "sha256": "17192c9ab5de310c333358f192887cccb8ad77db6f3012f4daea2b49897b5cae"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-01",
+      "sha256": "8ca23f685564d7b101f73f4b7c7c5611a33da5ce5f65271772f1c85ad14913c4"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-02",
+      "sha256": "a9208c96f1881488676d00c8cc5121bb35c982e782120a95142257d8b131b9b7"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-03",
+      "sha256": "25aebc0797299a33e3015baf3e0eb40cd33ceb37cf27e0053e505c96b7d22489"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-04",
+      "sha256": "848587fc5da20f99732347a68c80875050f34759ab981928005876697bb357e5"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-05",
+      "sha256": "d195c288fdc3cd8709f82c62dbcbea41f97e0618692a05c8cadfc40e663edc2a"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-06",
+      "sha256": "c16960fa65f573d3fb6e4050adfb2023ed5e7f88c93913f9d7a19b654fa53a81"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-07",
+      "sha256": "5ce79fef492add812f7998a6d2bbf0c85b0b5178296cf5c89d394a912a3a23bb"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-08",
+      "sha256": "3bce9f897899c2baa4502931de6adff5a2176657f8ccb97ac95fa496dc69e442"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-09",
+      "sha256": "5701e0acedea89e687aea9f182d9d8bf2c311411d89c83f08eac16c2b1052e06"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-square-difference-20261209-10",
+      "sha256": "6f60853a3b04d024b2d20b58723355723207fd6268ab02ab0cd0d594cbac2521"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-01",
+      "sha256": "8b7589d55876037c0ecaa4c11880b2ca379d12a08013c9464dd8d98f2c1c59bd"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-02",
+      "sha256": "60d5ce0eb576f78b9af548f9f7c3a6f3dfcde802abdec0438237066dccb14f19"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-03",
+      "sha256": "3b86f968f6ce7b1cc40459e7f5e3d3af1e1e29cd8996e26a629b3ea134f3e822"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-04",
+      "sha256": "66d84040545b70fc7b10df6ada4dcb2f3b6e470b7e0046286e44e47af6f61d99"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-05",
+      "sha256": "51bc355cbd65c8afe5cffc8efeada43693a26a169f43f8bf7677ba63c0880740"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-06",
+      "sha256": "e63c8450f64049f04bcf7b67ab36572f8d255dff6230211b4d5c498ec5cf1ab7"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-07",
+      "sha256": "0c8301f270e4b951f5bcad1e34678ca1bef729c5dab244b52109196ee8e80304"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-08",
+      "sha256": "9e4a93f8a6f4329f404f10b583ec26b53624989d473461566ff556a81d13cd3f"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-09",
+      "sha256": "166303078461729c776d95c4e972c2efe42047a5e215c955851b81d2842c054b"
+    },
+    {
+      "id": "oge-math-oge36-n6-signed-decimal-order-20261209-10",
+      "sha256": "6d2b0700751297bcc6d67cb8e87943aa7eae3949b7adb96f4ce89d4d873200fb"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-01",
+      "sha256": "3d73a147816f67ef9415488972d746e3ff093edee4ff5ecfe6645b254388a455"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-02",
+      "sha256": "3df7925fb5706b294dce1f61dc9cbde76c2fc44a80f367a0c6f94e69555f8246"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-03",
+      "sha256": "d91a029d3d1a81acc15cf1c9327e59a22fc084ca08f48af7d440343141ae2d03"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-04",
+      "sha256": "4a8862a67e420151d1273e6d43934807f55fd3e87223fd2e2bfb046120fe7ceb"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-05",
+      "sha256": "fd449526cf202f9e688985023781efcd98754e44917f942c3ce7bf14b622c9ac"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-06",
+      "sha256": "eaace5c3884014af85eaf5e5c5cec7e11fb7431abb31a7c4d9625bee5a5f1bb8"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-07",
+      "sha256": "2786c892807a547921117ad1c020c072da3f1391d7441cb41031d52755c59212"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-08",
+      "sha256": "93c6670600eae39b45fb3fcb2bd622ea73b83e532c1f5a69c96bcb41d18ca490"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-09",
+      "sha256": "d960c0b27a1aca9d285afe0ed055e6fa058c0993c55eaf560124cb4af8bb4320"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-10",
+      "sha256": "bd9184dcf0484e9babe2e237df893ab38bd0f5462bb01bada42e332155ea425d"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-01",
+      "sha256": "c26e0d80664946e894f51ed7ec2c87d8ed23f79041f71a3d417e6aaa9603eed4"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-02",
+      "sha256": "89158c295f38b3e8869fa43fa31c34a23772f9a97794eede895369be69ee5cac"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-03",
+      "sha256": "cf0ed3f3f4fe3d49473fe6ad576660faaad4855e675a29982d7e21fe01b74bd5"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-04",
+      "sha256": "e85342611e2eb41e09ad7e5e5fdf16f8f58279ba6f98968e793eee7a3e5f0bf8"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-05",
+      "sha256": "67487f3bf3a32b428c4d6e90e53ee0049661c20a8791434a908718303099c27a"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-06",
+      "sha256": "54ee199699db1fbaec6e99411a9adc930f00c5f1a3fda8b46475f8c9bb3c7b56"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-07",
+      "sha256": "d26d4df3c311dea1c1c9c9468cd293f478d94956fce55db0e7a2afb3dd3c6c84"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-08",
+      "sha256": "1ed817226673b6423c6e0da3430dca130fa8387fee1a715a0bfa53d3ebfc9646"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-09",
+      "sha256": "9f66033f5ed014f39f08e434fc371f1e69af2c786b3475b914f7ee6932956aff"
+    },
+    {
+      "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-10",
+      "sha256": "a7c05c70d3508d26e06a45375c3dbaf9cd6c91722484bf95e9eb90c69cb48946"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-01",
+      "sha256": "31910bf6d6eb9ebba6c74e0f1b51a6c6dd93247ca39996c6330c32fe915f77a2"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-02",
+      "sha256": "d9c45a45ca02e8d2aa3644d2ab5f0e0cc108441e01698b0cfe433763c58b849f"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-03",
+      "sha256": "95b31a0c116a9645c72316d6f329fe4b3e905c64d4d8ada43ecc38d9484b2ebb"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-04",
+      "sha256": "53d973fa493c143048ba179ea598c5c664adf4cfdbe24235527f40896e933572"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-05",
+      "sha256": "cc54ac9c91fa26de7cb434f0ce4fa4b0ceb5449a7994e2589d978bdd9c2838cc"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-06",
+      "sha256": "a22242f9eec565be48917f38714c7b0b1785e34633a09d3b521ed7db3e7de314"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-07",
+      "sha256": "18ef39c03765dd6fac49fab6e55b44b068d82107afda5bcbc5c2858c653768e8"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-08",
+      "sha256": "3c40e4773be0da439b3ef926bb8e9c22af65c7b8b057c91c029c4dc4f5039ddd"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-09",
+      "sha256": "d5fa40983a5acd71cc063f9d1ad2a606da3eda966d2c842dcf99037e546b95e0"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-difference-20261209-10",
+      "sha256": "7664e24ffe9245bc38f41148ae1d01c1eb6d5cd69540761f478f91660f7fe0c7"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-01",
+      "sha256": "0ee79729481f6acae3c90a2e494139bee81bc5b53c362027f43497984cb73d7d"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-02",
+      "sha256": "3c54befbcb3e0854317636fd4cee43a0ff6170fc2c060a7008483287c172df9b"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-03",
+      "sha256": "f305c131a2b401d55cd4ca95eec7e343513156b8596b7ea4d20ea06b1fa24ef7"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-04",
+      "sha256": "966abea499a890ebda870b1d7fa48c5317963e57042f02498c9cfcfdca03a22a"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-05",
+      "sha256": "2968078c751f3beb950c9bfe692ab5f68997d1970bf7a1d4b7ce73ede76549db"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-06",
+      "sha256": "b3d615b29c377ddcffab4a36db38d05c203fb1a0857b478ecbadc94f055fc883"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-07",
+      "sha256": "758f761c41c4926d5bb1a8053edd289e7a0dec03ca7cbc85e0975432c7575c6b"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-08",
+      "sha256": "9396f4ccb48b19939c78cf870ce3547c97dcfe2946b8ad473df2ebe8e4413620"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-09",
+      "sha256": "9bd74ba90dd0278985107ad507350390100560fccbff52e2710d6c7cf2782974"
+    },
+    {
+      "id": "oge-math-oge36-n6-compound-denominator-20261209-10",
+      "sha256": "bb701b7714438e31d8ea0c3cbf92a4de42c94727821f0cc17a00ddd16ed11d22"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-01",
+      "sha256": "31c11a16f03bc23e585fffcea0c55811213d2a1883d43f2aece97dbd54315eb8"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-02",
+      "sha256": "c190ca430c7cffe6b77b71d77041620fa26d388011f27b93c1f2166bc01e6a80"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-03",
+      "sha256": "dcc46e0c1d8d4f1192ac2943eb98cd56c8c922c62fba56910c0ca254e9c9d793"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-04",
+      "sha256": "321c173b6b277e9a2940d3bedf64ae20bc04673b190bf59a8ab75e4d3045e908"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-05",
+      "sha256": "cd917fdd65788bc4bb8a1beda8797b6ca69f02989ec7bc58a288e634bd67bb69"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-06",
+      "sha256": "c29c2bb6f0ecdda45f0dc8b027a156eebbd32d06caa2754685a342835e20b689"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-07",
+      "sha256": "dd3eccd0fdfb5797b52dc80e633c89356286335898f611fb9fe4897a9187ec66"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-08",
+      "sha256": "ba5a015059b5a8b0edebf42403d9adf536728413d835476031ab53c9b72b5d95"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-09",
+      "sha256": "b4883d040409ce3da9025255b282c2d7bdfef3543997c960c82567d0eb7a4d10"
+    },
+    {
+      "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-10",
+      "sha256": "791c125412f398aca05407143410b5e86fbad9a0d0ab9f0175be3aa7493c229b"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-01",
+      "sha256": "4630fae2567bd36a03470a6cda70f60a2eb1e38cab27431a9f26d2aa9dd10de2"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-02",
+      "sha256": "863b2abdb4e6945e493f741ccb4fcebe21e97017713e24ed6b9d3d3b6ece12aa"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-03",
+      "sha256": "14962ee93fd891670cddddfa629afc8089da9a1960795d78d5121313bfcdd8a9"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-04",
+      "sha256": "dd0a1aee70523b9a1377f97843e66bc89b359fe0cdeb158d3af0c0b46f654d57"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-05",
+      "sha256": "c584542c203845016ce927cfff0439e853787b6d84a99cef95c3d72c44f7be44"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-06",
+      "sha256": "3c4023f9c5f43484755e7c1316e6ab5dd930b2bcaf573612ac74d93059902aaa"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-07",
+      "sha256": "e8077f8b0422608a1b18972fcb3c3cfcd7a54f74846c00c8609eaf1f329a0942"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-08",
+      "sha256": "9c9467258d7b2e6a9c394935044c9414fde2e2fb0bc41c1ed82c691373938f3a"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-09",
+      "sha256": "80ff7b8caa6034a52a687457eee589ca6352821602446375899898fc6dd07265"
+    },
+    {
+      "id": "oge-math-oge36-n6-reduced-numerator-20261209-10",
+      "sha256": "dcf67bd5c72ec986418872f01f7fddf4e4acbc01f3eacd17e2c3b8ea12f09171"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-01",
+      "sha256": "49f16dd6904784806acbc7fea863e8827a2e930fdf26f2cead92c6081874d581"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-02",
+      "sha256": "3d61f99494273e901e02412058ff4ac3ab9c0232e4f73e8420ecca1526705c1e"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-03",
+      "sha256": "81a7b193ce8f188ad81ce107a0b6db41cdb3d54fbd60ace045d70a4d049d002d"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-04",
+      "sha256": "0ef50c090d06f2d578b29679c654bb0545222857a2fe3f8a6bd84e1df19a7349"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-05",
+      "sha256": "91a8d19a9d007f833b943fae30a58ab45a45c45647d14ef1a6ef79c38c6329d5"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-06",
+      "sha256": "c9044c3e5379e467799d15df21303a66272df4db081d8d149e5ccb01690ac7bb"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-07",
+      "sha256": "36d05f4096b51b14ffa5c43922bb18cdc4e747d01a17402d9387e4888f00d0da"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-08",
+      "sha256": "a9e04199c4275453f32eb1429361f11b3bad7b83601acdaa1df9ae7501084695"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-09",
+      "sha256": "b5108e8805079336087aeb7e09a445b33e8c6a67ae89f5459a01ffd8a776faf1"
+    },
+    {
+      "id": "oge-math-oge36-n6-negative-base-powers-20261209-10",
+      "sha256": "80b8139a4c8cc735ec2b742ee9b2af98dedd562a5c22d9044fdcc578dbbfbf10"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-01",
+      "sha256": "f956d0e6e43666f875939996d4f6dddea74ed050bbb59834eea2386845df85df"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-02",
+      "sha256": "8a4e700242533838f29945ce14d55683357db539850d10e383b7262818808397"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-03",
+      "sha256": "d5c203666527a528e8445424bf6b2201efe962e8d42d60079bdcdb6cd6c01b03"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-04",
+      "sha256": "a7a8ea9aaf508b424e775a3681e7e936fd048136e0f9ff2acd10982fca2497c6"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-05",
+      "sha256": "5f1de49b90a138ecd20f73bc3db35277e0219ff9cdb77f5b55e1d9fe1634cbb1"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-06",
+      "sha256": "a5fa9aff97eb156aee268f518a6e25ca4d65bf80170c1e8e2405086a9a286c9d"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-07",
+      "sha256": "bf521deaa755c89b018dee4d780bc7c1d2e9b5c8c773e8de93788aa59dd0f4c6"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-08",
+      "sha256": "5811bd22b4747d2a8255a8aa6e64425ba76f041c1773d44780390e3c79c5f70f"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-09",
+      "sha256": "da74291fc55a7d231f1c098d6d5793028d221d02366829e4e98a8cb53a050255"
+    },
+    {
+      "id": "oge-math-oge36-n6-three-fraction-combination-20261209-10",
+      "sha256": "ba6b703c840657ec941988a474465ab7ed404e922e62f761f62a1f02c67bb40c"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-01",
+      "sha256": "fe75b197c4504c47839d2d37d3b7d48167a65706323e7c0aa21f326649df6d50"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-02",
+      "sha256": "dabd6684ece16d6de47ac3f0dd902a851fac6c6b12814bf0a46f4c0b853de375"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-03",
+      "sha256": "c5866056f66aef48d188be47a4db81ce52556e5daeb5db4f7c0bbd743e5bef6b"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-04",
+      "sha256": "68e3a9ee619cc78a173e951bd84f471411c40fc8a7ba6e3628e0658869eaac0d"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-05",
+      "sha256": "d50049ad6253a41532a39ad5629a57bc6a7df6612db9e5ed7867e0e94b8cef20"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-06",
+      "sha256": "f2c1eb0cf129f5e73d2b4eee97ac7349eceee5cb73458dbe3d9be89fe2b38644"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-07",
+      "sha256": "59d0d2dc82f0119418fa35924eebf98b31f5cf636244e2a00761217ebe32efa2"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-08",
+      "sha256": "4205690805b285dbcdcdfdb185fd9ca8016e9aefec4b1ca7aca0bff71517974c"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-09",
+      "sha256": "db7368ae81610828a29847440abc93ca773c7abb7431ccb64ab4a4cbbf3beda8"
+    },
+    {
+      "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-10",
+      "sha256": "8fe6b69a8d2836760585dc53424033fa42ac43991267e5f6ec6f924077ba5a06"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-01",
+      "sha256": "cc29e466d54d3df7b290644b54f7303916713f162afac7715ee9353b01eccccc"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-02",
+      "sha256": "68dfb850a515a0d48e2c64d9ef2d70976e52b4a2b7d05b9c2a845fde88b33ae0"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-03",
+      "sha256": "43a8ef2ed4d8e86b2a43a948e093a485e507c258e4941ae8ca1c9152b22ba587"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-04",
+      "sha256": "b1ee795f2f06f25f95ae38a2f2cf0fdfd8744a5127fdb5ec8fbf4b49236163e7"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-05",
+      "sha256": "9c2a9404b64558394f844f2923150c2a139aafa1437a5b9f9373673387c99c6c"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-06",
+      "sha256": "7237d1262c6dda66021cf2cf656c50815574875f47b23430041605c35f3a6b9a"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-07",
+      "sha256": "9fa8a516af0d6f91045537a1bd95558d65cd6878dd8142b8ee24b402177cd14f"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-08",
+      "sha256": "a0c4613b37b902ee057b3b8a98adb310c756217cce3f1c07f1bced6908c15ffd"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-09",
+      "sha256": "53e89d9cb8a69d76d9b75cd0bf302a797f9c5d2545ada01844467b514cf9380f"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-interval-20261209-10",
+      "sha256": "a33d0162ff2020cf01a4cc9288275b8ee6f4ca854c8bfdd943c6c0d303103200"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-01",
+      "sha256": "68b04feccabbe91fbf40f3b91eaa29df7c975ff0dd01cb58b4cc4a289d2b57b0"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-02",
+      "sha256": "9b46a4185f420e160fc5bd4141ad61dd917ece28b8eec78b27e0c43eac1cfc53"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-03",
+      "sha256": "a3a6fa8d627fba4871cdbe34d426848d980cff24d97b6de3a3d40c0f2a23549e"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-04",
+      "sha256": "6e2f9c3849a4960bb01778857cf794c6a085619e25eeb70b5b8576de99f961a7"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-05",
+      "sha256": "4f142e3caa319380e052fd99b4544009c60b3c68a59466478c8ac70552a3670f"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-06",
+      "sha256": "1bf9aeafc8aa6a64f51be140e08d61fa2b2e794691dfe443c961a07c7613013a"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-07",
+      "sha256": "f8e8f22af7472f5967beb0913900868d2d57a1ce49048e90f7ebfed889867c9c"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-08",
+      "sha256": "6832f8d75a8e7c428acdc785bc1d18c4294ce53ee7c34850d1100b330c48dac6"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-09",
+      "sha256": "808bbc2e7e6760b57a06d2464b14cffafa7a0a8be3f9e9f7de2535c7cda6dfbd"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-interval-20261209-10",
+      "sha256": "9544daaa8585bf7db86d4c44e51ed2eb28d79bbf2af2c2f6e6b6600ad7260dcf"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-01",
+      "sha256": "5007af2410f55d60d66b9146560f720db49af3cdb7f8b720b5935e83fe7a52d7"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-02",
+      "sha256": "bda8d386078270182e3320b8c97eccd36ab63a895f5f7403c3f2f7ca8ecbf44d"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-03",
+      "sha256": "e19c2a297ff1cf2b196bc16f33adce5415ab169543a41a515583d8874a593613"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-04",
+      "sha256": "826e56a02d3baa7f6c62105020582fe351c0724e7d12c1ae44d8cecd5a0ec19b"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-05",
+      "sha256": "84d790bbab54b89c727403e51d04277f0a41d88f470a2c1a02c814d75bd1f5ed"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-06",
+      "sha256": "351d3d62f5c555ebf776c7536538cd22206b214e6346dd943f98377062000dfc"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-07",
+      "sha256": "c72e2aa77d9e71b0d1a9d0e67bfb3594608c574c9adfb0c9f3816dcddc9c07ff"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-08",
+      "sha256": "abad1ff2d78b006c91ef7f63c6d2d1a750d8a3ddd7fc9779998d7a586de95c22"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-09",
+      "sha256": "f10d2fa2db660205a365eb9b784518b08a5509d2969be4f2daf35bf6e734a5b0"
+    },
+    {
+      "id": "oge-math-oge36-n7-rational-graduated-line-20261209-10",
+      "sha256": "d9c733b217d02a19a21964575bbd4425f836d1d6a3586ae6b8091b53e2131872"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-01",
+      "sha256": "2aa9379157dc15a6fcd2bab0a89376a7566d570144d542af797a0fe1a8c01ffe"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-02",
+      "sha256": "7c4252ab5d35c70e94ef060e8defed33dee1b7b99d532d4e7cc0bda4b1074b05"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-03",
+      "sha256": "2ea8414ba8038148130b72f7edb5853e040414989c23017ba8d892b5360a15b7"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-04",
+      "sha256": "eaba08ed04a3626f1f5cb35bf0b6149f57778eba4d4a5b3b8e12bb5c06cbdc0a"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-05",
+      "sha256": "39cd9e06aaa63b56c5bad8e5f2125968a5f83e0ce85e34b00bdbeec9a2b83199"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-06",
+      "sha256": "d724f16087b490bc1fcaf840631dc4c005edc8cb87c216bd8abe3cee81797afe"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-07",
+      "sha256": "d74f210eba9710ecb7b9eac89784749e0fd48501568dcc309ee6a8f185d33e26"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-08",
+      "sha256": "02615917f88dda14326084510f6093b2e5edfd26798fb84e2776a99860c076df"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-09",
+      "sha256": "b29215569c96edaf87f8004f5ada4e610d57a0963a22243a18e985af95dd85b2"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-rationals-20261209-10",
+      "sha256": "f5b10637c5a53fbf89dd935216f7064a420dcb9ba6f1ec3e9b85c35f4d927c69"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-01",
+      "sha256": "5a16529e765e642d1699c7d5bb2419bb794621a31b3ad1b48ab2f9d4e7c67bf3"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-02",
+      "sha256": "d42f17f4989143e37ea4bdbf6b5ca4476c9f54aa88876dd32431774aa86ef869"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-03",
+      "sha256": "dd96738f604dd27f2f03cd8b3ce98a6e003ce11bb5743797a47a64414183b8f3"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-04",
+      "sha256": "80e0c759262a94f794b48680e69d444302a109ed425ef31a670ef9ebd9a07c24"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-05",
+      "sha256": "64ca1b336cb7277a8b84867d0c3402ecef184dea220bd475f210aa7befe8a8c7"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-06",
+      "sha256": "d6457e802b2f08e13ab542e4563650c4d111d49a6231b4ada10165bfc9195c49"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-07",
+      "sha256": "9abebcb171b6b8ecfafbd3a62ba711b43265cde6c53468e30c5746507f68ddde"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-08",
+      "sha256": "0fa39cb77ea4cbf6a081489d9a6e137d2eb3b9eaf9588255f51c79d2c8a2678f"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-09",
+      "sha256": "0b2abda15c3930f7209e729aab55ed928fdd2e0d2468ec08b8597cc132043b3b"
+    },
+    {
+      "id": "oge-math-oge36-n7-ordered-radicals-20261209-10",
+      "sha256": "eda67993fa72694a805ff5884b87d283bb346a9fcdca3299aa9336111b6b93c7"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-01",
+      "sha256": "572b9aa00f2c702f4b1d77484b6799b014b1526a614162cf130eb9d3f88a43f3"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-02",
+      "sha256": "0b5d5d64844fccea2528484305f0f5e8ea16e38cdcb5e2d84d91451ab68fffc7"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-03",
+      "sha256": "4bda7f8b1f46e51e1c5ec7f6ac437ed4474999f9359bbce5f4a86bafff3575d9"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-04",
+      "sha256": "d0ebdc8edd9c017cae5d5587fef6ea9105538cfc75dda20f8b8c77e611dfff96"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-05",
+      "sha256": "3d55e48818663cc09e750d27782aa44d0031e7bed32389dab0e50b465458c78a"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-06",
+      "sha256": "65b61fcc44ba5df8d4c8e2f7f1e93c76a253627fa753c246972eadf84d7e52b6"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-07",
+      "sha256": "9f45264cb814f8229ef96a879d06155dd6a5441f67bba8ddaa9dfdfa9d549547"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-08",
+      "sha256": "577a0d3570ee9fb7adf333e71dc19e98dfa15f0efa41efa61a6be4f8624c3d2d"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-09",
+      "sha256": "2805c97c2ebc14969999a040f0dbf3522ebacf7401970055e232e05325adad43"
+    },
+    {
+      "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-10",
+      "sha256": "48f3106c3d8a6d87da74aea64162e8cfd6abe212d7a70de5260ed24d252a5580"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-01",
+      "sha256": "2caa033e086ef395f4e778bb53440c6b41b365afe6abfef2aabc7e133820ca83"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-02",
+      "sha256": "0e5f55e4cd6cee6a13c087f598c240415eb6c26fe5dc81222658f1ea8421ab06"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-03",
+      "sha256": "686965e02db8643be727d66dffa87fbf2f9394f177f342527737765cbd21beae"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-04",
+      "sha256": "88098e971aef34501c412132a7df59682ae26991f9a8854c0aa3b67a2ff552ac"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-05",
+      "sha256": "b5933447812b58d0b4c1a64c13ac2eecf04c2da1099966110758a0d47f4c083b"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-06",
+      "sha256": "2fa0b1c4634a3b971185707805c4dedab3249c850c0701e6a360a174e7ef2540"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-07",
+      "sha256": "30e5c266c4a1bf655693591ec90c204a218ba509adaa0ee6ce5a19bd3f9643e8"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-08",
+      "sha256": "e53fb4d043462a417eb39a3f84567cccdf2d5d1b9152e8dbd3b3e48129e2ddf4"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-09",
+      "sha256": "e4ce0882afb2d408aaf2b13a236e11154a27e4d9ff53236936a7990df144bb9e"
+    },
+    {
+      "id": "oge-math-oge36-n7-radical-graduated-line-20261209-10",
+      "sha256": "b7969ad474bc3c0b8f43003123dc3a5a4f2072ee3000dc209ebb2392964331e1"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-01",
+      "sha256": "fff0ca2539e623c6df03a075588d52cdd3523ba336da5f457f990c9afbb8d76c"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-02",
+      "sha256": "14889cbcccb473dfc3d5304c3156f3793ce8785021b6c0ae8677a08bfb196980"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-03",
+      "sha256": "dedb08a3a40c08f472b4a8838a83e0c7da5f20dd29dda9c9004cfc95017bb6d3"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-04",
+      "sha256": "8d42141f7428659b6ce3cb17153e3a6b25537757a2749703a166fd43369108e8"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-05",
+      "sha256": "9a5c96a2d00efc04bf3a1d0895241660e5ea819384072adfae692dc86a632792"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-06",
+      "sha256": "fe5c1a81024a5d22e1b7eabe570dd0d68091bcf475f02d98a33a40251913870f"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-07",
+      "sha256": "adf260869e5d5eff52ca49ea722068184a66442ff18f2d9e5396df0c0093ea8a"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-08",
+      "sha256": "eacb22507bda76e98ccc4a42118db5937e455333f3cbbb2413d3c16970a8b473"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-09",
+      "sha256": "275c896e7696842dc182217a58400ffcfd4f0ed2a50954d003b7de86022a1bc5"
+    },
+    {
+      "id": "oge-math-oge36-n7-sign-on-number-line-20261209-10",
+      "sha256": "38e58eb0103814d853f52a3f4b1188e9608c45346286b89972068c67727c0a9c"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-01",
+      "sha256": "b738daf68e29e535048b2a00293d1863fff05b2077fd84d33fd8bc8bff29e577"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-02",
+      "sha256": "cff46cd52a7253a8d00637ba4469ce8545e94fd1fd280b4a6c853f9b078d514a"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-03",
+      "sha256": "d1cda9b8837e5857830d6490751a176e5e672654a375b6e5df3c74e3560a3df9"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-04",
+      "sha256": "cf4193f313cb9fd8bd6b86dc818a1216276c55af0a12016d48cf12c87322b0c6"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-05",
+      "sha256": "8aa0d360a76b867eb9750f8f17b674fe66a4d821a4e3313dbe3cb3dd9e8dfddb"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-06",
+      "sha256": "f1b823c40bec57c6613a8a9ff8c55239e0f26ce4219de4affd5a79ff31c9e9ee"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-07",
+      "sha256": "370d7e169fd8851a122b65595cd7036e692e2ca07b8ce7d219885eb085c9d279"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-08",
+      "sha256": "aa1b7973d7c3856e6c5adf140f6c54c1bda34a4d203ce9c5dc6383184229959e"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-09",
+      "sha256": "3121a7d28da38f1e42634f68617778337be2b572a999bb98e84690df0edcb35d"
+    },
+    {
+      "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-10",
+      "sha256": "34bbf6affd02edc50dcf9078562f8167e816c6400be52f5af6ac1a22eb6ff23f"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-01",
+      "sha256": "55277a95896c0a746d09735484222d3ea73f9b64d755dc13eb9c3c19a5dddac1"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-02",
+      "sha256": "083bb533dd9c1bdafbdd36acd4a7d17132a5d47e1fa50e9aefab368c24244b0c"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-03",
+      "sha256": "a992e68f2d6b1e48a08a907a0d7b6d7c9d6e6a33fe037f144275caf6f9e6657f"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-04",
+      "sha256": "db54550feea8b21651dda00f833f15f4583f84afbf8cbb01e0b2b7f67217e54c"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-05",
+      "sha256": "1bea464095c2914ac8304d066a92fafc4ee4c2c2dcca38bad03eefb8f7daad83"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-06",
+      "sha256": "d9e2462a26f2588ab08e1fd0e8f876bcd7d53c28a0cc91e5c08ccaa353565457"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-07",
+      "sha256": "4e5bdaeaad3cb7ec67f6ccdbfc0cd69b565685828067c44e1d4af1f1d61ca7ad"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-08",
+      "sha256": "4a06a3606de51222c9fabf0b6560b76f999af6b6bfd5b4a48192b807e3bd828e"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-09",
+      "sha256": "d30b22d51f24b46bb9d82547187a3ae8fd4fd6e3e03a56869c8abd5201d4ffec"
+    },
+    {
+      "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-10",
+      "sha256": "5763fb6de3d54652bc345ed47ed5400caf0238221636143b3a529757d6f0080c"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-01",
+      "sha256": "2de2633249363abc9cc60372ec02a243e6779aef3ecf81f46c41fe21a3eae634"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-02",
+      "sha256": "9fb82e1c19de99ec1acfeb17dfe3f31a4bd9a5515dc66039898b314ec7f8897f"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-03",
+      "sha256": "62d2d9943b6b6700d7ccf543d893b2bb5bdd85c9e1b5b11da02585022a090652"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-04",
+      "sha256": "30d1ee0a08627e52ae6de3defb5990801dcabfd8caf5c0df1524bdabb03b3abc"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-05",
+      "sha256": "4e0be85574eb0a3b105f1ce4f485314870cd8d02fa58a58c688ef812c1769e50"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-06",
+      "sha256": "46d8615c57bfddd816d4a0be7f3439cf974accb662eccd8da705445cb5cc251c"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-07",
+      "sha256": "f8eadd69fe911c2e2c499f4efb64f0e6528f51dbd58d60c4a529f69fbb5611cb"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-08",
+      "sha256": "eb86de5fff8a8b590ed73719a72551ba8d3cb2d2cde4161b780405ba6679b667"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-09",
+      "sha256": "f5fed995b4312e00d8b8ec040ff566e7ef8d78b67bfe735c9370935d4426888c"
+    },
+    {
+      "id": "oge-math-oge36-n8-root-even-monomial-20261209-10",
+      "sha256": "5a07ec397c1eb908b040e68d384091ff7babab35be47e09c4bca8d30d7f8eff6"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-01",
+      "sha256": "1130ff090c066cec50ffb51048a5bfe5b1990369728556affe1e7da2370733f9"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-02",
+      "sha256": "c40aa1748ded61e27ee09d1bed00c55e2d4d7979d2f0af5d1109917453d8aa77"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-03",
+      "sha256": "000d03d241f4ae5e2e4730a754255ca80b5484c6c7baa6f5b04d55752d10d3c9"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-04",
+      "sha256": "9b87ac851a327af2de3695c41cf3cf8be7f8b099fd3071b65a540974204ab152"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-05",
+      "sha256": "cba437f9bbc564d1c5269d2e62d36002c1fb3ed1fd447a73054acda02dcc9d97"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-06",
+      "sha256": "720fab77f3f1dbefd26db44fb9fd46a494ed385b5912489715793ec950c5a1d7"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-07",
+      "sha256": "a023797a729c48668f1c66cba03c71ccfbe94afb50db0ab63ab88ecb3fe8b7fe"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-08",
+      "sha256": "fcd5efe5e463d0f8444207b5d180e56421f40f37b4d9ac89fa1ba9166664cc01"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-09",
+      "sha256": "0ba029e8e4903f685394407fe0a9c92123d8f0380e855e38f70ffffa4fd6851e"
+    },
+    {
+      "id": "oge-math-oge36-n8-square-of-radical-20261209-10",
+      "sha256": "cbe3eb263c639e23e0a8c881f6dd3dac80c93cfd29bef7a3029fa1c05eeb2217"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-01",
+      "sha256": "674bcc071b65de8c92b40ad3779dcd25eaae24e200c13888506a03ffc794ed97"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-02",
+      "sha256": "baa3735da5bcfc2c9eba834f0bfbaf872551b77bbf691a05b49f99eb40f2c4d1"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-03",
+      "sha256": "7297eccacd8caa00efb5531803032afb33e1d326a18cdc277e2618c700f12a08"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-04",
+      "sha256": "7f0a4cd9003ab82cda4b6e0715bd93b2a548297a2348c093394fb0ba26c250af"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-05",
+      "sha256": "a8cab4058651cb642aea1d1e145bef5a9a80d0a60231e94a2990075cbf6e69df"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-06",
+      "sha256": "3a5b7f047dc4786bb18bd739836ed7796ddebce802003c9b128865c5dd9bd0aa"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-07",
+      "sha256": "481e6ac531bb5661417b3924635691e986a49436e07d46e3ba8cd4e7f09ec3da"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-08",
+      "sha256": "dc9d2f7774f3cd9b08b6a5801a95628f87a2714484a9b74daeea1e1f533be21d"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-09",
+      "sha256": "2aa10b6b02f3ed2727f6269668255d11743b0bb51b112847ace6f3fa154f4cc1"
+    },
+    {
+      "id": "oge-math-oge36-n8-product-of-radicals-20261209-10",
+      "sha256": "62b20262f7bd560a63f6bf04d263b52fefe1e79fba9f0e92143f78c20903e9be"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-01",
+      "sha256": "e014f25f88aad28e6073b591958acb9566feb64dcb0d6a3d3167085cc1733baf"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-02",
+      "sha256": "1b643c32c79fd51f8068f4078ac0529b09516812bf68f03370c847f2fc082c57"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-03",
+      "sha256": "6237301aee65a942cd7f40b2042f7bf9d337e22dfabced6feada0ab6b614a577"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-04",
+      "sha256": "e1335075cb07ec1c5eafaa29b910b4701360d9cc97aac6b64a19ce54ebb13e31"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-05",
+      "sha256": "0218948909fb82f078465b7d97536c39ad5da8833b90c97c8099e5068cc80e38"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-06",
+      "sha256": "62e9a2ae25de2b5daf31c2e338fcba9c779482dda367f9b5264f5ad00553a8b0"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-07",
+      "sha256": "40069b9c3674906b3fde380443d2022fd644574de689554d0998466b1dff8369"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-08",
+      "sha256": "a57719b574baf2ed3c5366caaafb0f2b29648d48020a21dd230d02c07c6aa06c"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-09",
+      "sha256": "b8f94d8d28433b85c59aa1295f0fca39e457c7fb86f45886449e76e2e9ba7801"
+    },
+    {
+      "id": "oge-math-oge36-n8-distributive-radicals-20261209-10",
+      "sha256": "c0f23566b698c3ffb1e2a6d4862c5c4f760931984d3096ce9b0981d92d4beaaf"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-01",
+      "sha256": "0d61c19cef6d79ff7e0ff2556c50920c94514ab30aea3d4a0eec13e1e616bceb"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-02",
+      "sha256": "997256c38ab563293d75d965603910a949e5422a43874de8df70c274051baa51"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-03",
+      "sha256": "8f8db4ce28dee5ff4685d4c7715fd9f030013cc896046ea9969c16838de9e638"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-04",
+      "sha256": "12f929b932dcf7c4595f291eed297ffd09098448cad2d1919cea44d56521e447"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-05",
+      "sha256": "4d49c9df8d9eb2a035eb8d631c6875a8de73892dd44e489e3d9d5a52948e8d8d"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-06",
+      "sha256": "e59cc640cb9f9e0f029f3f80d7f2bdf47327ced4e4061047f17de3429379ee8d"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-07",
+      "sha256": "613ae549ae187e650a2d55b6c1571efe45de13c1abb08cbaa0bf4d390ae42b1e"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-08",
+      "sha256": "a302061d3b49a97ae60ba56a93f6b595815fa354173097511daf4b959f7da4d7"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-09",
+      "sha256": "7385b88a405a5498935219db53ba045848167bc03a2c7239b0beccb2cc0e7d75"
+    },
+    {
+      "id": "oge-math-oge36-n8-conjugate-radicals-20261209-10",
+      "sha256": "c93a18fc6433b4bdc802bdfc057ff657bcf4ab0918a3370d6a8cd96683db63d0"
+    }
+  ],
+  "retainedMaterials": [
+    {
+      "file": "docs/oge36-prototypes.json",
+      "sha256": "1da07a4989180cfb235ebef18d097038d7abd4bd7358492e636685706d646c20"
+    },
+    {
+      "file": "docs/oge36-prototypes.md",
+      "sha256": "923ecd2aea070ff611a5f90c53f91cad795dfcdb1c45b817d4a46131b4cf92a9"
+    },
+    {
+      "file": "src/lib/content/base-theory.ts",
+      "sha256": "14bdc71da3cc66559d1a73d651d0e14e4486c1905c5103983ad1b6c1fae1445f"
+    },
+    {
+      "file": "src/lib/content/number-theory.ts",
+      "sha256": "d6b499de1dd50fee5fa9339b92d7c201bbc83cfc9f4a7af4bdde687851bd9b15"
+    },
+    {
+      "file": "src/lib/content/subject-theory.ts",
+      "sha256": "f879e4be4fe4c0a08f6ecb043504dbcd01e716b73c4d5ae516f6abb22b65e8f5"
+    },
+    {
+      "file": "src/lib/theory.ts",
+      "sha256": "cda0941293beb4c1f6921b32c47d53080053442ef71244746b5f3acdc71177fb"
+    }
+  ]
+}

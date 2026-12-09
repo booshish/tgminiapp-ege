@@ -3,7 +3,6 @@ import {batchTasks} from './oge10-author-batch.mjs';
 const batchIds=batchTasks().map(t=>t.id),visibleIds=[...oge10PilotIds,...batchIds];
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {oge10Tasks,verifyOge10} from './release-oge10-pilot.mjs';
 import {oge10PilotIds} from './original-oge10-pilot.mjs';
 import {publishedCorpus,structuralIssues} from './import-tasks.mjs';
@@ -41,7 +40,7 @@ test('public practice and taxonomy retain the pilot alongside the new eighty, wh
   assert.equal(bank.getPracticeTaskCount({...filter,sourceCategoryId:'fipi-demo'}),0);
   assert.equal(availability.taskBankViewBlocked('tasks',undefined,'probability-balls'),true);
   assert.equal(availability.taskBankViewBlocked('tasks',undefined,oge10PilotIds[0]),false);
-  assert.ok(bank.practiceBank.some(t=>t.id==='probability-balls'));
+  assert.ok(!bank.practiceBank.some(t=>t.id==='probability-balls'));
   const originalFetch=globalThis.fetch,requests=[];
   try{
     globalThis.fetch=async url=>{requests.push(url);return new Response(readFileSync(`public${url}`,'utf8'));};
@@ -52,15 +51,12 @@ test('public practice and taxonomy retain the pilot alongside the new eighty, wh
   }finally{globalThis.fetch=originalFetch;}
 });
 
-test('old immutable shards, task fingerprints and profile count match the pre-pilot receipt',()=>{
-  const receipt=JSON.parse(readFileSync('docs/oge10-pilot-release.json','utf8'));
-  for(const shard of receipt.retainedShards){
-    assert.equal(createHash('sha256').update(readFileSync(`public/task-packages/${shard.file}`)).digest('hex'),shard.sha256);
-  }
-  const retained=publishedCorpus().filter(t=>!oge10PilotIds.includes(t.id)&&!batchIds.includes(t.id)&&!/^oge-math-oge36-n[678]-/.test(t.id));
-  const digest=createHash('sha256').update(JSON.stringify(retained.map(t=>[t.id,contentFingerprint(t)]).sort((a,b)=>a[0].localeCompare(b[0])))).digest('hex');
-  assert.equal(digest,receipt.retainedTasksDigest);
-  const view=createContentLoader()('src/lib/task-placement.ts').getTaskView;
-  assert.equal(retained.map(view).filter(t=>t.subjectId==='math'&&t.examType[0]==='ЕГЭ'&&t.level==='profile'&&t.availability!=='history-only'&&t.examNumber).length,receipt.profileCount);
-  assert.equal(receipt.profileCount,3603);
+test('retirement preserves all 83 OGE10 payloads and removes only inventoried historical shards',()=>{
+  const inventory=JSON.parse(readFileSync('docs/task-bank-removal-inventory-20261209.json','utf8'));
+  const receipt=JSON.parse(readFileSync('docs/task-bank-retirement-receipt.json','utf8'));
+  const corpus=publishedCorpus();
+  assert.equal(corpus.length,363);
+  assert.equal(corpus.filter(t=>visibleIds.includes(t.id)).length,83);
+  for(const record of receipt.preserved)assert.equal(contentFingerprint(corpus.find(t=>t.id===record.id)),record.sha256);
+  assert.ok(corpus.every(t=>!inventory.proposedRetiredIds.includes(t.id)));
 });

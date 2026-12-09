@@ -1,3 +1,4 @@
+import { isRetiredTaskId } from "./retired-task-ids";
 import type { LearningEvent, AnswerEvent } from "./learning-events";
 import type { Task, Exam } from "./tasks";
 import type { TheoryTopic } from "./theory";
@@ -57,8 +58,8 @@ function validBookmark(value: unknown, catalog: StudyToolsCatalog): Bookmark | n
     (value.examType !== "ОГЭ" && value.examType !== "ЕГЭ")) return null;
   const input: BookmarkInput = { kind: value.kind, itemId: value.itemId, examType: value.examType };
   const material = resolveBookmark(input, catalog);
-  if (!material) return null;
-  input.itemId = material.id;
+  if (!material && !(input.kind === "task" && isRetiredTaskId(input.itemId))) return null;
+  input.itemId = material?.id ?? input.itemId;
   const createdAt = typeof value.createdAt === "string" && Number.isFinite(Date.parse(value.createdAt))
     ? new Date(value.createdAt).toISOString() : "1970-01-01T00:00:00.000Z";
   return { ...input, key: bookmarkKey(input.kind, input.itemId), createdAt };

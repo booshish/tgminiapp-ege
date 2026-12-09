@@ -9,6 +9,7 @@ import { contentFingerprint } from "./content-review-evidence.mjs";
 
 const load = createContentLoader();
 const { practiceBank } = load("src/lib/tasks.ts");
+const { isRetiredTaskId } = load("src/lib/retired-task-ids.ts");
 const { getPublicationDecision } = load("src/lib/content-publication.ts");
 const { sourceRegistry } = load("src/lib/source-registry.ts");
 const { getExamDefinition } = load("src/lib/exams.ts");
@@ -19,6 +20,7 @@ export function expansionModelId(task) {
   return typeof task?.examVersionId === "string" ? task.examVersionId.replace(/-\d{4}.*$/, "") : "";
 }
 export function assertTaskExpansionAllowed(task) {
+  if (isRetiredTaskId(task?.id)) throw new Error(`Retired task cannot be imported: ${task.id}`);
   assertContentExpansionAllowed(expansionModelId(task));
 }
 /** Editorial-side only: deduplicate against ALL published shards, not just bundled seeds. */
@@ -58,6 +60,7 @@ const atomic = (path, value) => {
 export function structuralIssues(t, corpus = practiceBank) {
   if (!t || typeof t !== "object" || Array.isArray(t)) return ["not-object"];
   const errors = [];
+  if (isRetiredTaskId(t.id)) errors.push("retired-task-id");
   for (const key of ["id", "title", "prompt", "answerDisplay", "topicId", "prototypeId", "examVersionId"]) if (!text(t[key])) errors.push(`missing:${key}`);
   if (!/^[a-z0-9-]+$/.test(t.id ?? "")) errors.push("invalid-id");
   let model = corpus.find((m) => m.subjectId === t.subjectId && JSON.stringify(m.examType) === JSON.stringify(t.examType) &&

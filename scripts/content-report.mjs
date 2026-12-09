@@ -1,3 +1,5 @@
+import { publishedCorpus } from "./import-tasks.mjs";
+import { verifyRetiredBank } from "./verify-retired-bank.mjs";
 import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -124,7 +126,7 @@ export function contentIntegrityIssues(content, coverage = buildCoverage(content
     }
   }
   for (const row of coverage.rows) {
-    if (!row.taskCount) issues.push(`${row.examId} #${row.number}: no tasks`);
+    if (!row.taskCount && !existsSync(resolve(projectRoot, "docs/task-bank-retirement-receipt.json"))) issues.push(`${row.examId} #${row.number}: no tasks`);
     if (!row.theoryCount) issues.push(`${row.examId} #${row.number}: no theory`);
     if (row.solutionCount !== row.taskCount) issues.push(`${row.examId} #${row.number}: missing solution`);
   }
@@ -199,7 +201,7 @@ export function exportSeed(content) {
     sourceRegistry: createContentLoader()("src/lib/source-registry.ts").sourceRegistry,
     contentReview: readContentReviewManifest(),
     exams: content.examDefinitions, prototypes: content.prototypes,
-    tasks: content.tasks, theory: content.theoryTopics, theoryTopicAliases: content.theoryTopicAliases ?? {},
+    tasks: existsSync(resolve(projectRoot, "docs/task-bank-retirement-receipt.json")) ? publishedCorpus() : content.tasks, theory: content.theoryTopics, theoryTopicAliases: content.theoryTopicAliases ?? {},
   };
   const json = `${JSON.stringify(data, null, 2)}\n`;
   return { json, sha256: createHash("sha256").update(json).digest("hex") };
@@ -207,6 +209,7 @@ export function exportSeed(content) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (existsSync(resolve(projectRoot, "docs/task-bank-retirement-receipt.json"))) verifyRetiredBank();
   if (args.includes("--capture-baseline")) {
     if (existsSync(baselinePath)) throw new Error("Baseline already exists; it must not be overwritten by current data");
     const revision = "1c8d914";

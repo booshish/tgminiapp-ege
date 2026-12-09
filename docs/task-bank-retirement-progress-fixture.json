@@ -1,0 +1,71 @@
+{
+  "version": 3,
+  "exam": "ЕГЭ",
+  "lastTaskIndex": 0,
+  "events": [
+    {
+      "kind": "answer_checked",
+      "id": "retirement-check",
+      "taskId": "triangle-sine",
+      "topicId": "geometry",
+      "prototypeId": "triangle-sine",
+      "examType": "ОГЭ",
+      "subjectId": "math",
+      "level": null,
+      "examNumber": 15,
+      "examVersionId": "oge-math-2026",
+      "examYear": 2026,
+      "part": 1,
+      "answerFormat": "short",
+      "createdAt": "2026-12-09T12:00:00.000Z",
+      "answer": "4/5",
+      "correct": true,
+      "practiceAttempt": true
+    }
+  ],
+  "legacyRecords": [],
+  "fontScale": "standard",
+  "theme": "light",
+  "focusMode": false,
+  "breakReminderMinutes": 120,
+  "repetitionHours": 72,
+  "game": {
+    "version": 2,
+    "xpEvents": [
+      {
+        "kind": "automatic",
+        "id": "xp:retirement-check",
+        "attemptId": "retirement-check",
+        "taskId": "triangle-sine",
+        "subjectId": "math",
+        "xp": 1,
+        "createdAt": "2026-12-09T12:00:00.000Z",
+        "localDay": "2026-12-09",
+        "timezoneOffsetMinutes": 0,
+        "scoring": {
+          "status": "project-config",
+          "ruleId": "oge-math-2026-15",
+          "examVersionId": "oge-math-2026",
+          "examYear": 2026,
+          "subjectId": "math",
+          "examType": "ОГЭ",
+          "examNumber": 15,
+          "level": null,
+          "part": 1,
+          "answerFormat": "short",
+          "maxPrimaryScore": 1,
+          "sourceUrl": "https://fipi.ru/oge/demoversii-specifikacii-kodifikatory"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "attemptId": "retirement-check",
+        "taskId": "triangle-sine",
+        "subjectId": "math",
+        "correct": true,
+        "createdAt": "2026-12-09T12:00:00.000Z"
+      }
+    ]
+  }
+}

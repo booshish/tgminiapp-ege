@@ -102,7 +102,7 @@ export function buildTaskTaxonomy(){
   const oge10Path=resolve(projectRoot,"docs/oge10-pilot-verification.json");
   const oge10Records=existsSync(oge10Path)?JSON.parse(readFileSync(oge10Path,"utf8")).records:[];
   const profileReviews=new Map([...(profileReceipt?.records??[]),...refillRecords,...cycleRecords,...coverageRecords,...oge10Records].map(r=>[r.id,r]));
-  const nodes={},assignments={},records=[];
+  const nodes=structuredClone(load("src/lib/content/task-taxonomy-data.ts").taskTaxonomyData.nodes),assignments={},records=[];
   function node(kind,subject,title,parentId){const id=`${subject}-${kind}-${hash(`${parentId??""}|${title}`)}`;const value={id,kind,subjectId:subject,title,...(parentId?{parentId}: {})};if(nodes[id])assert.deepEqual(nodes[id],value);else nodes[id]=value;return id;}
   for(const raw of bank){
     const task=getTaskView(raw),model=getExamDefinition({examType:task.examType[0],subjectId:task.subjectId,level:task.level}),slot=model.numbers.find(n=>n.number===task.examNumber);

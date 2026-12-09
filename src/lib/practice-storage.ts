@@ -100,9 +100,20 @@ function selection(value: unknown): CatalogSelection | null {
 function taskState(value: unknown, taskId: string): PracticeTaskState | null {
   const input = object(value);
   const task = tasks.find((candidate) => candidate.id === taskId);
-  if (!input || !task || typeof input.answer !== "string" || input.answer.length > 1024)
+  if (!input || typeof input.answer !== "string" || input.answer.length > 1024)
     return null;
   const restored = { ...emptyTaskState(), answer: input.answer };
+  if (!task) {
+    // Keep unavailable drafts as inert history; no Task is reconstructed.
+    for (const key of ["solutionViewed", "solutionVisible", "selfSolutionVisible"] as const)
+      if (typeof input[key] === "boolean") restored[key] = input[key];
+    if (typeof input.selfWork === "string" && input.selfWork.length <= 20_000) restored.selfWork = input.selfWork;
+    if (typeof input.selfDraftScore === "number" && Number.isSafeInteger(input.selfDraftScore) && input.selfDraftScore >= 0) restored.selfDraftScore = input.selfDraftScore;
+    const saved = object(input.attempt);
+    if (saved && typeof saved.id === "string" && /^[a-zA-Z0-9-]{1,120}$/.test(saved.id) && typeof saved.correct === "boolean")
+      restored.attempt = { id: saved.id, correct: saved.correct };
+    return restored;
+  }
   if (task.answerRule.type === "self") {
     // The confirmed grade belongs to the game ledger. Only restore this screen's draft.
     if (typeof input.selfSolutionVisible === "boolean")

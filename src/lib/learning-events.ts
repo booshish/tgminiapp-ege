@@ -1,3 +1,5 @@
+import { isRetiredTaskId } from "./retired-task-ids";
+import { isSubjectId } from "./subjects";
 import type { Exam, SubjectId } from "./tasks";
 import { checkTaskAnswer, practicePrototypes as prototypes, practiceBank as tasks } from "./tasks";
 import type { ExamLevel } from "./exams";
@@ -146,7 +148,7 @@ function parseLegacyRecords(value: unknown): ProgressRecord[] {
     if (
       !isObject(record) ||
       typeof record.taskId !== "string" ||
-      !tasks.some((task) => task.id === record.taskId) ||
+      !tasks.some((task) => task.id === record.taskId) && !isRetiredTaskId(record.taskId) ||
       typeof record.correct !== "boolean" ||
       typeof record.attempts !== "number" ||
       !Number.isSafeInteger(record.attempts) ||
@@ -167,6 +169,18 @@ function parseEventContext(
   value: Record<string, unknown>,
 ): EventContext | null {
   const task = tasks.find((candidate) => candidate.id === value.taskId);
+  if (!task && typeof value.taskId === "string" && isRetiredTaskId(value.taskId)) {
+    // Validate historical context without reloading retired conditions or answers.
+    if (!isId(value.id) || !isIsoDate(value.createdAt) || !isId(value.topicId) || !isId(value.prototypeId) || !isSubjectId(value.subjectId) ||
+      (value.examType !== "ОГЭ" && value.examType !== "ЕГЭ") ||
+      (value.level !== undefined && value.level !== null && value.level !== "base" && value.level !== "profile") ||
+      (value.examNumber !== undefined && value.examNumber !== null && (!Number.isSafeInteger(value.examNumber) || Number(value.examNumber) < 1)) ||
+      (value.part !== undefined && value.part !== null && ![1,2,3].includes(Number(value.part))) ||
+      (value.examVersionId !== undefined && !isId(value.examVersionId)) ||
+      (value.examYear !== undefined && !Number.isSafeInteger(value.examYear)) ||
+      (value.answerFormat !== undefined && value.answerFormat !== "short" && value.answerFormat !== "extended")) return null;
+    return Object.fromEntries(["id","taskId","topicId","prototypeId","subjectId","examType","createdAt","level","examNumber","examVersionId","examYear","part","answerFormat"].filter(k => value[k] !== undefined).map(k => [k,value[k]])) as EventContext;
+  }
   const hasExamMetadata = "level" in value || "examNumber" in value;
   const hasScoringMetadata =
     "examVersionId" in value ||
@@ -233,7 +247,7 @@ function parseEvents(value: unknown): LearningEvent[] {
       )
         continue;
       const task = tasks.find((candidate) => candidate.id === context.taskId)!;
-      const result = checkTaskAnswer(event.answer, task.answerRule);
+      const result = task ? checkTaskAnswer(event.answer, task.answerRule) : { valid: true, correct: event.correct };
       const skipped=event.skipped===true&&event.practiceAttempt===true&&event.answer===""&&event.correct===false;
       if (!skipped&&(!result.valid || result.correct !== event.correct)) continue;
       candidates.push({
@@ -262,6 +276,11 @@ function parseEvents(value: unknown): LearningEvent[] {
       });
     } else if (event.kind === "self_assessed") {
       const task = tasks.find((candidate) => candidate.id === context.taskId)!;
+      if (!task && isRetiredTaskId(context.taskId)) {
+        if (typeof event.score === "number" && Number.isSafeInteger(event.score) && typeof event.maxScore === "number" && Number.isSafeInteger(event.maxScore) && event.score >= 0 && event.score <= event.maxScore)
+          candidates.push({ ...context, kind: "self_assessed", score: event.score, maxScore: event.maxScore, ...(event.practiceAttempt === true ? {practiceAttempt:true} : {}) });
+        continue;
+      }
       const rule = getTaskXPScoringRule(task);
       if (
         task.part !== 2 ||
@@ -352,8 +371,12 @@ export function parseLearningState(
     if (event.kind !== "answer_checked" || event.part !== undefined ||
         event.answerFormat !== undefined || event.examVersionId !== undefined) return event;
     const task = tasks.find((candidate) => candidate.id === event.taskId);
-    if (!task || task.part !== 1 || task.examNumber === null ||
-        !task.examType.includes(event.examType)) return event;
+    if (!task) {
+      const game = modern?.game;
+      const savedCheck = isObject(game) && Array.isArray(game.checks) && game.checks.some(check => isObject(check) && check.attemptId === event.id && check.taskId === event.taskId && check.correct === event.correct && check.createdAt === event.createdAt);
+      return isRetiredTaskId(event.taskId) && savedCheck ? { ...event, part:1 as const, answerFormat:"short" as const } : event;
+    }
+    if (task.part !== 1 || task.examNumber === null || !task.examType.includes(event.examType)) return event;
     return { ...event, part: 1 as const, answerFormat: "short" as const };
   });
   return {
@@ -424,7 +447,13 @@ export function getAnalytics(state: LearningState): LearningAnalytics {
 
   for (const record of state.legacyRecords) {
     const task = tasks.find((candidate) => candidate.id === record.taskId);
-    if (!task) continue;
+    if (!task) {
+      if (isRetiredTaskId(record.taskId)) {
+        attempts += record.attempts;
+        if (record.correct) { solved.add(record.taskId); correctAnswers += 1; }
+      }
+      continue;
+    }
     attempts += record.attempts;
     const topic = topicMap.get(task.topicId)!;
     topic.attempts += record.attempts;
@@ -443,7 +472,8 @@ export function getAnalytics(state: LearningState): LearningAnalytics {
     // Self-assessment is never an objectively checked answer or a recorded error.
     if (event.kind !== "answer_checked") continue;
     attempts += 1;
-    const topic = topicMap.get(event.topicId)!;
+    const topic = topicMap.get(event.topicId) ?? { topicId:event.topicId, attempts:0, correctAnswers:0, accuracy:0 };
+    topicMap.set(event.topicId, topic);
     topic.attempts += 1;
     const date = new Date(event.createdAt).toISOString().slice(0, 10);
     const day = timeline.get(date) ?? { date, attempts: 0, correctAnswers: 0 };
