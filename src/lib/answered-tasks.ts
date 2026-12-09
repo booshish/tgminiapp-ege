@@ -37,3 +37,11 @@ export function answeredGroups(state:LearningState,exam?:string,subject?:string,
  }
  return [...groups.values()].sort((a,b)=>a.exam.localeCompare(b.exam)||a.subjectId.localeCompare(b.subjectId)||(a.level??'').localeCompare(b.level??'')||(a.number??999)-(b.number??999));
 }
+
+/** Resume within the saved ordering, never rewrite the saved history or drafts. */
+export function nextUnfinishedTaskId(ids:readonly string[],state:LearningState,cursor?:string,now=Date.now()){
+ const pending=new Set(pendingPracticeIds(ids,state,now));
+ if(cursor&&pending.has(cursor))return cursor;
+ const index=cursor?ids.indexOf(cursor):-1;
+ return ids.slice(index+1).find(id=>pending.has(id))??ids.find(id=>pending.has(id));
+}

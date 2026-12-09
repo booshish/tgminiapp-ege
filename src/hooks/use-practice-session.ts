@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {nextUnfinishedTaskId} from "@/lib/answered-tasks";
+import {emptyLearningState,type LearningState} from "@/lib/learning-events";
 import type { Exam, Route, Selection, View } from "@/lib/navigation";
 import { getPracticeBankView } from "@/lib/tasks";
 import { isTaskAvailableToUser } from "@/lib/task-bank-availability";
@@ -34,6 +36,7 @@ type Props = {
   route: Route;
   navigate: (view: View, selection?: number | Selection) => void;
   ready: boolean;
+  learning?:LearningState;
   exam: Exam;
   setExam: (exam: Exam) => void;
 };
@@ -92,9 +95,11 @@ export function usePracticeSession({
   route,
   navigate,
   ready: progressReady,
+  learning=emptyLearningState,
   exam,
   setExam,
 }: Props) {
+  const learningRef=useRef(learning);learningRef.current=learning;
   const tasks=getPracticeBankView();
   const packages = useTaskPackages(route, progressReady);
   const ready = packages.ready;
@@ -246,7 +251,7 @@ export function usePracticeSession({
   );
   // Stable IDs take precedence over the legacy numeric URL. A removed ID in a saved
   // session falls back within that same selection; never to another exam.
-  const restoredId = session ? getSessionTaskId(session) : undefined;
+  const restoredId = session ? route.answered ? getSessionTaskId(session) : progressReady ? nextUnfinishedTaskId(session.taskIds,learning,getSessionTaskId(session)) : undefined : undefined;
   const targetId = session && route.sessionId && !route.taskId ? restoredId : routeTask?.id ?? restoredId;
   const position = session && targetId ? session.taskIds.indexOf(targetId) : -1;
   const currentTask = position >= 0 ? tasks.find((task) => task.id === targetId) : undefined;
@@ -355,26 +360,33 @@ export function usePracticeSession({
   const start = useCallback(
     async (next: CatalogSelection, initialTaskId?: string, shuffleSeenIds?: readonly string[]) => {
       const selection = normalizeCatalogSelection(next);
-      if (starting.current) return;
+      if (starting.current||!initialized||!progressReady) return;
       starting.current = true;
       const origin = latestRoute.current;
       setPackageError("");
       const found = findRecentPracticeSession(sessions, selection, true, activeId);
       const recent = found?.taskIds.every(id=>isTaskAvailableToUser({id})) ? found : undefined;
-      const candidate = initialTaskId ?? (recent ? getSessionTaskId(recent) : undefined) ?? practiceTaskIds(selection)[0];
+      const ordered=[...new Set([...(recent?.taskIds??[]),...practiceTaskIds(selection)])];
+      const cursor=initialTaskId??(recent?getSessionTaskId(recent):undefined);
+      let candidate=nextUnfinishedTaskId(ordered,learningRef.current,cursor);
       try {
-        await ensureTaskIds(candidate ? [candidate] : []);
+        while(candidate){
+          await ensureTaskIds([candidate]);
+          const fresh=nextUnfinishedTaskId(ordered,learningRef.current,candidate);
+          if(fresh===candidate)break;
+          candidate=fresh;
+        }
       } catch {
         setPackageError("Не удалось загрузить пакет заданий. Повторите выбор номера. Черновики сохранены.");
         return;
       } finally { starting.current = false; }
       if (latestRoute.current !== origin) return;
       const previous = recent ? { ...recent, taskIds: [...new Set([...recent.taskIds, ...practiceTaskIds(selection)])] } : undefined;
-      if (previous && shuffleSeenIds === undefined && (!initialTaskId || previous.taskIds.includes(initialTaskId))) {
+      if (candidate && previous && shuffleSeenIds === undefined && (!initialTaskId || previous.taskIds.includes(initialTaskId))) {
         setCatalog(selection);
         setExam(selection.exam);
         setActiveId(previous.id);
-        const taskId = initialTaskId ?? getSessionTaskId(previous);
+        const taskId = candidate;
         if (!taskId) return;
         setSessions((records) => ({ ...records, [previous.id]: rememberPracticePosition(previous, taskId, nextVisit(records)) }));
         navigate("tasks", {
@@ -388,12 +400,15 @@ export function usePracticeSession({
       let created = createPracticeSession(
         newSessionId(),
         selection,
-        initialTaskId,
+        candidate,
       );
       if (shuffleSeenIds !== undefined) {
         created.taskIds = orderPracticeTasks(created.taskIds, created.id, shuffleSeenIds);
-        created.lastPosition = 0;
+        const shuffled=nextUnfinishedTaskId(created.taskIds,learningRef.current);
+        created.lastPosition=shuffled?created.taskIds.indexOf(shuffled):0;
       }
+      if(!candidate)created={...created,taskIds:[],lastPosition:0};
+      else if(shuffleSeenIds===undefined)created={...created,lastPosition:created.taskIds.indexOf(candidate)};
       const initialId = created.taskIds[created.lastPosition];
       if (initialId) created = rememberPracticePosition(created, initialId, nextVisit(sessions));
       setCatalog(selection);
@@ -408,7 +423,7 @@ export function usePracticeSession({
         sessionId: created.id,
       });
     },
-    [navigate, setExam, sessions, activeId, nextVisit, tasks],
+    [navigate, setExam, sessions, activeId, nextVisit, tasks, initialized, progressReady],
   );
 
   const openTask = useCallback(async (taskId:string) => {
@@ -457,17 +472,14 @@ export function usePracticeSession({
   const resumeSelection = normalizeCatalogSelection({ ...catalog, exam,
     level: catalog.exam === exam ? catalog.level : undefined });
   const resumeSession = findRecentPracticeSession(sessions, resumeSelection, false, activeId);
-  const resumeTaskId = resumeSession ? getSessionTaskId(resumeSession) : undefined;
+  const resumeTaskId = initialized&&progressReady&&resumeSession ? nextUnfinishedTaskId(resumeSession.taskIds,learning,getSessionTaskId(resumeSession)) : undefined;
   const resumeTask = resumeTaskId ? tasks.find((task) => task.id === resumeTaskId) : undefined;
   const resumeTarget = resumeSession && resumeTask ? { task: resumeTask, selection: resumeSession.selection } : null;
   const resume = useCallback(() => {
-    if (!resumeSession || !resumeTask) return false;
-    navigate("tasks", {
-      ...catalogRoute(resumeSession.selection), taskId: resumeTask.id,
-      taskIndex: tasks.findIndex((task) => task.id === resumeTask.id), sessionId: resumeSession.id,
-    });
+    if (!resumeSession || !resumeTaskId) return false;
+    void start(resumeSession.selection);
     return true;
-  }, [resumeSession, resumeTask, navigate, tasks]);
+  }, [resumeSession, resumeTaskId, start]);
 
   const reset = useCallback(() => {
     try {

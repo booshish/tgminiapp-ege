@@ -160,6 +160,7 @@ export function StudyApp() {
   const previousView = useRef(route.view);
   const requestedMockSession = useRef<string | null>(null);
   const practice = usePracticeSession({
+    learning:state,
     route,
     navigate,
     ready,
@@ -424,13 +425,11 @@ export function StudyApp() {
   function openTaskById(taskId: string) {
     const task = tasks.find((item) => item.id === taskId);
     if (!task || !getExamDefinition({ examType: task.examType[0], subjectId: task.subjectId, level: task.level })?.available) return;
-    practice.start({
-      exam: task.examType[0], subjectId: task.subjectId, level: task.level ?? undefined,
-      mode: task.examNumber === null ? "topic" : "number",
-      examNumber: task.examNumber ?? undefined,
-      topicId: task.examNumber === null ? task.topicId : undefined,
-      part: task.part ?? undefined,
-    }, task.id);
+    if(!practiceAttemptStatus(state,taskId).closed){
+      void practice.start({exam:task.examType[0],subjectId:task.subjectId,level:task.level??undefined,mode:task.examNumber===null?"topic":"number",examNumber:task.examNumber??undefined,topicId:task.examNumber===null?task.topicId:undefined,part:task.part??undefined},taskId);
+      return;
+    }
+    navigate("tasks",{taskId,exam:task.examType[0],subjectId:task.subjectId,level:task.level??undefined,catalogMode:task.examNumber===null?"topic":"number",examNumber:task.examNumber??undefined,topicId:task.examNumber===null?task.topicId:undefined,answered:true});
   }
   const openPremium = () => open("premium");
   const openTheory = (topicId?: string) => {

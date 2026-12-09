@@ -48,3 +48,11 @@ test('history groups distinct records by exam, subject and number, not theme',()
  assert.deepEqual(answeredGroups(s,'ЕГЭ','math',rows),[]);
  assert.deepEqual(answeredGroups(s,'ОГЭ','russian',rows),[]);
 });
+test('resume skips a completed saved cursor after repeated storage restoration, preserving order and all ledgers',()=>{
+ const {nextUnfinishedTaskId}=load('src/lib/answered-tasks.ts');const ids=tasks.map(t=>t.id);
+ let s=answer(emptyLearningState,tasks[0],true);const before=JSON.stringify(s);
+ for(let i=0;i<3;i++){s=parseLearningState(JSON.stringify(s));assert.equal(nextUnfinishedTaskId(ids,s,ids[0]),ids[1]);}
+ assert.deepEqual(s,JSON.parse(before));
+ s=answer(s,tasks[1],true);assert.equal(nextUnfinishedTaskId(ids,s,ids[0]),ids[2]);
+ s=answer(s,tasks[2],true);assert.equal(nextUnfinishedTaskId(ids,s,ids[2]),undefined);
+});
