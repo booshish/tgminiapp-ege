@@ -1,0 +1,482 @@
+[
+  {
+    "id": "oge-math-n10-count-ratio-20261209-01",
+    "exact": "11/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-02",
+    "exact": "7/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-03",
+    "exact": "17/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-04",
+    "exact": "1/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-05",
+    "exact": "23/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-06",
+    "exact": "13/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-07",
+    "exact": "29/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-08",
+    "exact": "8/125",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-09",
+    "exact": "7/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-count-ratio-20261209-10",
+    "exact": "19/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-01",
+    "exact": "489/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-02",
+    "exact": "243/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-03",
+    "exact": "483/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-04",
+    "exact": "24/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-05",
+    "exact": "477/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-06",
+    "exact": "237/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-07",
+    "exact": "471/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-08",
+    "exact": "117/125",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-09",
+    "exact": "93/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-complement-count-20261209-10",
+    "exact": "231/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-01",
+    "exact": "489/1000",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-02",
+    "exact": "243/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-03",
+    "exact": "483/1000",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-04",
+    "exact": "12/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-05",
+    "exact": "477/1000",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-06",
+    "exact": "237/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-07",
+    "exact": "471/1000",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-08",
+    "exact": "117/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-09",
+    "exact": "93/200",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-remainder-allocation-20261209-10",
+    "exact": "231/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-01",
+    "exact": "83/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-02",
+    "exact": "19/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-03",
+    "exact": "69/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-04",
+    "exact": "31/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-05",
+    "exact": "11/20",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-06",
+    "exact": "12/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-07",
+    "exact": "41/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-08",
+    "exact": "17/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-09",
+    "exact": "27/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-opposite-probability-20261209-10",
+    "exact": "1/5",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-01",
+    "exact": "1/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-02",
+    "exact": "1/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-03",
+    "exact": "3/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-04",
+    "exact": "1/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-05",
+    "exact": "1/20",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-06",
+    "exact": "3/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-07",
+    "exact": "7/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-08",
+    "exact": "2/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-09",
+    "exact": "9/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-digit-pairs-20261209-10",
+    "exact": "1/10",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-01",
+    "exact": "237/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-02",
+    "exact": "47/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-03",
+    "exact": "233/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-04",
+    "exact": "231/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-05",
+    "exact": "229/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-06",
+    "exact": "227/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-07",
+    "exact": "9/20",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-08",
+    "exact": "223/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-09",
+    "exact": "221/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-union-with-remainder-20261209-10",
+    "exact": "219/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-01",
+    "exact": "7/125",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-02",
+    "exact": "33/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-03",
+    "exact": "19/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-04",
+    "exact": "43/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-05",
+    "exact": "12/125",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-06",
+    "exact": "53/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-07",
+    "exact": "29/250",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-08",
+    "exact": "63/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-09",
+    "exact": "17/125",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-disjoint-union-20261209-10",
+    "exact": "73/500",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-01",
+    "exact": "29/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-02",
+    "exact": "3/10",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-03",
+    "exact": "31/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-04",
+    "exact": "8/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-05",
+    "exact": "33/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-06",
+    "exact": "17/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-07",
+    "exact": "7/20",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-08",
+    "exact": "9/25",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-09",
+    "exact": "37/100",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-n10-nested-events-20261209-10",
+    "exact": "19/50",
+    "method": "independent-statement-parsing-and-finite-enumeration",
+    "expertReviewed": false
+  }
+]

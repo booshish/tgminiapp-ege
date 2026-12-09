@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {batchTasks} from './oge10-author-batch.mjs';
+const batchIds=batchTasks().map(t=>t.id),visibleIds=[...oge10PilotIds,...batchIds];
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -25,17 +27,17 @@ test('three user-approved original tasks have exact payloads, independent keys, 
   const wrong=structuredClone(expected);wrong[0].answerRule.value='0.5';assert.throws(()=>verifyOge10(wrong));
 });
 
-test('public practice and taxonomy expose exactly the pilot, while internal bank and saved IDs remain intact',async()=>{
+test('public practice and taxonomy retain the pilot alongside the new eighty, while internal bank and saved IDs remain intact',async()=>{
   const load=createContentLoader(),bank=load('src/lib/tasks.ts'),availability=load('src/lib/task-bank-availability.ts');
   const filter={examType:'ОГЭ',subjectId:'math',examNumber:10,publicOnly:true};
   assert.equal(availability.taskBankAvailable,false);
-  assert.deepEqual(bank.getPracticeTaskIds(filter),oge10PilotIds);
+  assert.deepEqual(bank.getPracticeTaskIds(filter),visibleIds);
   assert.equal(bank.getPracticeTaskCount({...filter,examNumber:9}),0);
   assert.equal(bank.getPracticeTaskCount({...filter,examType:'ЕГЭ',level:'profile'}),0);
   const options=load('src/lib/task-taxonomy.ts').getNumberTaxonomyOptions(filter);
-  assert.equal(options.total,3);assert.equal(options.matching,3);
-  assert.equal(options.subtypes[0].count,3);
-  assert.equal(bank.getPracticeTaskCount({...filter,subtypeId:options.subtypes[0].id}),3);
+  assert.equal(options.total,83);assert.equal(options.matching,83);
+  assert.equal(options.subtypes.find(s=>s.id==="math-subtype-oge-10-not-red-ball").count,3);
+  assert.equal(bank.getPracticeTaskCount({...filter,subtypeId:"math-subtype-oge-10-not-red-ball"}),3);
   assert.equal(bank.getPracticeTaskCount({...filter,sourceCategoryId:'fipi-demo'}),0);
   assert.equal(availability.taskBankViewBlocked('tasks',undefined,'probability-balls'),true);
   assert.equal(availability.taskBankViewBlocked('tasks',undefined,oge10PilotIds[0]),false);
@@ -44,8 +46,8 @@ test('public practice and taxonomy expose exactly the pilot, while internal bank
   try{
     globalThis.fetch=async url=>{requests.push(url);return new Response(readFileSync(`public${url}`,'utf8'));};
     await load('src/lib/task-packages.ts').ensureTaskPackages(filter);
-    assert.equal(requests.length,1);
-    assert.deepEqual(bank.getPracticeTasks(filter).map(t=>t.id),oge10PilotIds);
+    assert.equal(requests.length,2);
+    assert.deepEqual(new Set(bank.getPracticeTasks(filter).map(t=>t.id)),new Set([...oge10PilotIds,...batchIds]));
     assert.ok(bank.getPracticeTaskIds({...filter,publicOnly:false}).length>3);
   }finally{globalThis.fetch=originalFetch;}
 });
@@ -55,7 +57,7 @@ test('old immutable shards, task fingerprints and profile count match the pre-pi
   for(const shard of receipt.retainedShards){
     assert.equal(createHash('sha256').update(readFileSync(`public/task-packages/${shard.file}`)).digest('hex'),shard.sha256);
   }
-  const retained=publishedCorpus().filter(t=>!oge10PilotIds.includes(t.id));
+  const retained=publishedCorpus().filter(t=>!oge10PilotIds.includes(t.id)&&!batchIds.includes(t.id));
   const digest=createHash('sha256').update(JSON.stringify(retained.map(t=>[t.id,contentFingerprint(t)]).sort((a,b)=>a[0].localeCompare(b[0])))).digest('hex');
   assert.equal(digest,receipt.retainedTasksDigest);
   const view=createContentLoader()('src/lib/task-placement.ts').getTaskView;

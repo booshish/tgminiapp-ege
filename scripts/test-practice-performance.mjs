@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContentLoader} from './content-source-loader.mjs';
+import {batchTasks} from './oge10-author-batch.mjs';
 import {oge10PilotIds} from './original-oge10-pilot.mjs';
-const retained=ids=>ids.filter(id=>!oge10PilotIds.includes(id));
+const additions=[...oge10PilotIds,...batchTasks().map(t=>t.id)];
+const retained=ids=>ids.filter(id=>!additions.includes(id));
 
 test('indexed queries preserve pre-optimization task order/counts for every active exam number and part',()=>{
  const load=createContentLoader(),old=createContentLoader({revision:'49a1fd7'}),now=load('src/lib/tasks.ts'),before=old('src/lib/tasks.ts');
@@ -15,7 +17,7 @@ test('indexed queries preserve pre-optimization task order/counts for every acti
    const filter={...selection,examNumber,part};
    const ids=now.getPracticeTaskIds(filter),previous=before.getPracticeTaskIds(filter);
    assert.deepEqual(retained(ids),previous,JSON.stringify(filter));
-   assert.equal(now.getPracticeTaskCount(filter),previous.length+ids.filter(id=>oge10PilotIds.includes(id)).length);
+   assert.equal(now.getPracticeTaskCount(filter),previous.length+ids.filter(id=>additions.includes(id)).length);
    assert.deepEqual(now.getPracticeTasks(filter),before.getPracticeTasks(filter));
   }
  }
@@ -33,7 +35,7 @@ test('query cache composes all taxonomy/source/prototype constraints, bounds chu
    for(const variant of [filter,{...filter,sourceCategoryId:'fipi-demo'},{...filter,prototypeId:'unavailable-prototype'}]){
     const ids=now.getPracticeTaskIds(variant),previous=before.getPracticeTaskIds(variant);
     assert.deepEqual(retained(ids),previous);
-    assert.equal(now.getPracticeTaskCount(variant),previous.length+ids.filter(id=>oge10PilotIds.includes(id)).length);
+    assert.equal(now.getPracticeTaskCount(variant),previous.length+ids.filter(id=>additions.includes(id)).length);
    }
   }
  }

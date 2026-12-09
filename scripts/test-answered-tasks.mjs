@@ -33,7 +33,7 @@ test('scheduled repeat returns successful tasks only when due; history remains',
  assert.ok(answeredResults(s).has(tasks[0].id));
 });
 test('history groups distinct records by exam, subject and number, not theme',()=>{
- const ids=load('src/lib/task-bank-availability.ts').availableTaskIds;
+ const ids=load('src/lib/task-bank-availability.ts').availableTaskIds.filter(id=>id.startsWith('oge-math-count-ratio-20261205-'));
  const meta=load('src/lib/task-package-index.ts').taskPackageIndex.flatMap(p=>p.tasks).filter(t=>ids.includes(t.id));
  const rows=meta.map((t,i)=>({...t,examNumber:i===2?11:10}));
  const s={...emptyLearningState,legacyRecords:ids.map((id,i)=>({taskId:id,correct:i===0,attempts:1}))};

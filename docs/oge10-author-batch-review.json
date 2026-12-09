@@ -1,0 +1,726 @@
+{
+  "date": "2026-12-09",
+  "kind": "original-training-not-official-exam",
+  "reviews": [
+    {
+      "id": "oge-math-n10-count-ratio-20261209-01",
+      "sha256": "280199aa279488394e4826a78b6072c26188dc50bfb68b0958d6296a94acdf73",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-02",
+      "sha256": "1f6015b71a860c21086e82bab5b6958b2fd4b013ff2e86af111b081e57fbc242",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-03",
+      "sha256": "edf8637ce6ae341ea7290b1160782b9532f0ac2205095285d56cf1250a4c442e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-04",
+      "sha256": "e59ee6f03d6f0428a89a9bcd930670e54c4e55d7a500fb86238dc0d00ff5c499",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-05",
+      "sha256": "d3a5bf74d29b6fd65f61d116d466383999966190ac37201ccbe590c2e45e8841",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-06",
+      "sha256": "cd7ddc03cbc0a1b32fffbea409e5e9db4274a3d4bf5b51bb3716fb27052a498d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-07",
+      "sha256": "1c02237331359504bc865fc9b9b3edc509b04b8e1ef82f334783fe8aeccbb885",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-08",
+      "sha256": "24076060047ec23028846d81290f90364243684020a40c73488f4d1893c2e828",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-09",
+      "sha256": "16adb1be5017e86abc1b50f2967712896445fbe9f3fb03436c6294037913d93b",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-count-ratio-20261209-10",
+      "sha256": "142ab60993dd432767bcd6aa87d3cbd4de2035e450fae5750a8624724d4e2a21",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-01",
+      "sha256": "34dd57315ddef9d70c7f8e7aa31204dfe4900dd683d1735aca5b4a870d105c43",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-02",
+      "sha256": "6c6401d2a0700d1848ee138d041f6ee82caa726a4a6e31b963a07646993bb906",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-03",
+      "sha256": "aa277a0a6689a602bc013e6d52d65b24eadcbec112720f75f4bc4dc5d9664623",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-04",
+      "sha256": "c37f122179fbcd0567bb5140ef1eceeab5ac4b72bcd74907170dc8a43eecc68f",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-05",
+      "sha256": "2e1022a659baa1092e0c25277ea38b385ae8356e5bd82f46d4cb1ab122cba18e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-06",
+      "sha256": "2de58ce4814a22dcf1db3400c9e9424145c0f69e8617fa1243ac49196d5aa692",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-07",
+      "sha256": "37af72cb04229ec32c81d69aaa9a14dbeec56e46a85182336509d653cd0098ed",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-08",
+      "sha256": "173d44315f9427abe161a6bf9b3d2092762b5830a52b01b08633d432b613cd3d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-09",
+      "sha256": "56ed1c3dece2210ca6d65948f8899d5a63974988073e52ee778d3e558fb931e1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-complement-count-20261209-10",
+      "sha256": "987afcdd36d3c69bcbff0881627d1bd2224cdf09ccc11c25c999decb6330ee35",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-01",
+      "sha256": "cb00e68edf6d47f18b7b81bbc51311695c8d506539c50c51f117e2bddd453ce6",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-02",
+      "sha256": "6856c54415ed5f2906ac81d1530dfb369d5ef3f7a578b924840fa665cff74f9a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-03",
+      "sha256": "c8ddf9a0a65d7907f3ee27c6b0f20c30275eec29018e8df32627d3f2522a879b",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-04",
+      "sha256": "0244506d5f460288bf30bbb55e1a77caa099476f60b9251cb67c0386b3605781",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-05",
+      "sha256": "111e5bc01094dae7f50d3708aa744b57310e92cd098272e46deb2bfcdc36a0c7",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-06",
+      "sha256": "d5ea6de7c35f9366342c8dbc3f876f727dcce9cc0feeb995de29c75400104fc0",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-07",
+      "sha256": "542d88b47d3fe2ceb5a96ced1d6afa52634d3c7ade97b5eb1871a77887a1467e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-08",
+      "sha256": "8569770e5823fb8908994e393427b0d16c94e69adc3cb9a5dc184b768cf4d5b8",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-09",
+      "sha256": "bca4333860ee92a2fa2eec8abffc425898d9a3521bf46be7f948ddbc1eea391a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-remainder-allocation-20261209-10",
+      "sha256": "cadd4a950bdbca8106f8d042b5bd6949cbce6912fc66d3c87282fcd7777d1ce0",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-01",
+      "sha256": "680d973415de168565ad4873d584e3bf1d9279024460e2fc9a694286152ce816",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-02",
+      "sha256": "45d743021c9bf183a930cae206c07f784b8cb810a6d35868c9cdc53442c0ab8a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-03",
+      "sha256": "52f5d1be42e957680a5362f70348044fd2a112b113a5c168a48905a7a30bf0fb",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-04",
+      "sha256": "8d1d1d149931410cb427d26f456058a06487b0ce977f7e723bec7746ee6c7f81",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-05",
+      "sha256": "918ec49a3f99c615a8e7ad74cd1677e37ef191986ec6912aac5958b655cdf035",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-06",
+      "sha256": "1dbfb12697f0afd752844d43794dc5e81edbf9f699bdb16c69c676b31fa49a74",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-07",
+      "sha256": "6ba938b5e27048d388a23f587ca26e72b8ed6e075f2369ebe422d99d56ee1f8d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-08",
+      "sha256": "95f5ce8a7d2e64a6754bc774f4aa6b96d2558134960b5209121c468dc7faec87",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-09",
+      "sha256": "0474b55ec747ba7dda2e3f7d48530be357975cecef6122827f4884f905e89298",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-opposite-probability-20261209-10",
+      "sha256": "bb154a8c4fe7a8e4a11dce27deae245b5e8db26e54e11b7c529dd6c86ec3b492",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-01",
+      "sha256": "f2d39e584f561eee300b9f7888b3f3ce5bab82373c5c14b54bfd155c3fb87572",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-02",
+      "sha256": "56f5325e486c4f1d5bae18afb53f0829ea6b52badc660640df18a494cc88e02e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-03",
+      "sha256": "6468a00d213cdc271ff443058a3a3a63893ac7e3d951177904b46a02cd0dcbca",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-04",
+      "sha256": "03cc0da31b1465c4ef149883473282bbf6b4c2446099d617e579279858128ed7",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-05",
+      "sha256": "4b3d75b93281e249b94cd06132fc0a457352eb28c3018e9ea4902a1fadfe42e4",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-06",
+      "sha256": "a52082450c6fd10ca0a6762d9a4481f4ab9b560a6aa1c590f26999ef440327af",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-07",
+      "sha256": "59ac9e31e8ccb06fdeb17af706431e388b17ae1d322837cf8691d1321e60054e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-08",
+      "sha256": "a5b55168a4b50fdc44def6e7c7685cff281ca9f35701e6f5e52b2d054edb42c1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-09",
+      "sha256": "43fee831a97a21b1681824777f06dc351702690b9b6b0e261fc4d31cb2ea5b4c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-digit-pairs-20261209-10",
+      "sha256": "bb35d283a3b1d1ac91b5dc330579462021a677682d5ad776a533a3c6aaa4716f",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-01",
+      "sha256": "2e882099070a346da67afd855a214359a71208ad55a8cdc57cbe1d0c6284c108",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-02",
+      "sha256": "505b64a405f7cf35332ef8781358013c5b2b6679582565cca42a289d98d23902",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-03",
+      "sha256": "95319e04780a088b8fa034d7734fed822cf7603afce78d91de0d60893369b0f6",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-04",
+      "sha256": "b3883a568879104ed72d2790770bbd9b654212c94c8183a1be96369c8991e5c6",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-05",
+      "sha256": "f53dc1be28be150dce17bc92f8f0eac39742a7ca8bf0de47d1469df0d1d74473",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-06",
+      "sha256": "ede687777a0c984f51fa712957808430e41b95a6649aa6a6843861f7b8284442",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-07",
+      "sha256": "b54af84fc22402b3c6ed2cfc7b319f849e817c473897348727eb3fdbfb6e5bb3",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-08",
+      "sha256": "f04f2c67cada9531f1cf2a444c84defd83bddf072922954d9b8bb66d5efa4777",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-09",
+      "sha256": "2743738fedb6a8aeeaf08f3f57d25c4854b9435511d50c400041ad09a5c9a890",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-union-with-remainder-20261209-10",
+      "sha256": "554549d7f2361abe180c4deb7087e5e87553bcf089093e248f50650792a76e30",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-01",
+      "sha256": "9615b94eb336490393ae2b53e4bbb793e19c0ba75356a035db50715be2e1035c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-02",
+      "sha256": "4b315d0a24626190c5cc0bdc99d0c7affb5ec0c5df7a0cb6bb4dccc72d0f94f7",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-03",
+      "sha256": "a8a89b6c4e350f330a0662b5927ba35c6b7630ec75c0b838980dc3555e556b85",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-04",
+      "sha256": "c8d47c9e4730d69f04d8a1b376627f1cf2f733cbf4975404a6b426737772b739",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-05",
+      "sha256": "ee8f81311c21c4d06a17cb4d5aca8b4fe7209f06dfa0caefd4c8a88bfc20f45c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-06",
+      "sha256": "20bd6ebdaedeeb1d91ff928d34632b57e84097b0aed84cd63d7bcaf8f305128a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-07",
+      "sha256": "5c379b9d1496c173b7225f39b88f98f066096be5428b0d07050263f480e040e5",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-08",
+      "sha256": "329c0b8989b42847104d47b5ba65fd453b8e22ac804a35e9d9a35c29c2d120ce",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-09",
+      "sha256": "5c2d9afabef61b2393e298deadd9d4c7ff1820883f6f936e617908a6c17006e3",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-disjoint-union-20261209-10",
+      "sha256": "7b74493d9ff7d3164ddc26722cb444f0a534d71e322c2c45721ac3113df97d13",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-01",
+      "sha256": "1d805b93ea384a6c6cd0f7c3bf359552ef7df55581e3f3eee591f7bf5f4eb67d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-02",
+      "sha256": "5b23b0b8028fb637c25529141898507efa4c10e05c776ed060e9b2668f7efcfd",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-03",
+      "sha256": "9833c09c80b81f4c11f78e71419820a01d0e167c696bfd28cd6f415e37097795",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-04",
+      "sha256": "e79ed5ec92e11fa79a9414ff71163437ed4bda756aa04b3e134edf27eda8703a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-05",
+      "sha256": "b1c608fff0fc135e3713fc3cefdfff9400c25135cb5223b99910754a72f04761",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-06",
+      "sha256": "aadb066d3b916f15a684a4f089feaad445e53fe5f0136f04145929e2895d38f1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-07",
+      "sha256": "98b0ae159a815b230aaa3298f4d26b7e9675a3d7d970e23a82854e061b9db1b3",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-08",
+      "sha256": "57b610a927f456fc3aec4dbc0ffbafced7d5ef879f5423754f74692afef28c73",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-09",
+      "sha256": "8345507aa4cd9ab2f2648ed1b93f646276ff201cbe86decf6880c127dd61315d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-n10-nested-events-20261209-10",
+      "sha256": "9f3368b3fbddf308c66268667ee5981599cdea0e8ae046bcc811a9faf31e27cc",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge10-author-batch.py",
+        "docs/oge10-author-batch-checks.json"
+      ]
+    }
+  ]
+}

@@ -75,6 +75,9 @@ const mathConcepts=[
 ];
 
 export function buildTaskTaxonomy(){
+  const authorChecks=JSON.parse(readFileSync(resolve(projectRoot,"docs/oge10-author-batch-review.json"),"utf8")).reviews;
+  const authorHashes=new Map(authorChecks.map(r=>[r.id,r.sha256]));
+  const authorPrototypes=JSON.parse(readFileSync(resolve(projectRoot,"docs/oge36-prototypes.json"),"utf8")).prototypes.filter(p=>p.number===10);
   const load=createContentLoader(),{practiceBank}=load("src/lib/tasks.ts"),{getTaskView}=load("src/lib/task-placement.ts");
   const {getSubjects}=load("src/lib/subjects.ts"),{getExamDefinition}=load("src/lib/exams.ts"),{sourceRegistry}=load("src/lib/source-registry.ts");
   const {getPublicationDecision}=load("src/lib/content-publication.ts");
@@ -115,6 +118,7 @@ export function buildTaskTaxonomy(){
     if(profile?.family==="organism-description-editorial"){family="organism-traits-from-description";triple=labels[family];}
     if(oge10Records.some(r=>r.id===raw.id))evidence="docs/oge10-pilot-verification.json";
     if(profile?.family==="cell-comparison-editorial"){const processes=profile.proof.key==="245";family=processes?"plant-animal-shared-cell-processes":"plant-animal-shared-cell-structures";triple=["Клетка",processes?"Клеточный метаболизм":"Клеточные структуры",processes?"Общие клеточные процессы растений и животных":"Общие клеточные структуры растений и животных"];}
+    if(authorHashes.has(raw.id)){assert.equal(contentFingerprint(raw),authorHashes.get(raw.id));const p=authorPrototypes.find(p=>p.id===raw.editorialPrototypeId);assert.ok(p);family=p.id;triple=["Вероятность","Случайные события",p.title];evidence="docs/oge10-author-batch-checks.json";}
     const topicId=node("topic",task.subjectId,triple?.[0]??slot?.title??"Школьная математическая база");
     const subtopicId=triple?node("subtopic",task.subjectId,triple[1],topicId):null;
     const subtypeId=triple?`${task.subjectId}-subtype-${slug(family)}`:null;
