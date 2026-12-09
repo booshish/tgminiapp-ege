@@ -157,9 +157,11 @@ export function MockExamScreen({ mock, exam, level, onBack, onOpenTheory, onSele
           <article className="mock-card mock-task" aria-labelledby="mock-task-title">
             <p className="eyebrow">{sessionDefinition.examType} · МАТЕМАТИКА · ЧАСТЬ {task.part}</p>
             <h2 id="mock-task-title">Задание №{task.examNumber}</h2>
-            <p className="task-prompt">{task.prompt}</p>
-            {task.conditionLatex && <MathFormula latex={task.conditionLatex} />}
-            {task.diagram?.type === "right-triangle" && <TriangleDiagram adjacent={task.diagram.adjacent} opposite={task.diagram.opposite} />}
+            <div className="task-condition-panel">
+              <p className="task-prompt">{task.prompt}</p>
+              {task.conditionLatex && <MathFormula latex={task.conditionLatex} />}
+              {task.diagram?.type === "right-triangle" && <TriangleDiagram adjacent={task.diagram.adjacent} opposite={task.diagram.opposite} />}
+            </div>
             <label className="mock-answer-label" htmlFor="mock-answer">{task.part === 2 ? "Твоё решение или заметки" : "Твой ответ"}</label>
             {task.part === 2 ? <textarea id="mock-answer" rows={6} maxLength={20_000} value={session.answers[task.id] ?? ""} readOnly={finished} onChange={(event) => mock.answer(task.id, event.target.value)} placeholder="Можно записать решение здесь или решить на бумаге" /> : <input id="mock-answer" type="text" inputMode={task.answerRule.type === "set" ? "text" : "decimal"} maxLength={1024} value={session.answers[task.id] ?? ""} readOnly={finished} onChange={(event) => mock.answer(task.id, event.target.value)} autoComplete="off" aria-describedby="mock-answer-format" />}
             {task.part === 1 && <p id="mock-answer-format" className="mock-secondary">{session.answerFormatVersion === 1 ? task.examEntryFormat === "digit-sequence" ? "Номера подряд, без пробелов и разделителей, в порядке из условия." : "Целое число или конечная десятичная дробь. Запятая или точка, без единиц измерения." : task.answerRule.type === "set" ? "Все значения — через точку с запятой." : "Число, десятичная запятая или точка, обыкновенная дробь."}</p>}

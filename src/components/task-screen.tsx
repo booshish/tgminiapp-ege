@@ -179,9 +179,8 @@ function TaskAttempt({
         {!examNumber && <p className="task-title">{task.title}</p>}
       </header>
 
-      <div className="task-surface">
       <div className={sourceText ? "task-reading-layout" : "task-single-layout"}>
-      {sourceText && <article className="task-source-text" aria-labelledby="task-source-heading">
+      {sourceText && <article className="task-source-text task-condition-panel" aria-labelledby="task-source-heading">
         <h2 id="task-source-heading">Исходный текст</h2>
         <p className="task-prompt">{sourceText}</p>
       </article>}
@@ -324,7 +323,6 @@ function TaskAttempt({
           </div>
         )}
       </div>
-
       </div>
 
       <nav
@@ -391,7 +389,6 @@ function TaskAttempt({
           )}
         </section>
       )}
-      </div>
     </section>
   );
 }

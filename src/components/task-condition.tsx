@@ -33,7 +33,7 @@ function NumberLineDiagram({diagram}:{diagram:Extract<NonNullable<Task["diagram"
 
 /** The same complete condition in the reader and answer card; no answers or hints. */
 export function TaskCondition({task,prompt=task.prompt}:{task:Task;prompt?:string}){
-  return <>
+  return <div className="task-condition-panel">
     <p className="task-prompt">{prompt}</p>
     {task.resources && <section aria-label="Материалы задания"><h2>Материалы задания</h2><ul>
       {task.resources.map(resource=><li key={resource.name}><a download={resource.name} href={`data:text/plain;charset=utf-8,${encodeURIComponent(resource.content)}`}>{resource.name} · скачать</a></li>)}
@@ -42,6 +42,6 @@ export function TaskCondition({task,prompt=task.prompt}:{task:Task;prompt?:strin
       <TriangleDiagram adjacent={task.diagram.adjacent} opposite={task.diagram.opposite}/><span className="task-diagram-caption">Рисунок к условию</span>
     </div>}
     {task.diagram?.type==="number-line"&&<NumberLineDiagram diagram={task.diagram}/>}
-    {task.conditionLatex&&<div className="task-condition-expression"><MathFormula latex={task.conditionLatex} block/></div>}
-  </>;
+    {task.conditionLatex&&<MathFormula latex={task.conditionLatex} block/>}
+  </div>;
 }

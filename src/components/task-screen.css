@@ -99,16 +99,11 @@
 .task-number-line { display: block; width: 100%; height: auto; overflow: visible; color: var(--text-primary); font-family: inherit; font-size: 16px; }
 .task-number-line text { fill: currentColor; font-family: inherit; font-size: 15px; }
 
-/* Expressions carry mathematical data, without a separate explanatory panel. */
-.task-condition-expression { min-width: 0; max-width: 100%; margin-bottom: 24px; }
-
-.task-formula > *,
 .task-solution-formula > * {
   min-width: 0;
   max-width: 100%;
 }
 
-.task-formula .katex-display,
 .task-solution-formula .katex-display {
   margin: 0;
 }
@@ -383,14 +378,7 @@
   .task-diagram-wrap .triangle-diagram {
     height: 180px;
   }
-  .task-formula {
-    display: block;
-    min-height: 0;
-    margin-bottom: var(--mobile-section-gap, 18px);
-    padding: 12px;
-  }
-  /* The formula already has an outer panel: avoid a second padded panel. */
-  .task-screen :is(.task-formula, .task-solution-formula) .math-block {
+  .task-screen .task-solution-formula .math-block {
     width: 100%;
     margin: 0;
     padding: 0;

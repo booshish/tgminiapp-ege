@@ -12,7 +12,6 @@
 .practice-feed-card header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .practice-feed-card h2{margin:0;font-size:22px}
 .practice-feed-card .task-prompt{white-space:pre-line;font-size:var(--reading-size,18px);line-height:1.75;overflow-wrap:anywhere}
-.practice-feed-card .task-formula{overflow-x:auto;max-width:100%}
 .practice-feed-card svg{max-width:100%}
 .practice-feed-card .button{min-height:48px;min-width:100px;margin-top:12px}
 .practice-feed-card a{overflow-wrap:anywhere;color:var(--sage-dark)}

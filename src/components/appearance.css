@@ -4,6 +4,7 @@
   --surface: #fff;
   --surface-soft: #edf2e6;
   --surface-raised: #f7f8f4;
+  --task-condition-surface: var(--light-green);
 }
 
 .appearance-setting {
@@ -75,6 +76,7 @@
   --surface: #29332c;
   --surface-soft: #334237;
   --surface-raised: #222c25;
+  --task-condition-surface: #304333;
 }
 [data-theme="dark"] body {
   background: var(--cream);
@@ -153,7 +155,7 @@
   background: #334b36;
   color: #d4e8cb;
 }
-[data-theme="dark"] :is(.math-block, .task-formula, .task-solution-formula, .task-diagram-wrap) {
+[data-theme="dark"] :is(.math-block, .task-solution-formula, .task-diagram-wrap) {
   background: #293b2d;
   color: #e1eddb;
 }
@@ -650,34 +652,47 @@
   .app-shell .math-block .katex-display > .katex { text-align: left; }
 }
 
-/* One task surface encloses the condition, answer and revealed solution. */
-.app-shell :is(.task-surface, .practice-feed-card, .mock-task) {
+/* Highlight only the complete condition; answers and controls stay outside. */
+.app-shell .task-condition-panel {
+  display: flow-root;
   min-width: 0;
-  border: 1px solid var(--sage-dark);
-  border-radius: 24px;
-  background: var(--surface);
-}
-.app-shell .task-surface :is(.task-card, .task-solution-panel) {
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 22px 24px;
   border: 0;
-  box-shadow: none;
+  border-radius: 16px;
+  background: var(--task-condition-surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.app-shell .task-condition-panel .task-prompt { margin: 0 0 16px; }
+.app-shell .task-condition-panel .task-prompt:last-child { margin-bottom: 0; }
+.app-shell .task-condition-panel .task-diagram-wrap {
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  border-radius: 0;
   background: transparent;
 }
-.app-shell .task-surface > .task-sequence-navigation { padding-inline: 24px; }
-.app-shell :is(.task-surface, .practice-feed-card, .mock-task) .math-block,
-.app-shell .task-surface .task-solution-formula {
+.app-shell .task-condition-panel :is(img, svg) { max-width: 100%; }
+.app-shell .task-condition-panel img { height: auto; }
+.app-shell .task-condition-panel table { display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.app-shell .task-condition-panel .math-block,
+.app-shell :is(.task-solution-panel, .mock-solution) .math-block {
   min-height: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: inherit;
+  color: var(--ink);
   text-align: left;
 }
-.app-shell :is(.task-surface, .practice-feed-card, .mock-task) .katex-display {
+.app-shell .task-condition-panel .math-block { margin: 0; }
+.app-shell .task-condition-panel .katex-display,
+.app-shell :is(.task-solution-panel, .mock-solution) .katex-display {
   margin-block: 0;
   text-align: left;
 }
 @media (max-width: 600px) {
-  .app-shell :is(.task-surface, .practice-feed-card, .mock-task) { border-radius: 18px; }
-  .app-shell .task-surface > .task-sequence-navigation { padding-inline: var(--mobile-card-padding); }
+  .app-shell .task-condition-panel { margin-bottom: var(--mobile-section-gap); padding: 16px; border-radius: 14px; }
 }
