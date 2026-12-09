@@ -649,3 +649,35 @@
   .app-shell .math-block .katex-display { width: max-content; min-width: 100%; margin: 0; text-align: left; }
   .app-shell .math-block .katex-display > .katex { text-align: left; }
 }
+
+/* One task surface encloses the condition, answer and revealed solution. */
+.app-shell :is(.task-surface, .practice-feed-card, .mock-task) {
+  min-width: 0;
+  border: 1px solid var(--sage-dark);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.app-shell .task-surface :is(.task-card, .task-solution-panel) {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.app-shell .task-surface > .task-sequence-navigation { padding-inline: 24px; }
+.app-shell :is(.task-surface, .practice-feed-card, .mock-task) .math-block,
+.app-shell .task-surface .task-solution-formula {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.app-shell :is(.task-surface, .practice-feed-card, .mock-task) .katex-display {
+  margin-block: 0;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .app-shell :is(.task-surface, .practice-feed-card, .mock-task) { border-radius: 18px; }
+  .app-shell .task-surface > .task-sequence-navigation { padding-inline: var(--mobile-card-padding); }
+}

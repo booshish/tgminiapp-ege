@@ -100,7 +100,7 @@ export function SelfAssessmentScreen({
         </p>
       </header>
 
-      <div className="task-card">
+      <div className="task-card task-surface">
         {recoveryPanel}
         <TaskCondition task={task}/>
         <div className="self-work-field">

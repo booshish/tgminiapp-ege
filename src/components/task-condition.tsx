@@ -42,6 +42,6 @@ export function TaskCondition({task,prompt=task.prompt}:{task:Task;prompt?:strin
       <TriangleDiagram adjacent={task.diagram.adjacent} opposite={task.diagram.opposite}/><span className="task-diagram-caption">Рисунок к условию</span>
     </div>}
     {task.diagram?.type==="number-line"&&<NumberLineDiagram diagram={task.diagram}/>}
-    {task.conditionLatex&&<div className="task-formula"><MathFormula latex={task.conditionLatex} block/></div>}
+    {task.conditionLatex&&<div className="task-condition-expression"><MathFormula latex={task.conditionLatex} block/></div>}
   </>;
 }

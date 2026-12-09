@@ -2789,8 +2789,8 @@ export const taskPackageIndex: {file: string; sha256: string; tasks: (Pick<Task,
     ]
   },
   {
-    "file": "oge-math-2027-draft-n7-e1fea6d92dc426a7.json",
-    "sha256": "e1fea6d92dc426a7a141047c326f9bc0370dbb5892046e59ae539cbadc25c18f",
+    "file": "oge-math-2027-draft-n7-ff324bdbe18ba261.json",
+    "sha256": "ff324bdbe18ba261cc5653e3e735262c4511ba71add9f48bc4bcd6325e70cf25",
     "tasks": [
       {
         "id": "oge-math-oge36-n7-radical-interval-20261209-01",

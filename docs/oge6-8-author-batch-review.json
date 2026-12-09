@@ -1174,7 +1174,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-01",
-      "sha256": "cc29e466d54d3df7b290644b54f7303916713f162afac7715ee9353b01eccccc",
+      "sha256": "4a108f6bc46d7adb491c36af9bbd857a78adb21399a20b6fcc9b3daba1ae926d",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-02",
-      "sha256": "68dfb850a515a0d48e2c64d9ef2d70976e52b4a2b7d05b9c2a845fde88b33ae0",
+      "sha256": "4d1ab902c011a03813031f161044144da04008fcf6d11614252e6010dea1dece",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-03",
-      "sha256": "43a8ef2ed4d8e86b2a43a948e093a485e507c258e4941ae8ca1c9152b22ba587",
+      "sha256": "ecee818d204efb68bed0b11e5a3567b3546e64ebb355f6a8ebca17e3d35469b8",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-04",
-      "sha256": "b1ee795f2f06f25f95ae38a2f2cf0fdfd8744a5127fdb5ec8fbf4b49236163e7",
+      "sha256": "a1754061051d93d4837dae2b20bfc828ad923f8ba458b3fc828207e45d78e18a",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1210,7 +1210,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-05",
-      "sha256": "9c2a9404b64558394f844f2923150c2a139aafa1437a5b9f9373673387c99c6c",
+      "sha256": "5e219aec8af25477b441cefbf9c68d5746d60a74c521300e480f00cb854cc1c0",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1219,7 +1219,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-06",
-      "sha256": "7237d1262c6dda66021cf2cf656c50815574875f47b23430041605c35f3a6b9a",
+      "sha256": "18a9273a4064968f2cceeb724191c174e6ff857f6cd74dc14c391e2d8e486db8",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1228,7 +1228,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-07",
-      "sha256": "9fa8a516af0d6f91045537a1bd95558d65cd6878dd8142b8ee24b402177cd14f",
+      "sha256": "4df7ed335fb0b8e82eeb3170360daee04f0bfe16dfd84d18f5d5fc8a5f219a07",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1237,7 +1237,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-08",
-      "sha256": "a0c4613b37b902ee057b3b8a98adb310c756217cce3f1c07f1bced6908c15ffd",
+      "sha256": "9ff2320fa9aca5aa079e9a11f6de7fc624ba4a6e160cd55f30279c675ad73660",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-09",
-      "sha256": "53e89d9cb8a69d76d9b75cd0bf302a797f9c5d2545ada01844467b514cf9380f",
+      "sha256": "e40e0b01ee792f211c193144a9f2b16e42cffbb9045fe80dfccd1c84c6f325ed",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "oge-math-oge36-n7-radical-interval-20261209-10",
-      "sha256": "a33d0162ff2020cf01a4cc9288275b8ee6f4ca854c8bfdd943c6c0d303103200",
+      "sha256": "621aac33b9d4c5b328afb22ba6adc340b0df984f94f7e8c296009c15016a8845",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1264,7 +1264,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-01",
-      "sha256": "68b04feccabbe91fbf40f3b91eaa29df7c975ff0dd01cb58b4cc4a289d2b57b0",
+      "sha256": "9e9d41a40bd9c431ea0e73434fd2f81f2196f5faccb3c672cadba6f5939f0e11",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1273,7 +1273,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-02",
-      "sha256": "9b46a4185f420e160fc5bd4141ad61dd917ece28b8eec78b27e0c43eac1cfc53",
+      "sha256": "7ff23a5be7b62fb92001ea0f9112e65df7525ae930bfb3e70a9dacb6052c9679",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1282,7 +1282,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-03",
-      "sha256": "a3a6fa8d627fba4871cdbe34d426848d980cff24d97b6de3a3d40c0f2a23549e",
+      "sha256": "e37008ede37bf3fa780ee6caa22ddb6de886968a4344724473cef6f793872e07",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1291,7 +1291,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-04",
-      "sha256": "6e2f9c3849a4960bb01778857cf794c6a085619e25eeb70b5b8576de99f961a7",
+      "sha256": "aac6b393a0fd39fe328b949bb829ce1a61625cb18d86a2648345eed496a05392",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1300,7 +1300,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-05",
-      "sha256": "4f142e3caa319380e052fd99b4544009c60b3c68a59466478c8ac70552a3670f",
+      "sha256": "582901b79a2414f443d59e81a44a59b7f2724071f14e4746d91d1f1d09028517",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1309,7 +1309,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-06",
-      "sha256": "1bf9aeafc8aa6a64f51be140e08d61fa2b2e794691dfe443c961a07c7613013a",
+      "sha256": "c0ac65498953827db0b71484050624d5f92a1aad966adadc5f7281efe0d82410",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1318,7 +1318,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-07",
-      "sha256": "f8e8f22af7472f5967beb0913900868d2d57a1ce49048e90f7ebfed889867c9c",
+      "sha256": "518878e5949c8ef76477072389160df3350bc54cdf67d3ef88071eb58cb165f1",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1327,7 +1327,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-08",
-      "sha256": "6832f8d75a8e7c428acdc785bc1d18c4294ce53ee7c34850d1100b330c48dac6",
+      "sha256": "7117f701dcde176a6097bb2bd85577e836e2c769d815675d459fafbd930a9d1c",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1336,7 +1336,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-09",
-      "sha256": "808bbc2e7e6760b57a06d2464b14cffafa7a0a8be3f9e9f7de2535c7cda6dfbd",
+      "sha256": "2c8101ada0d2aad42d9360ed59e0f949f98edc990754f3c4e4c3758a277c01a7",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1345,7 +1345,7 @@
     },
     {
       "id": "oge-math-oge36-n7-rational-interval-20261209-10",
-      "sha256": "9544daaa8585bf7db86d4c44e51ed2eb28d79bbf2af2c2f6e6b6600ad7260dcf",
+      "sha256": "0aeb95dd206a943c31aac69472e695612dd58c0477aad70aeb22baa3bf8e7858",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1444,7 +1444,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-01",
-      "sha256": "2aa9379157dc15a6fcd2bab0a89376a7566d570144d542af797a0fe1a8c01ffe",
+      "sha256": "57e1f02e14d6729b65342f0dc86aeb37afe8d464f0b8bf5161e825801725e962",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-02",
-      "sha256": "7c4252ab5d35c70e94ef060e8defed33dee1b7b99d532d4e7cc0bda4b1074b05",
+      "sha256": "626cf375a3c97c675e39fb2450aaa8ba81692bb73f67e20a925f73ff02d33f7b",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-03",
-      "sha256": "2ea8414ba8038148130b72f7edb5853e040414989c23017ba8d892b5360a15b7",
+      "sha256": "ec9bea083db86281809786cf3fb1440530e2c46494cc24ccbf0eefb62a2d8d59",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1471,7 +1471,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-04",
-      "sha256": "eaba08ed04a3626f1f5cb35bf0b6149f57778eba4d4a5b3b8e12bb5c06cbdc0a",
+      "sha256": "c8d3da2d582b47a03d3c53f02446d3d85a0bd850a5f68f32a848790fef02afc1",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-05",
-      "sha256": "39cd9e06aaa63b56c5bad8e5f2125968a5f83e0ce85e34b00bdbeec9a2b83199",
+      "sha256": "5a0c9ca1b885cf0904ce9575337ec6cb0f455b3653201fc58b0796bed0f8f329",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1489,7 +1489,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-06",
-      "sha256": "d724f16087b490bc1fcaf840631dc4c005edc8cb87c216bd8abe3cee81797afe",
+      "sha256": "60b108c1b8fb6a3d369087b8441376858058f627f8902a9f8b428697e0e7cff6",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-07",
-      "sha256": "d74f210eba9710ecb7b9eac89784749e0fd48501568dcc309ee6a8f185d33e26",
+      "sha256": "1ab3303c0b270d98b77835d33c9c298bb5e28ff7ca732795903f2c105c0d1f08",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1507,7 +1507,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-08",
-      "sha256": "02615917f88dda14326084510f6093b2e5edfd26798fb84e2776a99860c076df",
+      "sha256": "30ffb50335d66837b145b4a1b1468dd6925ccde0bdce34256d4f7742b3437abf",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1516,7 +1516,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-09",
-      "sha256": "b29215569c96edaf87f8004f5ada4e610d57a0963a22243a18e985af95dd85b2",
+      "sha256": "94d0f82180f601efdfe5f55acc54deeb9b38239c32bc70a6b8bc695a76543545",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1525,7 +1525,7 @@
     },
     {
       "id": "oge-math-oge36-n7-ordered-rationals-20261209-10",
-      "sha256": "f5b10637c5a53fbf89dd935216f7064a420dcb9ba6f1ec3e9b85c35f4d927c69",
+      "sha256": "c1f3e34dfde9e43757e8c086c9b8c4e0330dd287494e1555ca21eb810a24e6dc",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1804,7 +1804,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-01",
-      "sha256": "fff0ca2539e623c6df03a075588d52cdd3523ba336da5f457f990c9afbb8d76c",
+      "sha256": "e0c824e1e61fdae3188fa21a572f8cc0faa7f09f66257c98630242ac54ba4755",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1813,7 +1813,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-02",
-      "sha256": "14889cbcccb473dfc3d5304c3156f3793ce8785021b6c0ae8677a08bfb196980",
+      "sha256": "c02e39c5ac3286412172d9dc88c62ad1208f1336a5aad5e789aeb2bef3c3f70a",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1822,7 +1822,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-03",
-      "sha256": "dedb08a3a40c08f472b4a8838a83e0c7da5f20dd29dda9c9004cfc95017bb6d3",
+      "sha256": "6356ad55a401ca45a42f4d0d11558f4efd6d6a071586004660404695ac461b58",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1831,7 +1831,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-04",
-      "sha256": "8d42141f7428659b6ce3cb17153e3a6b25537757a2749703a166fd43369108e8",
+      "sha256": "ffba4c41d30c8b157914d69aec870b2f6520ae38041c53cb20c26364edeb19f4",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1840,7 +1840,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-05",
-      "sha256": "9a5c96a2d00efc04bf3a1d0895241660e5ea819384072adfae692dc86a632792",
+      "sha256": "721d202933b37538f659f016c59f6f46d592f84f79bdc8077aace6a5c6b8ce04",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1849,7 +1849,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-06",
-      "sha256": "fe5c1a81024a5d22e1b7eabe570dd0d68091bcf475f02d98a33a40251913870f",
+      "sha256": "664af967bde5731f5b7d243d85b6bcd1f4ebdb904e61dc7f009bc94e59112b6e",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1858,7 +1858,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-07",
-      "sha256": "adf260869e5d5eff52ca49ea722068184a66442ff18f2d9e5396df0c0093ea8a",
+      "sha256": "58e50f4701f26d0b1d4cc65cbc354749666ad6ae4043d251ba77f094aa5b9df1",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1867,7 +1867,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-08",
-      "sha256": "eacb22507bda76e98ccc4a42118db5937e455333f3cbbb2413d3c16970a8b473",
+      "sha256": "2f0e7184be70af69ccce4f9ba41d14db8d932094cd4550d18a8e39e815d6b81b",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-09",
-      "sha256": "275c896e7696842dc182217a58400ffcfd4f0ed2a50954d003b7de86022a1bc5",
+      "sha256": "01e7cef5bf2673f183c35ca2075c6c3c4b9370ea5dae853d175d76533e7b470c",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
@@ -1885,7 +1885,7 @@
     },
     {
       "id": "oge-math-oge36-n7-sign-on-number-line-20261209-10",
-      "sha256": "38e58eb0103814d853f52a3f4b1188e9608c45346286b89972068c67727c0a9c",
+      "sha256": "4559c5f94c414939db33d32e1206286776b1233a021db4c509e096fda5a55fdb",
       "method": "independent-computation",
       "evidence": [
         "scripts/verify-oge6-8-author-batch.py",
