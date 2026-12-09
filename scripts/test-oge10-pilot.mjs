@@ -57,7 +57,7 @@ test('old immutable shards, task fingerprints and profile count match the pre-pi
   for(const shard of receipt.retainedShards){
     assert.equal(createHash('sha256').update(readFileSync(`public/task-packages/${shard.file}`)).digest('hex'),shard.sha256);
   }
-  const retained=publishedCorpus().filter(t=>!oge10PilotIds.includes(t.id)&&!batchIds.includes(t.id));
+  const retained=publishedCorpus().filter(t=>!oge10PilotIds.includes(t.id)&&!batchIds.includes(t.id)&&!/^oge-math-oge36-n[678]-/.test(t.id));
   const digest=createHash('sha256').update(JSON.stringify(retained.map(t=>[t.id,contentFingerprint(t)]).sort((a,b)=>a[0].localeCompare(b[0])))).digest('hex');
   assert.equal(digest,receipt.retainedTasksDigest);
   const view=createContentLoader()('src/lib/task-placement.ts').getTaskView;

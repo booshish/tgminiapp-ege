@@ -35,10 +35,17 @@ export function publishedCorpus() {
 }
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 const text = (s) => typeof s === "string" && Boolean(s.trim());
-const normalized = (t) => `${t.prompt ?? ""} ${t.conditionLatex ?? ""} ${JSON.stringify(t.resources ?? [])}`.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const tokens = (s) => new Set(s.split(" "));
+const cleanText = (value) => String(value ?? "").normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
+const normalized = (t) => JSON.stringify([cleanText(t.prompt), cleanText(t.conditionLatex).replace(/\s+/gu, ""), t.resources ?? [], t.diagram ?? null]);
+// Compare wording fuzzily only when the mathematical condition and visual data
+// are identical. Treating a bag of all tokens as one statement conflated
+// different operators, number-line coordinates and unrelated expression families.
+const tokens = (s) => new Set(cleanText(s).match(/[\p{L}\p{N}]+/gu) ?? []);
 const similar = (a, b) => {
-  const x = tokens(a), y = tokens(b);
+  const [promptA, formulaA, resourcesA, diagramA] = JSON.parse(a);
+  const [promptB, formulaB, resourcesB, diagramB] = JSON.parse(b);
+  if (formulaA !== formulaB || JSON.stringify(resourcesA) !== JSON.stringify(resourcesB) || JSON.stringify(diagramA) !== JSON.stringify(diagramB)) return false;
+  const x = tokens(promptA), y = tokens(promptB);
   const intersection = [...x].filter((v) => y.has(v)).length;
   return intersection / (x.size + y.size - intersection) >= .9;
 };
@@ -86,7 +93,14 @@ export function structuralIssues(t, corpus = practiceBank) {
   if (t.resources !== undefined && (!Array.isArray(t.resources) || t.resources.some((r) => !text(r?.name) || !text(r?.content)))) errors.push("invalid-resource");
   // Current renderer supports textual resources and its own typed diagram only.
   if (t.images || t.audio || t.attachments || /<\/?[a-z]|!\[|https?:\/\/\S+\.(png|jpg|svg|mp3)/i.test(t.prompt ?? "")) errors.push("unsupported-media-needs-review");
-  if (t.diagram && (t.diagram.type !== "right-triangle" || ![t.diagram.adjacent, t.diagram.opposite].every((v) => typeof v === "number" && v > 0 && Number.isFinite(v)))) errors.push("invalid-diagram");
+  if (t.diagram?.type === "right-triangle" && ![t.diagram.adjacent, t.diagram.opposite].every((v) => typeof v === "number" && v > 0 && Number.isFinite(v))) errors.push("invalid-diagram");
+  if (t.diagram?.type === "number-line") {
+    const d=t.diagram,points=Array.isArray(d.points)?d.points:[],values=[d.min,d.max,...points.map(p=>p?.value),...(d.interval?[d.interval.from,d.interval.to]:[])];
+    if (![d.min,d.max,d.step].every(Number.isFinite) || d.min>=d.max || d.step<=0 || !Number.isInteger((d.max-d.min)/d.step) ||
+      values.some(v=>!Number.isFinite(v)||v<d.min||v>d.max) || (d.points!==undefined&&(!Array.isArray(d.points)||points.some(p=>!text(p?.label)||typeof p?.value!=="number"))) ||
+      (d.interval!==undefined&&(!text(d.interval.label)||d.interval.from>=d.interval.to))) errors.push("invalid-diagram");
+  }
+  if (t.diagram && !["right-triangle","number-line"].includes(t.diagram.type)) errors.push("invalid-diagram");
   return errors;
 }
 

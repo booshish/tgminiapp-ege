@@ -64,7 +64,15 @@ export type Task = {
   title: string;
   prompt: string;
   conditionLatex?: string;
-  diagram?: { type: "right-triangle"; adjacent: number; opposite: number };
+  diagram?: { type: "right-triangle"; adjacent: number; opposite: number } | {
+    /** Inline, coordinate-based drawing for authored number-line problems. */
+    type: "number-line";
+    min: number;
+    max: number;
+    step: number;
+    points?: { label: string; value: number }[];
+    interval?: { label: string; from: number; to: number; fromClosed?: boolean; toClosed?: boolean };
+  };
   answerRule: AnswerRule;
   solution: { text: string; latex?: string }[];
   answerDisplay: string;

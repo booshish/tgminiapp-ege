@@ -1,0 +1,2242 @@
+[
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-01",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-02",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-03",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-04",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-05",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-06",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-07",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-08",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-09",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "11",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-mixed-fraction-divisor-20261209-10",
+    "prototypeId": "oge36-n6-mixed-fraction-divisor",
+    "number": 6,
+    "answer": "12",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-01",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "1200000",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-02",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "1800",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-03",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "2500",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-04",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "3200",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-05",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "4500",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-06",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "5400",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-07",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "6400",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-08",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "7200",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-09",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "8100",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-scientific-powers-20261209-10",
+    "prototypeId": "oge36-n6-scientific-powers",
+    "number": 6,
+    "answer": "9800",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-01",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "1/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-02",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "1/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-03",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "3/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-04",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "4/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-05",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "9/64",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-06",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "19/100",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-07",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "61/400",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-08",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "1/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-09",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "13/64",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-square-difference-20261209-10",
+    "prototypeId": "oge36-n6-fraction-square-difference",
+    "number": 6,
+    "answer": "21/400",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-01",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "-3/10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-02",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "27/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-03",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "-36/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-04",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "8/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-05",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "5/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-06",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "202/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-07",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "-81/10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-08",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "72/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-09",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "-196/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-signed-decimal-order-20261209-10",
+    "prototypeId": "oge36-n6-signed-decimal-order",
+    "number": 6,
+    "answer": "21/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-01",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-02",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-03",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-04",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-05",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-06",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-07",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-08",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-09",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-product-divisor-20261209-10",
+    "prototypeId": "oge36-n6-fraction-product-divisor",
+    "number": 6,
+    "answer": "11",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-01",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "9/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-02",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "1/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-03",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "7/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-04",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "9/16",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-05",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "27/20",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-06",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "2/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-07",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "7/10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-08",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "2/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-09",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "1/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-fraction-brackets-product-20261209-10",
+    "prototypeId": "oge36-n6-fraction-brackets-product",
+    "number": 6,
+    "answer": "49/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-01",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "217/50",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-02",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "333/100",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-03",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "173/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-04",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "-69/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-05",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "1791/200",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-06",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "-112/25",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-07",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "29/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-08",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "33/1000",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-09",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "373/50",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-difference-20261209-10",
+    "prototypeId": "oge36-n6-decimal-difference",
+    "number": 6,
+    "answer": "-1613/500",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-01",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-02",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-03",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-04",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-05",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-06",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "12",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-07",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-08",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-09",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-compound-denominator-20261209-10",
+    "prototypeId": "oge36-n6-compound-denominator",
+    "number": 6,
+    "answer": "11",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-01",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "12",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-02",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "14",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-03",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "16",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-04",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "18",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-05",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "20",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-06",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "24",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-07",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "28",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-08",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "30",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-09",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "32",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-decimal-product-quotient-20261209-10",
+    "prototypeId": "oge36-n6-decimal-product-quotient",
+    "number": 6,
+    "answer": "36",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-01",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-02",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-03",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "17",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-04",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "23",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-05",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "47",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-06",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "41",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-07",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "73",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-08",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "15",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-09",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "59",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-reduced-numerator-20261209-10",
+    "prototypeId": "oge36-n6-reduced-numerator",
+    "number": 6,
+    "answer": "31",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-01",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "21",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-02",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "33",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-03",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-04",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "35",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-05",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "-24",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-06",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-07",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-08",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "47",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-09",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "0",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-negative-base-powers-20261209-10",
+    "prototypeId": "oge36-n6-negative-base-powers",
+    "number": 6,
+    "answer": "117",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-01",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "11/20",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-02",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "33/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-03",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "7/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-04",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "3/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-05",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "31/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-06",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "9/10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-07",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "5/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-08",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "3/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-09",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "31/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-three-fraction-combination-20261209-10",
+    "prototypeId": "oge36-n6-three-fraction-combination",
+    "number": 6,
+    "answer": "47/40",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-01",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-02",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "21",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-03",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-04",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-05",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "20",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-06",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "35",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-07",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "45",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-08",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "33",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-09",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "50",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n6-given-denominator-numerator-20261209-10",
+    "prototypeId": "oge36-n6-given-denominator-numerator",
+    "number": 6,
+    "answer": "76",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-01",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-02",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-03",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-04",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-05",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-06",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-07",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-08",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-09",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-interval-20261209-10",
+    "prototypeId": "oge36-n7-radical-interval",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-01",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-02",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-03",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-04",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-05",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-06",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-07",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-08",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-09",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-interval-20261209-10",
+    "prototypeId": "oge36-n7-rational-interval",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-01",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "-11/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-02",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "-7/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-03",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "-13/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-04",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "-5/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-05",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "-3/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-06",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "7/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-07",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "9/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-08",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "13/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-09",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "17/10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-rational-graduated-line-20261209-10",
+    "prototypeId": "oge36-n7-rational-graduated-line",
+    "number": 7,
+    "answer": "23/8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-01",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-7/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-02",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-1/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-03",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "1/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-04",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "7/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-05",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-06",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-07",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-08",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-09",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-11/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-rationals-20261209-10",
+    "prototypeId": "oge36-n7-ordered-rationals",
+    "number": 7,
+    "answer": "-1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-01",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-02",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-03",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-04",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-05",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-06",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-07",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-08",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-09",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-ordered-radicals-20261209-10",
+    "prototypeId": "oge36-n7-ordered-radicals",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-01",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-02",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-03",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-04",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-05",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-06",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-07",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-08",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-09",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-integer-between-scaled-roots-20261209-10",
+    "prototypeId": "oge36-n7-integer-between-scaled-roots",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-01",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-02",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-03",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-04",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-05",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-06",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-07",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-08",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-09",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-radical-graduated-line-20261209-10",
+    "prototypeId": "oge36-n7-radical-graduated-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-01",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-02",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-03",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-04",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-05",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-06",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-07",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-08",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-09",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n7-sign-on-number-line-20261209-10",
+    "prototypeId": "oge36-n7-sign-on-number-line",
+    "number": 7,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-01",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-02",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "27",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-03",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-04",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "16",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-05",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "-8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-06",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-07",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "81",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-08",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-09",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "125",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-integer-exponent-laws-20261209-10",
+    "prototypeId": "oge36-n8-integer-exponent-laws",
+    "number": 8,
+    "answer": "36",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-01",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-02",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-03",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "15",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-04",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "28",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-05",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "35",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-06",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "21",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-07",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "18",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-08",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "1/4",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-09",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "13/5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-two-variable-monomial-powers-20261209-10",
+    "prototypeId": "oge36-n8-two-variable-monomial-powers",
+    "number": 8,
+    "answer": "119",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-01",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "36",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-02",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "24",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-03",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "20",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-04",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "48",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-05",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "72",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-06",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "56",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-07",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "300",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-08",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "12",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-09",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "450",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-root-even-monomial-20261209-10",
+    "prototypeId": "oge36-n8-root-even-monomial",
+    "number": 8,
+    "answer": "90",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-01",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "3",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-02",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "15/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-03",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "35/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-04",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-05",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "15",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-06",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-07",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "1",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-08",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "3/2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-09",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-square-of-radical-20261209-10",
+    "prototypeId": "oge36-n8-square-of-radical",
+    "number": 8,
+    "answer": "2",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-01",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-02",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-03",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "15",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-04",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "14",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-05",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "21",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-06",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "22",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-07",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "35",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-08",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "26",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-09",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "33",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-product-of-radicals-20261209-10",
+    "prototypeId": "oge36-n8-product-of-radicals",
+    "number": 8,
+    "answer": "55",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-01",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-02",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-03",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "15",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-04",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "18",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-05",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "28",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-06",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-07",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "44",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-08",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "13",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-09",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "56",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-distributive-radicals-20261209-10",
+    "prototypeId": "oge36-n8-distributive-radicals",
+    "number": 8,
+    "answer": "45",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-01",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "5",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-02",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "6",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-03",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "7",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-04",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "8",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-05",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "9",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-06",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "10",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-07",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "11",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-08",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "12",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-09",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "13",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  },
+  {
+    "id": "oge-math-oge36-n8-conjugate-radicals-20261209-10",
+    "prototypeId": "oge36-n8-conjugate-radicals",
+    "number": 8,
+    "answer": "14",
+    "method": "independent exact rational arithmetic / exact interval or root ordering",
+    "expertReviewed": false
+  }
+]

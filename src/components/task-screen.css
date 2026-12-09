@@ -95,6 +95,10 @@
   line-height: 1.5;
 }
 
+.task-number-line-wrap { width: min(100%, 48rem); margin: 1rem auto; overflow: hidden; }
+.task-number-line { display: block; width: 100%; height: auto; overflow: visible; color: var(--text-primary); font-family: inherit; font-size: 16px; }
+.task-number-line text { fill: currentColor; font-family: inherit; font-size: 15px; }
+
 .task-formula {
   display: flex;
   align-items: center;

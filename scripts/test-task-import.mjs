@@ -63,6 +63,24 @@ test("existing and near-identical statements are held as duplicates; unknown rig
     assert.equal(result.counts.rightsAllowed, 0);
   } finally { rmSync(temp, { recursive: true }); rmSync(resolve(projectRoot, ".content-staging", `import-${job}`), { recursive: true, force: true }); }
 });
+test("formula operators and authored diagram coordinates distinguish different math statements", async () => {
+  const temp = mkdtempSync(resolve(tmpdir(), "tochka-import-math-"));
+  const input = resolve(temp, "input.jsonl"), job = `test-${randomUUID()}`;
+  const a = fixture(8101), b = fixture(8102), c = fixture(8103), d = fixture(8104), exact = fixture(8105);
+  for (const t of [a,b,c,d,exact]) t.prompt = "Найдите значение выражения или координату точки.";
+  a.conditionLatex = "\\frac{1}{2}+\\frac{1}{3}";
+  b.conditionLatex = "\\frac{1}{\\frac{3}{2}-1}";
+  c.conditionLatex = d.conditionLatex = "x_P";
+  c.diagram = { type: "number-line", min: 0, max: 4, step: 1, points: [{ label: "P", value: 1 }] };
+  d.diagram = { type: "number-line", min: 0, max: 4, step: 1, points: [{ label: "P", value: 3 }] };
+  exact.conditionLatex = a.conditionLatex;
+  try {
+    writeFileSync(input, [a,b,c,d,exact].map((x) => JSON.stringify(x)).join("\n"));
+    const result = await importTasks({ input, job });
+    assert.equal(result.counts.duplicates, 1);
+    assert.equal(result.counts.found, 5);
+  } finally { rmSync(temp, { recursive: true }); rmSync(resolve(projectRoot, ".content-staging", `import-${job}`), { recursive: true, force: true }); }
+});
 test("staging requires an exact reviewed fingerprint, not an incoming verified label", async () => {
   const temp = mkdtempSync(resolve(tmpdir(), "tochka-import-test-"));
   const input = resolve(temp, "input.jsonl"), job = `test-${randomUUID()}`;

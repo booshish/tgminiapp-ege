@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContentLoader} from './content-source-loader.mjs';
 import {batchTasks} from './oge10-author-batch.mjs';
+import {generateBatch} from './oge6-8-author-batch.mjs';
 import {oge10PilotIds} from './original-oge10-pilot.mjs';
-const additions=[...oge10PilotIds,...batchTasks().map(t=>t.id)];
+const additions=[...oge10PilotIds,...batchTasks().map(t=>t.id),...generateBatch().tasks.map(t=>t.id)];
 const retained=ids=>ids.filter(id=>!additions.includes(id));
 
 test('indexed queries preserve pre-optimization task order/counts for every active exam number and part',()=>{
