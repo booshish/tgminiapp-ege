@@ -1,14 +1,15 @@
+import {syntheticTask,registerSynthetic} from './fixtures/current-bank.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContentLoader } from './content-source-loader.mjs';
 const load = createContentLoader();
-const { tasks } = load('src/lib/tasks.ts');
+const tasks = registerSynthetic(load,[syntheticTask('fixture-mock-one'),syntheticTask('fixture-mock-extended',{part:2,answerFormat:'extended',answerRule:{type:'self'}})]);
 const { emptyLearningState, parseLearningState, getAnalytics } = load('src/lib/learning-events.ts');
 const { emptyGameState, getGameSummary } = load('src/lib/gamification.ts');
 const { appendCheckedAnswer, appendMockSolutionExposure } = load('src/lib/learning-mutations.ts');
 const { orderPracticeTasks } = load('src/lib/practice-order.ts');
 const fresh = () => ({ ...emptyLearningState, events: [], legacyRecords: [], game: emptyGameState() });
-const task = tasks.find((item) => item.id === 'triangle-sine');
+const task = tasks.find((item) => item.id === 'fixture-mock-one');
 const at = '2026-10-21T12:00:00.000Z';
 
 test('A completed mock replays an answer ID without a second attempt, XP or streak', () => {

@@ -1,3 +1,4 @@
+import {syntheticTask} from './fixtures/current-bank.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -15,7 +16,7 @@ const load = createContentLoader();
 const policy = load("src/lib/subjects.ts");
 // Read an existing task; never generate profile candidates for these policy tests.
 const corpus = publishedCorpus();
-const profile = corpus.find(t => t.subjectId === "math" && t.level === "profile");
+const profile = syntheticTask('fixture-paused-profile',{examType:['ЕГЭ'],level:'profile',examVersionId:'ege-math-profile-2026'});
 
 test("profile expansion is paused independently of availability; exactly nine active directions remain schedulable", () => {
   assert.equal(policy.isActiveSubject("ЕГЭ", "math"), true);

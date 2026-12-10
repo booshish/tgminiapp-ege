@@ -1,3 +1,4 @@
+import {syntheticTask} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
@@ -10,7 +11,7 @@ import { inspectExamReleases, inspectLocalOfficialEvidence } from "./exam-releas
 const load = createContentLoader();
 const { examVerificationRecords, validateVerifiedExamManifest } = load("src/lib/exam-verification.ts");
 const { buildFixedExamVariants, validateFixedExamVariant, contentSha256 } = load("src/lib/exam-variant-manifest.ts");
-const { tasks } = load("src/lib/tasks.ts");
+const tasks = [syntheticTask()];
 const date = "2026-10-21";
 const bytes = Buffer.from("Synthetic test fixture, never an official FIPI document.");
 const digest = createHash("sha256").update(bytes).digest("hex");

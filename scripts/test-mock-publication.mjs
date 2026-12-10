@@ -1,12 +1,14 @@
+import {completeMockBank} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createContentLoader } from "./content-source-loader.mjs";
 
 const load = createContentLoader();
-const { tasks } = load("src/lib/tasks.ts");
+
 const { legacyExamDefinitions } = load("src/lib/exams.ts");
 const { getMockCoverage, createMockSession, parseMockState, updateMockAnswer, finishMockSession } = load("src/lib/mock-exam.ts");
 const definitions = legacyExamDefinitions.filter(d=>d.available);
+const tasks=completeMockBank(definitions);
 const definition = definitions.find((exam) => exam.examType === "ЕГЭ" && exam.level === "profile");
 const task = tasks.find((entry) => entry.examVersionId === definition.versionId && entry.part === 1);
 const start = Date.parse("2026-10-21T10:00:00Z");

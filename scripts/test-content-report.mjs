@@ -8,13 +8,13 @@ const baseline = JSON.parse(readFileSync(new URL("../docs/content-baseline.json"
 const content = loadContent();
 const coverage = buildCoverage(content);
 
-test("coverage keeps the recorded baseline and all historical task indices", () => {
+test("coverage preserves baseline documentation while retired tasks remain absent", () => {
   assert.equal(baseline.revision, "1c8d914");
   assert.equal(baseline.totals.activeTasks, 34);
   assert.equal(baseline.totals.uniqueTheory, 8);
   assert.equal(baseline.totals.numbersWithTasks, 13);
-  assert.deepEqual(content.tasks.slice(0, baseline.taskOrder.length).map((task) => task.id), baseline.taskOrder);
-  assert.equal(coverage.totals.inactiveTasks, 16);
+  for(const id of baseline.taskOrder) assert.equal(content.tasks.some(task=>task.id===id),false);
+  assert.equal(coverage.totals.inactiveTasks, 0);
 });
 
 test("every supported number has tasks, usable theory, a solution and an explicit check mode", () => {
@@ -46,7 +46,8 @@ test("catalog seed is deterministic, complete and contains no learner events", (
   assert.equal(exported.schemaVersion, 2);
   assert.equal(exported.sourceRegistry.find((source) => source.id === "tochka-project-original").licenseType, "project-original");
   assert.equal(exported.contentReview.records.length, 985);
-  assert.equal(exported.tasks.length, content.tasks.length);
+  const ids=createContentLoader()('src/lib/task-bank-availability.ts').availableTaskIds;
+  assert.deepEqual(new Set(exported.tasks.map(t=>t.id)),new Set(ids));
   assert.equal(exported.theory.length, content.theoryTopics.length);
   assert.equal(exported.theoryTopicAliases["number-theory"], "ege-profile-number-19");
   assert.equal("events" in exported, false);

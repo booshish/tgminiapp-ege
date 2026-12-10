@@ -1,3 +1,5 @@
+import {hydrateCurrentBank} from './fixtures/current-bank.mjs';
+import {verifyRetiredBank} from './verify-retired-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -8,24 +10,16 @@ import { contentFingerprint } from "./content-review-evidence.mjs";
 import { generationAudit,planSubtypeGeneration } from "./exam-generation-audit.mjs";
 const load=createContentLoader(),bank=load("src/lib/tasks.ts"),taxonomy=load("src/lib/task-taxonomy.ts");
 const report=JSON.parse(readFileSync(resolve(projectRoot,"docs/task-classification-map.json"),"utf8"));
-const profileRelease=JSON.parse(readFileSync(resolve(projectRoot,"docs/profile-math-release.json"),"utf8"));
-const refillRelease=JSON.parse(readFileSync(resolve(projectRoot,"docs/priority-refill-release.json"),"utf8"));
-const cycleRelease=JSON.parse(readFileSync(resolve(projectRoot,"docs/round-cycle-release.json"),"utf8"));
-const coverageRelease=JSON.parse(readFileSync(resolve(projectRoot,"docs/coverage-cycle-release.json"),"utf8"));
-const authorAdded=JSON.parse(readFileSync(resolve(projectRoot,"docs/oge10-author-batch-review.json"),"utf8")).reviews.length;
-const newOge6To8Added=JSON.parse(readFileSync(resolve(projectRoot,"docs/oge6-8-author-batch-review.json"),"utf8")).reviews.length;
-const pilotAdded=JSON.parse(readFileSync(resolve(projectRoot,"docs/oge10-pilot-review.json"),"utf8")).reviews.length;
-const priorTotal=1967+profileRelease.newTasks+refillRelease.approvedIds.length+cycleRelease.approvedIds.length+pilotAdded;
-const newlyCovered=coverageRelease.after.reduce((sum,d)=>sum+d.numbers.filter(n=>n.count&&!coverageRelease.before.find(b=>b.id===d.id).numbers.find(b=>b.number===n.number).count).length,0);
-const selected={examType:"ЕГЭ",subjectId:"math",level:"profile",examNumber:9};
+await hydrateCurrentBank(load);
+const selected={examType:'ОГЭ',subjectId:'math',examNumber:10};
 
 test("taxonomy is a reproducible metadata overlay for 30 directions/825 positions, not a second task bank",()=>{
   assert.deepEqual(buildTaskTaxonomy(),report);
   assert.equal(report.directions.length,30);assert.equal(report.directions.flatMap(d=>d.numbers).length,825);
-  assert.equal(report.counts.sourceTasks,priorTotal+coverageRelease.approvedIds.length+authorAdded+newOge6To8Added);assert.equal(report.counts.fullyClassifiedNumbers,0);
-  assert.equal(report.counts.reviewedDetailedTasks,713+profileRelease.newTasks+refillRelease.approvedIds.length+cycleRelease.approvedIds.length+coverageRelease.approvedIds.length+pilotAdded+authorAdded+newOge6To8Added);assert.equal(report.counts.numbersWithReviewedSubtypes,130+newlyCovered+1);
+  assert.equal(report.counts.sourceTasks,load('src/lib/task-bank-availability.ts').availableTaskIds.length);assert.equal(report.counts.fullyClassifiedNumbers,0);
+  assert.equal(report.counts.reviewedDetailedTasks,report.records.filter(r=>r.reviewStatus==='authored-family-reviewed').length);assert.equal(report.counts.numbersWithReviewedSubtypes,new Set(report.records.map(r=>`${r.modelId}:${r.number}`)).size);
   const data=load("src/lib/content/task-taxonomy-data.ts").taskTaxonomyData;
-  assert.equal(Object.keys(data.assignments).length,priorTotal+coverageRelease.approvedIds.length+authorAdded+newOge6To8Added);assert.equal(JSON.stringify(data).includes('"prompt"'),false);assert.equal(JSON.stringify(data).includes('"answerRule"'),false);
+  assert.equal(Object.keys(data.assignments).length,load('src/lib/task-bank-availability.ts').availableTaskIds.length);assert.equal(JSON.stringify(data).includes('"prompt"'),false);assert.equal(JSON.stringify(data).includes('"answerRule"'),false);
 });
 test("stable taxonomy IDs resolve valid topic→subtopic relations; sources never become subtypes",()=>{
   for(const node of Object.values(report.nodes)){
@@ -44,7 +38,7 @@ test("source evidence is explicit: all current originals remain originals, never
 });
 test("real multi-subtype number filters compose by topic/subtopic/subtype/source and never fall back to other tasks",()=>{
   const options=taxonomy.getNumberTaxonomyOptions(selected);assert.ok(options.subtypes.length>=4);
-  const subtypeId="math-subtype-derivative-point";
+  const subtypeId="math-subtype-oge-10-not-red-ball";
   const tasks=bank.getPracticeTasks({...selected,subtypeId});assert.ok(tasks.length>0);assert.equal(tasks.length,bank.getPracticeTaskCount({...selected,subtypeId}));
   const c=taxonomy.getTaskClassification(tasks[0].id);
   const filter={...selected,subtypeId,taxonomyTopicId:c.topicId,subtopicId:c.subtopicId,sourceCategoryId:"tochka-original"};
@@ -53,40 +47,38 @@ test("real multi-subtype number filters compose by topic/subtopic/subtype/source
   assert.deepEqual(bank.getPracticeTasks({...filter,sourceCategoryId:"egkr"}),[]);
   assert.ok(bank.getPracticeTasks(selected).length>tasks.length);
 });
-test("Russian per-card prototypes are not invented linguistic subtypes or automatically expert-reviewed",()=>{
-  const records=report.records.filter(r=>r.modelId.endsWith("-russian")&&!r.taskId.startsWith("round-"));assert.equal(records.length,910);
+test("retired Russian tasks do not return as invented linguistic subtypes or reviewed content",()=>{
+  const records=report.records.filter(r=>r.modelId.endsWith("-russian")&&!r.taskId.startsWith("round-"));assert.equal(records.length,0);
   assert.ok(records.every(r=>!r.subtypeId&&r.reviewStatus==="needs-editorial-review"));
   assert.equal(taxonomy.getNumberTaxonomyOptions({examType:"ЕГЭ",subjectId:"russian",examNumber:4}).subtypes.length,0);
   assert.ok(report.records.every(r=>r.codifier.status==="pending-individual-mapping"));
 });
 test("filtered contexts and stable task drafts survive routes/reload and remain separate from all-number sessions",()=>{
   const practice=load("src/lib/practice.ts"),storage=load("src/lib/practice-storage.ts"),{parseStudyRoute}=load("src/lib/navigation.ts");
-  const subtypeId="math-subtype-derivative-point";
-  const selection=practice.normalizeCatalogSelection({...selected,exam:"ЕГЭ",mode:"number",subtypeId,sourceCategoryId:"tochka-original"});
+  const subtypeId="math-subtype-oge-10-not-red-ball";
+  const selection=practice.normalizeCatalogSelection({...selected,exam:"ОГЭ",mode:"number",subtypeId,sourceCategoryId:"tochka-original"});
   const all={...selection,subtypeId:undefined,sourceCategoryId:undefined};
   assert.notEqual(practice.practiceContextKey(selection),practice.practiceContextKey(all));
   const session=practice.createPracticeSession("taxonomy-session",selection),id=session.taskIds[0];
   const data={version:2,catalog:selection,sessions:{[session.id]:session},activeId:session.id,taskStates:{[id]:{...practice.emptyTaskState(),answer:"-"}}};
   const parsed=storage.parseStoredPractice(storage.serializeStoredPractice(data));assert.equal(parsed.sessions[session.id].selection.subtypeId,subtypeId);assert.equal(parsed.taskStates[id].answer,"-");
   assert.deepEqual(storage.parseStoredPractice(storage.serializeStoredPractice(parsed)),parsed);
-  const route=parseStudyRoute(`#tasks?exam=ЕГЭ&subject=math&level=profile&mode=number&number=9&subtypeId=${subtypeId}&sourceCategoryId=tochka-original`,bank.practiceBank.length);
+  const route=parseStudyRoute(`#tasks?exam=ОГЭ&subject=math&mode=number&number=10&subtypeId=${subtypeId}&sourceCategoryId=tochka-original`,bank.practiceBank.length);
   assert.equal(route.subtypeId,subtypeId);assert.equal(route.invalidContext,false);
   assert.equal(parseStudyRoute("#tasks?subtypeId=%3Cscript%3E",bank.practiceBank.length).invalidContext,true);
   assert.equal(practice.normalizeCatalogSelection({...selection,examNumber:undefined}).subtypeId,undefined);
 });
-test("current 2027 placements and every authored task body/answer/ID remain byte-identical to previous source release",()=>{
-  const old=createContentLoader({revision:"ae9003dc3576431fbc6bbba9acae17d106cdb1cb"});
-  const prior=old("src/lib/tasks.ts").practiceBank;
-  assert.equal(bank.practiceBank.length,prior.length);bank.practiceBank.forEach((t,i)=>assert.equal(contentFingerprint(t),contentFingerprint(prior[i]),t.id));
-  const priorPackages=old("src/lib/task-package-index.ts").taskPackageIndex;
-  assert.deepEqual(load("src/lib/task-package-index.ts").taskPackageIndex.slice(0,priorPackages.length),priorPackages);
-  assert.equal(taxonomy.getTaskClassification("multi-subject-20261026-25").number,13);
-  for(const t of bank.tasks.filter(t=>t.level==="profile"&&t.examNumber===16))assert.equal(taxonomy.getTaskClassification(t.id).number,null);
+test("retained task bodies match recorded classification fingerprints and retired IDs remain absent",()=>{
+  assert.equal(verifyRetiredBank().preserved,bank.practiceBank.length);
+  for(const task of bank.practiceBank){
+    const record=report.records.find(r=>r.taskId===task.id);assert.ok(record);
+    assert.equal(contentFingerprint(task),record.sourceContentSha256,task.id);
+  }
 });
 test("lazy facets count unloaded metadata accurately; selecting a subtype fetches only its immutable shard",async()=>{
   const fresh=createContentLoader(),b=fresh("src/lib/tasks.ts"),tax=fresh("src/lib/task-taxonomy.ts"),{ensureTaskPackages}=fresh("src/lib/task-packages.ts");
-  const row=report.records.find(r=>r.taskId.startsWith("remaining-")&&r.modelId==="ege-biology"&&r.subtypeId);
-  const filter={examType:"ЕГЭ",subjectId:"biology",examNumber:row.number,subtypeId:row.subtypeId};
+  const row=report.records.find(r=>r.modelId==="oge-math"&&r.number===10&&r.subtypeId);
+  const filter={examType:"ОГЭ",subjectId:"math",examNumber:row.number,subtypeId:row.subtypeId};
   const expected=b.getPracticeTaskCount(filter),original=globalThis.fetch,requested=[];
   assert.ok(expected>0);assert.equal(b.getPracticeTasks(filter).length,0);assert.equal(tax.getNumberTaxonomyOptions(filter).matching,expected);
   globalThis.fetch=async url=>{requested.push(url);return new Response(readFileSync(resolve(projectRoot,"public",String(url).replace(/^\//,"")),"utf8"));};

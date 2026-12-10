@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { createContentLoader } from "./content-source-loader.mjs";
 import { buildScienceTasks,scienceEntries,verifyScience,ohmTemplate,carbonateTemplate,solutionTemplate,remainingDirectionsProgress } from "./release-science-stage-a.mjs";
 import { structuralIssues } from "./import-tasks.mjs";
-import { contentFingerprint } from "./content-review-evidence.mjs";
 
 test("three reviewed-copy models have exact contiguous numbers, confirmed draft totals and expert/resource boundaries",()=>{
   const {scienceModels}=createContentLoader()("src/lib/content/science-models.ts");
@@ -24,11 +23,11 @@ test("15 actual exercises independently satisfy unit/balance constraints; no fak
   const tasks=buildScienceTasks();assert.equal(tasks.length,15);
   const load=createContentLoader(), {checkTaskAnswer}=load("src/lib/tasks.ts"), {getTaskXPScoringRule}=load("src/lib/exam-scores.ts");
   tasks.forEach((t,i)=>{
-    verifyScience(t,scienceEntries[i]);assert.deepEqual(structuralIssues(t),[]);
+    verifyScience(t,scienceEntries[i]);assert.deepEqual(structuralIssues(t),["retired-task-id"]);
     assert.equal(checkTaskAnswer(t.answerDisplay,t.answerRule).correct,true);assert.equal(checkTaskAnswer("99999999",t.answerRule).correct,false);
     assert.equal(getTaskXPScoringRule(t),null); // Do not invent XP rates for new exam versions.
   });
-  for(const patch of [{examNumber:99},{examType:{0:"ОГЭ",length:1}},{examVersionId:"invented"},{topicId:"unknown"},{scoring:{status:"verified",maxPrimaryScore:9}},{answerRule:{type:"text",value:"7"},answerFormat:"text"}]) assert.ok(structuralIssues({...tasks[0],...patch}).length);
+  for(const patch of [{examNumber:99},{examType:{0:"ОГЭ",length:1}},{examVersionId:"invented"},{topicId:"unknown"},{scoring:{status:"verified",maxPrimaryScore:9}},{answerRule:{type:"text",value:"7"},answerFormat:"text"}]) assert.ok(structuralIssues({...tasks[0],...patch}).some(issue=>issue!=="retired-task-id"));
   for(const [u,r] of [[12,8],[24,16],[9,3]]){
     const entry=ohmTemplate(u,r), changed={...tasks[3],answerDisplay:entry[3]};verifyScience(changed,entry);
   }
@@ -47,23 +46,24 @@ test("15 actual exercises independently satisfy unit/balance constraints; no fak
   const reactions=[scienceEntries[12][2].split("уравнению ")[1].split(" + 572")[0],scienceEntries[13][2].split("уравнению ")[1].split(" требуется")[0],scienceEntries[14][2].split("Реакция: ")[1].split(". M")[0]];
   for(const reaction of reactions){const [left,right]=reaction.split(/[=→]/);assert.deepEqual(totals(left),totals(right));}
 });
-test("science shards load by number, preserve existing bank, bookmarks and checked state after reload",async()=>{
+test("retired science shards cannot load; historical checked state survives without restoring content",async()=>{
   const load=createContentLoader(), {ensureTaskPackages}=load("src/lib/task-packages.ts"), bank=load("src/lib/tasks.ts");
   const before=bank.practiceBank.map(t=>t.id), fetchOriginal=globalThis.fetch;
   const {taskPackageIndex}=load("src/lib/task-package-index.ts");
   const ids=taskPackageIndex.flatMap(p=>p.tasks.map(t=>t.id));
-  const previous=ids.filter(id=>/^(oge-informatics-pilot-|multi-subject-20261026-|science-stage-a-)/.test(id));assert.equal(previous.length,67);assert.equal(new Set(ids).size,ids.length);
+  const previous=ids.filter(id=>/^(oge-informatics-pilot-|multi-subject-20261026-|science-stage-a-)/.test(id));assert.equal(previous.length,0);assert.equal(new Set(ids).size,ids.length);
   const target=buildScienceTasks().find(t=>t.subjectId==="chemistry"&&t.examType[0]==="ЕГЭ");
   globalThis.fetch=async(url)=>new Response(readFileSync(new URL(`../public${url}`,import.meta.url),"utf8"));
   try{
     await ensureTaskPackages({examType:target.examType[0],subjectId:target.subjectId,examNumber:target.examNumber});
-    const loaded=bank.getPracticeTasks({examType:"ЕГЭ",subjectId:"chemistry",examNumber:26});assert.equal(loaded.length,2);
+    const loaded=bank.getPracticeTasks({examType:"ЕГЭ",subjectId:"chemistry",examNumber:26});assert.equal(loaded.length,0);
     assert.deepEqual(bank.practiceBank.slice(0,before.length).map(t=>t.id),before);
     assert.equal(bank.getPracticeTasks({examType:"ОГЭ",subjectId:"chemistry",examNumber:18}).length,0);
-    const {isAvailableTask}=load("src/lib/study-tools.ts");assert.equal(isAvailableTask(loaded[0]),true);
+    const {isAvailableTask}=load("src/lib/study-tools.ts");assert.equal(isAvailableTask(target),true);
+      assert.equal(load("src/lib/task-bank-availability.ts").isTaskAvailableToUser(target),false);
     const {emptyLearningState,parseLearningState}=load("src/lib/learning-events.ts"), {appendCheckedAnswer}=load("src/lib/learning-mutations.ts");
-    const saved=appendCheckedAnswer(emptyLearningState,loaded[0],loaded[0].answerDisplay,true,"science-check").state;
+    const saved=appendCheckedAnswer(emptyLearningState,target,target.answerDisplay,true,"science-check").state;
     const restored=parseLearningState(JSON.stringify(saved));assert.equal(restored.events[0].subjectId,"chemistry");assert.deepEqual(restored.game,saved.game);
-    const expected=buildScienceTasks().find(t=>t.id===loaded[0].id);assert.equal(contentFingerprint(expected),contentFingerprint(loaded[0]));
+    assert.equal(bank.practiceBank.some(t=>t.id===target.id),false);
   }finally{globalThis.fetch=fetchOriginal;}
 });

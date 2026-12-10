@@ -1,99 +1,26 @@
+import {createContentLoader} from './content-source-loader.mjs';
+import {syntheticTask,registerSynthetic,hydrateCurrentBank} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 
-// Compile the existing source in memory. This also works on Node 20.9,
-// without native TypeScript support, build output, or extra dependencies.
-const projectRoot = new URL("../", import.meta.url);
-const moduleUrls = new Map();
+const loadDemo=createContentLoader();
 
-async function loadSourceModule(fileUrl) {
-  const key = fileUrl.href;
-  if (moduleUrls.has(key)) return moduleUrls.get(key);
-  const loading = (async () => {
-    const source = await readFile(fileUrl, "utf8");
-    const { outputText, diagnostics = [] } = ts.transpileModule(source, {
-      compilerOptions: {
-        module: ts.ModuleKind.ESNext,
-        target: ts.ScriptTarget.ES2020,
-      },
-      reportDiagnostics: true,
-      fileName: fileUrl.pathname,
-    });
-    assert.equal(
-      diagnostics.filter(
-        (entry) => entry.category === ts.DiagnosticCategory.Error,
-      ).length,
-      0,
-      `Синтаксические ошибки в ${fileUrl.pathname}`,
-    );
-
-    const parsed = ts.createSourceFile(
-      "module.js",
-      outputText,
-      ts.ScriptTarget.ES2020,
-      true,
-    );
-    const replacements = [];
-    for (const statement of parsed.statements) {
-      if (
-        !ts.isImportDeclaration(statement) &&
-        !ts.isExportDeclaration(statement)
-      )
-        continue;
-      const specifier = statement.moduleSpecifier;
-      if (!specifier || !ts.isStringLiteral(specifier)) continue;
-      const path = specifier.text;
-      if (!path.startsWith(".") && !path.startsWith("@/")) continue;
-      const sourcePath = /\.[cm]?[jt]s$/.test(path) ? path : `${path}.ts`;
-      const dependency = path.startsWith("@/")
-        ? new URL(`src/${sourcePath.slice(2)}`, projectRoot)
-        : new URL(sourcePath, fileUrl);
-      replacements.push({
-        start: specifier.getStart(parsed),
-        end: specifier.end,
-        value: JSON.stringify(await loadSourceModule(dependency)),
-      });
-    }
-    let output = outputText;
-    for (const replacement of replacements.sort((a, b) => b.start - a.start)) {
-      output =
-        output.slice(0, replacement.start) +
-        replacement.value +
-        output.slice(replacement.end);
-    }
-    return `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`;
-  })();
-  moduleUrls.set(key, loading);
-  return loading;
-}
-
-const { tasks, prototypes, getPracticeTasks, getPracticeTaskIds, getPracticeBankView, checkTaskAnswer, taskTopicLabels } = await import(
-  await loadSourceModule(new URL("src/lib/tasks.ts", projectRoot))
-);
+const { tasks, prototypes, checkTaskAnswer, taskTopicLabels } = loadDemo('src/lib/tasks.ts');
+const actualLoad=createContentLoader();
+const actualTasks=await hydrateCurrentBank(actualLoad);
+const {getPracticeTasks,getPracticeBankView}=actualLoad('src/lib/tasks.ts');
 const {
   storageKey,
   legacyStorageKey,
   emptyLearningState,
   parseLearningState,
   getAnalytics,
-} = await import(
-  await loadSourceModule(new URL("src/lib/learning-events.ts", projectRoot))
-);
+} = loadDemo('src/lib/learning-events.ts');
 
-const { examDefinitions, getExamDefinition, getLegacyExamDefinition, getAvailableExamDefinitions } = await import(
-  await loadSourceModule(new URL("src/lib/exams.ts", projectRoot))
-);
-const { getTaskXPScoringRule, getExamNumberXPScoringRule, configuredXPScoringRules, verifiedXPScoringRules } = await import(
-  await loadSourceModule(new URL("src/lib/exam-scores.ts", projectRoot))
-);
-const { theoryTopics } = await import(
-  await loadSourceModule(new URL("src/lib/theory.ts", projectRoot))
-);
-const { emptyGameState, recordSelfAssessment, getGameSummary } = await import(
-  await loadSourceModule(new URL("src/lib/gamification.ts", projectRoot))
-);
+const { examDefinitions, getExamDefinition, getLegacyExamDefinition, getAvailableExamDefinitions } = loadDemo('src/lib/exams.ts');
+const { getTaskXPScoringRule, getExamNumberXPScoringRule, configuredXPScoringRules, verifiedXPScoringRules } = loadDemo('src/lib/exam-scores.ts');
+const { theoryTopics } = loadDemo('src/lib/theory.ts');
+const { emptyGameState, recordSelfAssessment, getGameSummary } = loadDemo('src/lib/gamification.ts');
 
 const {
   normalizeCatalogSelection,
@@ -103,23 +30,39 @@ const {
   updateSessionTask,
   emptyTaskState,
   practiceTasks,
-} = await import(
-  await loadSourceModule(new URL("src/lib/practice.ts", projectRoot))
-);
+} = loadDemo('src/lib/practice.ts');
 
 const {
   parseStoredPractice,
   parseStoredScroll,
   practiceStorageKey,
   catalogScrollStorageKey,
-} = await import(
-  await loadSourceModule(new URL("src/lib/practice-storage.ts", projectRoot))
-);
+} = loadDemo('src/lib/practice-storage.ts');
 
-const { parseStudyRoute } = await import(
-  await loadSourceModule(new URL("src/lib/navigation.ts", projectRoot))
-);
+const { parseStudyRoute } = loadDemo('src/lib/navigation.ts');
 
+// Compatibility identifiers exist only in this isolated test graph. Conditions are
+// synthetic arithmetic; these records are never registered as public packages.
+registerSynthetic(loadDemo,[
+ syntheticTask('triangle-sine',{topicId:'geometry',prototypeId:'triangle-sine',examNumber:15,diagram:{type:'right-triangle',adjacent:6,opposite:8},legacyExamTypes:['ОГЭ','ЕГЭ']}),
+ syntheticTask('linear-equation',{topicId:'linear-equations',prototypeId:'linear-basic',examNumber:9,answerRule:{type:'number',value:'6'},answerDisplay:'6'}),
+ syntheticTask('probability-balls',{answerRule:{type:'number',value:'0.3'},answerDisplay:'0,3'}),
+ syntheticTask('percentage-discount',{topicId:'percentages',prototypeId:'percentage-price',answerRule:{type:'number',value:'170'},answerDisplay:'170'}),
+ syntheticTask('fraction-addition',{topicId:'fractions',prototypeId:'fraction-arithmetic',examNumber:6,answerRule:{type:'number',value:'0.625'},answerDisplay:'0,625'}),
+ syntheticTask('decimal-division',{examType:['ЕГЭ'],level:'base',examVersionId:'ege-math-base-2026',topicId:'decimals',prototypeId:'decimal-arithmetic',examNumber:13,answerRule:{type:'number',value:'60'},answerDisplay:'60',availability:'history-only'}),
+ syntheticTask('ege-profile-exponential-two',{examType:['ЕГЭ'],level:'profile',examVersionId:'ege-math-profile-2026',examNumber:6,topicId:'powers-roots',prototypeId:'exponential-equation',answerRule:{type:'number',value:'3'},answerDisplay:'3'}),
+ syntheticTask('ege19-integer-pairs-self',{examType:['ЕГЭ'],level:'profile',examVersionId:'ege-math-profile-2026',examNumber:19,part:2,topicId:'number-theory',prototypeId:'integer-pairs-extended',answerFormat:'extended',answerRule:{type:'self'},scoring:{status:'project-config',maxPrimaryScore:4},selfCheckNotes:['Synthetic criterion 1','Synthetic criterion 2','Synthetic criterion 3']}),
+ syntheticTask('fixture-linear-two',{originExam:{examYear:2026,examVersionId:'oge-math-2026',examNumber:9,part:1,scoring:{status:'project-config',maxPrimaryScore:1}},topicId:'linear-equations',prototypeId:'linear-basic',examYear:2027,examVersionId:'oge-math-2027-draft',examNumber:9,answerRule:{type:'number',value:'6'},answerDisplay:'6'}),
+ syntheticTask('fixture-foundation',{topicId:'fractions',prototypeId:'fraction-arithmetic',examNumber:null,part:null,scoring:{status:'not-applicable',maxPrimaryScore:null}}),
+].map(task=>({...task,prompt:task.answerRule.type==='self'?'Synthetic test work for self-assessment.':`Synthetic input fixture: enter ${task.answerDisplay}.`})));
+
+// A controlled candidate source for pure session/storage tests. Real bank filters
+// above use a separate fully hydrated module graph.
+const fixtureModule=loadDemo('src/lib/tasks.ts');
+const fixtureViews=()=>fixtureModule.practiceBank.map(loadDemo('src/lib/task-placement.ts').getTaskView);
+const fixtureSelect=filter=>fixtureViews().filter(t=>t.examType[0]===filter.examType&&t.subjectId===(filter.subjectId??'math')&&t.level===(filter.examType==='ЕГЭ'?(filter.level??'profile'):null)&&t.availability!=='history-only'&&(filter.examNumber===undefined||t.examNumber===filter.examNumber)&&(!filter.topicId||t.topicId===filter.topicId)&&(!filter.prototypeId||t.prototypeId===filter.prototypeId)&&(!filter.part||t.part===filter.part));
+fixtureModule.getPracticeTasks=fixtureSelect;
+fixtureModule.getPracticeTaskIds=filter=>fixtureSelect(filter).map(t=>t.id);
 const taskById = (id) => {
   const task = tasks.find((entry) => entry.id === id);
   assert.ok(task, `В банке отсутствует ${id}`);
@@ -214,65 +157,12 @@ function assertCheck(input, rule, valid, correct) {
   );
 }
 
-test("Банк сохраняет базовые темы и отделяет прототипы самопроверки", () => {
-  const topicIds = [
-    "fractions",
-    "decimals",
-    "percentages",
-    "linear-equations",
-    "quadratic-equations",
-    "powers-roots",
-    "geometry",
-    "probability",
-  ];
-  assert.ok(tasks.length >= 24);
-  assert.equal(new Set(tasks.map((task) => task.id)).size, tasks.length);
-  assert.equal(
-    new Set(prototypes.map((prototype) => prototype.id)).size,
-    prototypes.length,
-  );
-  for (const id of [...topicIds, "trigonometric-equations", "number-theory"])
-    assert.ok(tasks.some((task) => task.topicId === id), `Сохранена прежняя тема: ${id}`);
-  for (const topicId of topicIds) {
-    assert.ok(
-      tasks.filter((task) => task.topicId === topicId).length >= 3,
-      topicId,
-    );
-  }
-  for (const prototype of prototypes) {
-    assert.ok(
-      tasks.filter((task) => task.prototypeId === prototype.id).length >=
-        (tasks.filter((task) => task.prototypeId === prototype.id)
-          .every((task) => task.answerRule.type === "self") ? 1 : 2),
-      `Недостаточно заданий: ${prototype.title}`,
-    );
-  }
-  for (const task of tasks) {
-    const prototype = prototypes.find((entry) => entry.id === task.prototypeId);
-    assert.ok(prototype, task.id);
-    assert.equal(prototype.topicId, task.topicId, task.id);
-    assert.equal(task.subjectId, "math");
-    assert.equal(
-      task.examType.length,
-      1,
-      "Одна задача принадлежит одному экзамену",
-    );
-    assert.ok(task.examType.every((exam) => exam === "ЕГЭ" || exam === "ОГЭ"));
-    assert.equal(task.level === null, task.examType[0] === "ОГЭ", task.id);
-    assert.ok(task.solution.length > 0);
-    assert.ok(task.solution.every((step) => step.text.trim()));
-    assert.equal(
-      "hint" in task,
-      false,
-      "Подсказка не должна выдаваться вместе с условием",
-    );
-    if (task.answerRule.type === "self") {
-      assert.equal(task.part, 2, task.id);
-      assertCheck(task.answerDisplay, task.answerRule, false, false);
-    } else assertCheck(task.answerDisplay, task.answerRule, true, true);
-  }
+test("Разрешённый банк сохраняет уникальность, классификацию и доступные форматы",()=>{
+ assert.equal(actualTasks.length,actualLoad('src/lib/task-bank-availability.ts').availableTaskIds.length);
+ assert.equal(new Set(actualTasks.map(t=>t.id)).size,actualTasks.length);
+ for(const t of actualTasks){assert.ok(t.prompt.trim());assert.ok(t.solution.length);assert.equal(checkTaskAnswer(t.answerDisplay,t.answerRule).correct,true);assert.ok(actualLoad('src/lib/task-taxonomy.ts').getTaskClassification(t.id));}
+ assert.equal(new Set(prototypes.map(p=>p.id)).size,prototypes.length);
 });
-
 test("Старые пять задач сохраняют идентификаторы и верные ответы", () => {
   const expectedAnswers = {
     "triangle-sine": "4/5",
@@ -299,7 +189,7 @@ test("Практика строго разделена по экзамену, у
       assert.deepEqual(all, [], "Неподтверждённый базовый уровень не открыт для практики");
       continue;
     }
-    assert.ok(all.length > 0, definition.id);
+    if (!all.length) { assert.equal(actualTasks.some(t=>t.examType[0]===examType&&t.subjectId===subjectId&&t.level===level),false);continue; }
     assert.deepEqual(
       all,
       getPracticeBankView().filter(
@@ -427,40 +317,18 @@ test("Каталоги разделены, а ограничение офици�
   }
 });
 
-test("Один экзаменационный номер может содержать разные темы и прототипы", () => {
-  const ogeSix = getPracticeTasks({ examType: "ОГЭ", examNumber: 6 });
-  assert.ok(new Set(ogeSix.map((task) => task.topicId)).has("fractions"));
-  assert.ok(new Set(ogeSix.map((task) => task.topicId)).has("decimals"));
-  const ogeNine = getPracticeTasks({ examType: "ОГЭ", examNumber: 9 });
-  assert.ok(
-    new Set(ogeNine.map((task) => task.topicId)).has("linear-equations"),
-  );
-  assert.ok(
-    new Set(ogeNine.map((task) => task.topicId)).has("quadratic-equations"),
-  );
-  assert.ok(new Set(ogeNine.map((task) => task.prototypeId)).size > 1);
-  const baseThirteen = getPracticeTasks({ examType: "ЕГЭ", level: "base", examNumber: 13 });
-  assert.ok(baseThirteen.length >= 5);
-  assert.ok(baseThirteen.every((task) => task.examType[0] === "ЕГЭ" && task.level === "base" &&
-    task.examNumber === 13 && task.topicId === "ege-base-number-13"),
-  "Базовый уровень №13 содержит собственную стереометрию, а не подборку ОГЭ или профиля");
+test("Один номер сохраняет разные авторские подтипы и точные фильтры",()=>{
+ const bank=actualLoad('src/lib/tasks.ts'),taxonomy=actualLoad('src/lib/task-taxonomy.ts');
+ const pool=bank.getPracticeTasks({examType:'ОГЭ',subjectId:'math',examNumber:10});assert.equal(pool.length,83);
+ const groups=new Set(pool.map(t=>taxonomy.getTaskClassification(t.id).subtypeId));assert.ok(groups.size>=8);
+ for(const subtypeId of groups){const filtered=bank.getPracticeTasks({examType:'ОГЭ',subjectId:'math',examNumber:10,subtypeId});assert.ok(filtered.length);assert.ok(filtered.every(t=>taxonomy.getTaskClassification(t.id).subtypeId===subtypeId));}
+ assert.deepEqual(bank.getPracticeTasks({examType:'ЕГЭ',subjectId:'math',level:'base',examNumber:13}),[]);
 });
-
 test("Фундаментальные упражнения без номера не выдаются за экзаменационный формат", () => {
-  const fundamentalIds = [
-    "fraction-subtraction",
-    "fraction-signed",
-    "quadratic-two-roots",
-    "quadratic-opposite-roots",
-    "quadratic-fractional-roots",
-    "triangle-sine-five-twelve",
-    "triangle-sine-eight-fifteen",
-    "probability-die",
-  ];
-  for (const id of fundamentalIds)
-    assert.equal(taskById(id).examNumber, null, id);
+  assert.equal(taskById('fixture-foundation').examNumber,null);
+  assert.equal(getTaskXPScoringRule(taskById('fixture-foundation')),null);
   for (const task of tasks) {
-    const definition = getLegacyExamDefinition({
+    const definition = (task.examYear===2027?getExamDefinition:getLegacyExamDefinition)({
       examType: task.examType[0],
       level: task.level,
       subjectId: task.subjectId,
@@ -954,7 +822,7 @@ test("Практика сохраняет исходную подборку, а 
     examNumber: 9,
   };
   // Keep unloaded shard identities; rendering fetches only the current page.
-  const expected = getPracticeTaskIds({ examType: "ОГЭ", subjectId: "math", examNumber: 9 });
+  const expected = fixtureModule.getPracticeTaskIds({ examType: "ОГЭ", subjectId: "math", examNumber: 9 });
   const initialId = expected[1];
   const session = createPracticeSession("session-1", selection, initialId);
   assert.deepEqual(
@@ -974,8 +842,7 @@ test("Практика сохраняет исходную подборку, а 
   assert.equal(empty.lastPosition, 0);
   assert.equal(empty.selection.examNumber, 19);
   const filteredTopic = {
-    exam: "ЕГЭ",
-    level: "profile",
+    exam: "ОГЭ",
     subjectId: "math",
     mode: "topic",
     topicId: "probability",
@@ -985,8 +852,8 @@ test("Практика сохраняет исходную подборку, а 
   assert.ok(
     practiceTasks(filteredTopic).every(
       (task) =>
-        task.examType[0] === "ЕГЭ" &&
-        task.level === "profile" &&
+        task.examType[0] === "ОГЭ" &&
+        task.level === null &&
         task.topicId === "probability" &&
         task.prototypeId === "classical-probability",
     ),
@@ -1263,41 +1130,13 @@ test("Ссылка каталога читает режим, выбранную 
 });
 
 
-test("Доступны три учебных банка, прежние 16 задач базы остаются в истории без повторной аттестации", () => {
-  assert.deepEqual(
-    getAvailableExamDefinitions().map((definition) => definition.id),
-    ["oge-math", "ege-math-base", "ege-math-profile"],
-  );
-  const base = getExamDefinition({ examType: "ЕГЭ", level: "base" });
-  assert.equal(base.available, true);
-  assert.equal(base.numbers.length, 21);
-  assert.ok(base.numbers.every((number) => number.part === 1 && number.maxPrimaryScore === 1));
-  const oldTask = taskById("decimal-division");
-  const saved = answerEvent("base-historical", oldTask, "60", true, {
-    level: "base", examNumber: 13,
-  });
-  assert.deepEqual(restore([saved]).events, [saved]);
-  const current = getPracticeTasks({ examType: "ЕГЭ", level: "base" });
-  assert.ok(current.length >= 21 * 20, "В новом банке минимум 20 задач на каждый из 21 номера");
-  assert.deepEqual([...new Set(current.map((task) => task.examNumber))].sort((a, b) => a - b),
-    Array.from({ length: 21 }, (_, index) => index + 1));
-  assert.ok(current.every((task) => task.id.startsWith("base-2026-") && task.level === "base"));
-  for (let number = 1; number <= 21; number++) {
-    const pool = current.filter((task) => task.examNumber === number);
-    const rawPool=tasks.filter(t=>t.level==="base"&&t.availability!=="history-only"&&t.examNumber===number);
-    assert.ok(rawPool.length >= 20, `Исходный банк базы №${number} не потерян`);
-    assert.ok(new Set(rawPool.map((task) => task.prototypeId)).size >= 2, `Исходные подтипы базы №${number}`);
-    assert.ok(pool.length>0, `Совместимые задачи базы №${number}`);
-  }
-  const historical = tasks.filter((task) => task.level === "base" && task.availability === "history-only");
-  assert.equal(historical.length, 16);
-  for (const task of historical) {
-    assert.ok(!current.some((entry) => entry.id === task.id));
-    assert.equal(getTaskXPScoringRule(task), null, task.id);
-    assert.equal(task.scoring.maxPrimaryScore, null, task.id);
-  }
+test("Экзаменационные модели доступны, снятая база не выдаётся, история читается",()=>{
+ assert.deepEqual(getAvailableExamDefinitions().map(d=>d.id),['oge-math','ege-math-base','ege-math-profile']);
+ const base=getExamDefinition({examType:'ЕГЭ',level:'base'});assert.equal(base.available,true);assert.equal(base.numbers.length,21);
+ const oldTask=taskById('decimal-division'),saved=answerEvent('base-historical',oldTask,'60',true,{level:'base',examNumber:13});
+ assert.deepEqual(restore([saved]).events,[saved]);assert.deepEqual(getPracticeTasks({examType:'ЕГЭ',level:'base'}),[]);
+ assert.equal(getTaskXPScoringRule(oldTask),null);
 });
-
 test("Предварительные карты различают части, названия, короткие и развёрнутые ответы", () => {
   const oge = getExamDefinition({ examType: "ОГЭ" });
   const profile = getExamDefinition({ examType: "ЕГЭ", level: "profile" });
@@ -1334,34 +1173,23 @@ test("Предварительные карты различают части, �
 });
 
 test("Каждая демозадача содержит версию, часть, формат и честное авторское происхождение", () => {
-  for (const task of tasks) {
-    const definition = getLegacyExamDefinition({ examType: task.examType[0], level: task.level });
-    const number = definition.numbers.find((entry) => entry.number === task.examNumber);
-    assert.equal(task.examVersionId, definition.versionId, task.id);
-    assert.equal(task.part, number?.part ?? null, task.id);
-    assert.equal(task.answerFormat, task.answerRule.type === "self" ? "extended" : task.answerRule.type, task.id);
-    assert.equal(task.source.kind, "author", task.id);
-    assert.match(task.source.label, /Авторск/, task.id);
-    assert.ok(Number.isSafeInteger(task.source.revision) && task.source.revision >= 1);
-    assert.ok(["foundation", "standard", "advanced"].includes(task.difficulty), task.id);
-    if (number?.part === 2) assert.equal(task.difficulty, "advanced");
-    if (!number) assert.equal(task.difficulty, "foundation");
-    assert.equal(task.scoring.status, number ?
-      (task.availability === "history-only" ? "pending-official-verification" : "project-config") : "not-applicable");
-    assert.equal(task.scoring.maxPrimaryScore, task.availability === "history-only" ? null : number?.maxPrimaryScore ?? null);
+  for(const task of actualTasks){
+   const d=actualLoad('src/lib/exams.ts').getExamDefinition({examType:task.examType[0],subjectId:task.subjectId,level:task.level}),slot=d.numbers.find(n=>n.number===task.examNumber);
+   assert.ok(slot);assert.equal(task.examVersionId,d.versionId);assert.equal(task.examYear,d.year);assert.equal(task.part,slot.part);assert.equal(task.answerFormat,'number');assert.equal(task.source.kind,'author');assert.match(task.source.label,/Авторск|авторск/);assert.ok(task.source.revision>=1);assert.equal(task.scoring.maxPrimaryScore,slot.maxPrimaryScore);
   }
   assert.deepEqual(verifiedXPScoringRules, [], "Непрочитанная спецификация не становится проверенной балльной сеткой");
   for (const task of tasks) {
     const rule = getTaskXPScoringRule(task);
+    const origin=loadDemo('src/lib/task-placement.ts').getTaskOrigin(task);
     if (task.examNumber === null || task.availability === "history-only") assert.equal(rule, null, task.id);
     else {
       assert.ok(rule, task.id);
       assert.equal(rule.status, "project-config");
-      assert.equal(rule.examYear, task.examYear);
-      assert.equal(rule.examVersionId, task.examVersionId);
-      assert.equal(rule.examNumber, task.examNumber);
+      assert.equal(rule.examYear, origin.examYear);
+      assert.equal(rule.examVersionId, origin.examVersionId);
+      assert.equal(rule.examNumber, origin.examNumber);
       assert.equal(rule.subjectId, task.subjectId);
-      assert.equal(rule.part, task.part);
+      assert.equal(rule.part, origin.part);
     }
   }
   assert.equal(getTaskXPScoringRule({ ...triangle, part: 2 }), null);
@@ -1648,71 +1476,10 @@ test("Самооценки и исправления XP сохраняются �
   assert.deepEqual(analytics.timeline, []);
 });
 
-test("Все 46 условий независимо пересчитаны: верные ответы принимаются, неверные отвергаются", () => {
-  // These reference results were calculated from the conditions, not read from answerDisplay.
-  const expected = {
-    "triangle-sine": "4/5",
-    "linear-equation": "6",
-    "fraction-addition": "5/8",
-    "probability-balls": "3/10",
-    "percentage-discount": "170",
-    "fraction-subtraction": "7/12",
-    "fraction-signed": "1/6",
-    "decimal-addition": "3.15",
-    "decimal-product": "0.6",
-    "decimal-division": "60",
-    "percentage-jacket": "1200",
-    "percentage-increase": "896",
-    "linear-negative": "-3",
-    "linear-brackets": "11",
-    "quadratic-two-roots": "3;2",
-    "quadratic-opposite-roots": "4;-4",
-    "quadratic-fractional-roots": "1/2;-1",
-    "powers-quotient": "4",
-    "roots-sum": "16",
-    "roots-product": "6",
-    "triangle-sine-five-twelve": "12/13",
-    "triangle-sine-eight-fifteen": "15/17",
-    "probability-die": "1/3",
-    "probability-cards": "1/5",
-    "oge-fraction-sum-terminating": "11/20",
-    "oge-quadratic-larger-root": "3",
-    "oge-probability-even-die": "1/2",
-    "oge-triangle-three-four": "3/5",
-    "ege-base-fraction-sum": "1/2",
-    "ege-base-decimal-difference": "1.15",
-    "ege-base-discount": "850",
-    "ege-base-linear-equation": "5",
-    "ege-base-quadratic-roots": "4;3",
-    "ege-base-powers-quotient": "9",
-    "ege-base-triangle-sine": "3/5",
-    "ege-base-probability-balls": "1/4",
-    "ege-profile-triangle-twelve-nine": "3/5",
-    "ege-profile-triangle-nine-twelve": "4/5",
-    "ege-profile-probability-balls": "1/5",
-    "ege-profile-probability-cards": "1/5",
-    "ege-profile-exponential-two": "3",
-    "ege-profile-exponential-three": "2",
-    "ege-profile-roots-product": "8",
-    "ege-profile-powers-quotient": "9",
-    "ege-profile-fraction-difference": "5/8",
-    "ege-profile-fraction-product": "3/4",
-  };
-  assert.equal(Object.keys(expected).length, 46);
-  assert.deepEqual(Object.keys(expected).sort(), tasks.slice(0, 46).map((task) => task.id).sort());
-  for (const task of tasks.slice(0, 46)) {
-    assertCheck(expected[task.id], task.answerRule, true, true);
-    assertCheck("999999", task.answerRule, true, false);
-    if (task.diagram) {
-      const { adjacent, opposite } = task.diagram;
-      const hypotenuse = Math.sqrt(adjacent ** 2 + opposite ** 2);
-      assert.ok(Number.isInteger(hypotenuse), task.id);
-      assertCheck(`${opposite}/${hypotenuse}`, task.answerRule, true, true);
-      assert.ok(hypotenuse > adjacent && hypotenuse > opposite, task.id);
-    }
-  }
+test("Сохранённые авторские ответы принимаются, близкие неверные ответы отвергаются",()=>{
+ for(const task of actualTasks){assertCheck(task.answerDisplay,task.answerRule,true,true);assertCheck('999999',task.answerRule,true,false);}
+ assert.equal(actualTasks.length,363);
 });
-
 
 test("Хранилище практики переживает перезагрузку с ID проверки, черновиком и открытым разбором", () => {
   assert.equal(practiceStorageKey, "tochka-practice-v1");

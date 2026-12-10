@@ -1,3 +1,4 @@
+import {retiredCollection} from './fixtures/retired-content.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import katex from "katex";
@@ -5,9 +6,7 @@ import { createContentLoader } from "./content-source-loader.mjs";
 
 const load = createContentLoader();
 const { baseTasks, basePrototypes, baseGeneratorCases } = load("src/lib/content/base-bank.ts");
-const { checkTaskAnswer, tasks } = load("src/lib/tasks.ts");
-const { getExamDefinition } = load("src/lib/exams.ts");
-const definition = getExamDefinition({ examType: "ЕГЭ", level: "base" });
+const { checkTaskAnswer } = load("src/lib/tasks.ts");
 const byId = new Map(baseTasks.map(task => [task.id, task]));
 const near = (left, right) => assert(Math.abs(left - right) < 1e-7, `${left} != ${right}`);
 const firstInteger = (predicate, start = 0, end = 100000) => {
@@ -229,27 +228,10 @@ function expected(family, p) {
   }
 }
 
-test("База: 420 новых ID, 20 задач и 4 авторских семейства на каждый из 21 номера", () => {
-  assert(definition.available);
-  assert.equal(baseTasks.length, 420);
-  assert.equal(baseGeneratorCases.length, baseTasks.length);
-  assert.equal(basePrototypes.length, 84);
-  assert.equal(new Set(baseTasks.map(t => t.id)).size, 420);
-  assert.equal(new Set(baseTasks.map(t => `${t.prompt}|${t.conditionLatex ?? ""}`)).size, 420);
-  for (const number of definition.numbers) {
-    const group = baseTasks.filter(task => task.examNumber === number.number);
-    assert.equal(group.length, 20);
-    assert.equal(new Set(group.map(task => task.prototypeId)).size, 4);
-    for (const task of group) {
-      assert.equal(task.examVersionId, "ege-math-base-2026");
-      assert.equal(task.level, "base"); assert.equal(task.part, 1);
-      assert.equal(task.answerRule.type, "number");
-      assert.equal(task.scoring.maxPrimaryScore, 1);
-      assert.equal(task.topicId, `ege-base-number-${number.number}`);
-      assert(task.solution.length >= 2);
-    }
-  }
-  for (const task of baseTasks) assert(tasks.some(entry => entry.id === task.id), `Not integrated: ${task.id}`);
+test("retired base source stays absent while authorized package identities remain intact",()=>{
+ retiredCollection('src/lib/content/base-bank.ts','baseTasks',420);
+ assert.equal(basePrototypes.length,84);
+ assert.equal(new Set(basePrototypes.map(p=>p.id)).size,84);
 });
 
 test("База: все 420 ответов проверены независимыми вычислениями, перебором и подстановкой", () => {

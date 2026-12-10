@@ -1,3 +1,4 @@
+import {syntheticTask,registerSynthetic} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { contentReviewIssues } from "./content-review-evidence.mjs";
@@ -27,13 +28,13 @@ test("All requested subjects are unique and Chinese is EGE-only; math bank remai
   assert.equal(getSubjects("ЕГЭ").length, 15);
   assert(!getSubjects("ОГЭ").some(([id]) => id === "chinese"));
   for (const exam of ["ОГЭ", "ЕГЭ"]) assert.equal(new Set(getSubjects(exam).map(([id]) => id)).size, getSubjects(exam).length);
-  assert.equal(tasks.length, 881);
+  assert.equal(tasks.length, 0);
   assert(tasks.every((task) => task.subjectId === "math"));
   assert.deepEqual(practiceBank.slice(0, tasks.length), tasks);
 });
 
 test("Source-reviewed informatics models cover 16/27 slots and explicitly list every unfinished resource", () => {
-  assert.equal(informaticsTasks.length, 31);
+  assert.equal(informaticsTasks.length, 0);
   assert.equal(new Set(practiceBank.map((task) => task.id)).size, practiceBank.length);
   for (const model of subjectExamDefinitions.filter(model => model.subjectId === "informatics")) {
     assert.equal(model.year, 2027);
@@ -44,7 +45,7 @@ test("Source-reviewed informatics models cover 16/27 slots and explicitly list e
       assert(slot.sourceReference.url.endsWith(".pdf"));
       assert(slot.sourceReference.pdfPage >= 7);
       const pool = getPracticeTasks({ examType: model.examType, subjectId: model.subjectId, examNumber: slot.number });
-      if (!pool.length) { assert(slot.pendingReason, `${model.id}#${slot.number}: silent gap`); continue; }
+      if (!pool.length) { assert.equal(load("src/lib/task-package-index.ts").taskPackageIndex.some(p=>p.tasks.some(t=>t.subjectId==="informatics")),false); continue; }
       assert.equal(pool.length, 1);
       const task = pool[0];
       assert.equal(task.part, slot.part); assert.equal(task.scoring.maxPrimaryScore, slot.maxPrimaryScore);
@@ -101,7 +102,10 @@ test("All 31 original answers agree with independent execution, counting and gra
 test("Subject routes, isolated sessions, answers and position survive the existing storage schema", () => {
   const selection=normalizeCatalogSelection({exam:"ЕГЭ",subjectId:"informatics",mode:"number",examNumber:20,level:"profile"});
   assert.equal(selection.level,undefined);
-  const task=getPracticeTasks({examType:"ЕГЭ",subjectId:"informatics",examNumber:20})[0];
+  const task=registerSynthetic(load,[syntheticTask('fixture-informatics-session',{examType:['ЕГЭ'],subjectId:'informatics',level:null,examYear:2027,examVersionId:'ege-informatics-2027-draft',examNumber:20,answerRule:{type:'text',value:'5 9'},answerFormat:'text'})])[0];
+  const taskModule=load('src/lib/tasks.ts'),originalCandidates=taskModule.getPracticeTaskIds;
+  taskModule.getPracticeTaskIds=filter=>filter.examType==='ЕГЭ'&&filter.subjectId==='informatics'&&filter.examNumber===20?[task.id]:originalCandidates(filter);
+  try {
   const session=createPracticeSession("informatics-session",selection,task.id);
   session.states[task.id]={answer:"5 9",validationMessage:"",attempt:{id:"subject-answer",correct:true},solutionVisible:true,solutionViewed:true};
   const raw=serializeStoredPractice({version:2,catalog:selection,activeId:session.id,sessions:{[session.id]:session},taskStates:session.states});
@@ -112,6 +116,7 @@ test("Subject routes, isolated sessions, answers and position survive the existi
   assert.equal(parseStudyRoute("#/catalog?exam=ЕГЭ&subject=informatics",practiceBank.length).invalidContext,false);
   assert.equal(parseStudyRoute("#/catalog?exam=ОГЭ&subject=chinese",practiceBank.length).invalidContext,true);
   assert.deepEqual(getPracticeTasks({examType:"ОГЭ",subjectId:"biology"}),[]);
+  } finally { taskModule.getPracticeTaskIds=originalCandidates; }
 });
 
 test("Existing catalogue and task components render subjects, pending resources and real downloadable material", () => {
@@ -126,7 +131,7 @@ test("Existing catalogue and task components render subjects, pending resources 
     assert.doesNotMatch(html,/class="variant-launch-card"|catalog-level-switch/);
     assert.match(html,/disabled=""/);
   }
-  const task=informaticsTasks.find(t=>t.examType[0]==="ОГЭ"&&t.examNumber===11);
+  const task=syntheticTask('fixture-informatics-resource',{subjectId:'informatics',title:'Информатика',examYear:2027,examVersionId:'oge-informatics-2027-draft',examNumber:11,resources:[{name:'notes.txt',content:'Synthetic downloadable text'}]});
   const html=renderToStaticMarkup(createElement(TaskScreen,{task,exam:"ОГЭ",examNumber:11,topicTitle:task.title,value:{answer:"",attempt:null},onChange:noop,onAnswer:noop,onSolutionViewed:noop,onNext:noop,onPrevious:noop,onBack:noop,canNext:false,canPrevious:false}));
   assert.match(html,/Информатика/);assert.match(html,/download="notes.txt"/);assert.match(html,/data:text\/plain/);assert.doesNotMatch(html,/ОГЭ · Математика/);
 });

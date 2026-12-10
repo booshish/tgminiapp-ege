@@ -1,10 +1,11 @@
+import {hydrateCurrentBank} from './fixtures/current-bank.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createContentLoader} from './content-source-loader.mjs';
 const load=createContentLoader();
 const {emptyLearningState,parseLearningState}=load('src/lib/learning-events.ts');
 const {appendCheckedAnswer,appendPracticeSkip}=load('src/lib/learning-mutations.ts');
-const {practiceBank}=load('src/lib/tasks.ts');
+const practiceBank=await hydrateCurrentBank(load);
 const {practiceAttemptStatus}=load('src/lib/practice-attempts.ts');
 const {currentlySolved,lastSuccessfulSolution}=load('src/lib/task-repetition.ts');
 const {practiceStatuses,visiblePracticeIds}=load('src/lib/practice-view.ts');

@@ -1,3 +1,4 @@
+import {syntheticTask} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -6,6 +7,10 @@ import { contentFingerprint, contentReviewIssues, readContentReviewManifest } fr
 
 const load = createContentLoader();
 const content = loadContent();
+const fixture=syntheticTask();
+const fixtureManifest=()=>({ ...readContentReviewManifest(), records:[...readContentReviewManifest().records,
+ {kind:'task',id:fixture.id,contentSha256:contentFingerprint(fixture),reviewScope:'expansion-automated-checks',evidence:fixture.publication.validation.evidence}] });
+const testedContent={...content,tasks:[fixture]};
 const { originalPublication } = load("src/lib/content/original-publication.ts");
 const { getPublicationDecision } = load("src/lib/content-publication.ts");
 const { reviewedOriginalIds } = load("src/lib/content/original-publication-ids.ts");
@@ -34,7 +39,7 @@ test("an arbitrary new ID and a known ID in a different collection remain unrevi
 });
 
 test("mutations to actual task conditions, answers, solutions, scoring and revision invalidate review", () => {
-  const original = content.tasks.find((task) => task.answerRule.type === "number");
+  const original = fixture;
   for (const mutate of [
     (task) => { task.prompt += " Изменённое условие."; },
     (task) => { task.answerRule.value = "99999"; },
@@ -44,7 +49,7 @@ test("mutations to actual task conditions, answers, solutions, scoring and revis
   ]) {
     const changed = structuredClone(original);
     mutate(changed);
-    const issues = contentReviewIssues({ ...content, tasks: content.tasks.map((task) => task.id === changed.id ? changed : task) });
+    const issues = contentReviewIssues({ ...content, tasks: testedContent.tasks.map((task) => task.id === changed.id ? changed : task) }, fixtureManifest());
     assert.ok(issues.includes(`stale content review: task:${original.id}`));
   }
 });
@@ -64,22 +69,22 @@ test("enriched theory examples and control answers are part of the reviewed cont
 });
 
 test("missing/duplicate reviews, copied publication metadata and changed evidence fail closed", () => {
-  const original = content.tasks[0];
+  const original = fixture;
   const copied = { ...original, id: "never-reviewed-new-task" };
-  assert.ok(contentReviewIssues({ ...content, tasks: [...content.tasks, copied] }).includes("unreviewed content: task:never-reviewed-new-task"));
-  const missing = readContentReviewManifest();
+  assert.ok(contentReviewIssues({ ...content, tasks: [...testedContent.tasks, copied] }).includes("unreviewed content: task:never-reviewed-new-task"));
+  const missing = fixtureManifest();
   missing.records = missing.records.filter((record) => record.id !== original.id);
-  assert.ok(contentReviewIssues(content, missing).includes(`unreviewed content: task:${original.id}`));
-  const duplicated = readContentReviewManifest();
+  assert.ok(contentReviewIssues(testedContent, missing).includes(`unreviewed content: task:${original.id}`));
+  const duplicated = fixtureManifest();
   duplicated.records.push(duplicated.records[0]);
-  assert.ok(contentReviewIssues(content, duplicated).some((issue) => issue.startsWith("duplicate content review:")));
+  assert.ok(contentReviewIssues(testedContent, duplicated).some((issue) => issue.startsWith("duplicate content review:")));
   const changed = structuredClone(original);
   changed.publication.validation.evidence = ["scripts/test-unrelated.mjs"];
-  assert.ok(contentReviewIssues({ ...content, tasks: content.tasks.map((task) => task.id === original.id ? changed : task) }).includes(`content review evidence mismatch: task:${original.id}`));
+  assert.ok(contentReviewIssues({ ...content, tasks: testedContent.tasks.map((task) => task.id === original.id ? changed : task) }, fixtureManifest()).includes(`content review evidence mismatch: task:${original.id}`));
 });
 
 test("fingerprint is independent of key order/publication metadata, preserves mathematical content", () => {
-  const original = content.tasks[0];
+  const original = fixture;
   const reordered = Object.fromEntries(Object.entries(original).reverse());
   assert.equal(contentFingerprint(reordered), contentFingerprint(original));
   assert.equal(contentFingerprint({ ...original, publication: { releaseStatus: "draft" } }), contentFingerprint(original));

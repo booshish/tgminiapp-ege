@@ -1,10 +1,11 @@
+import {completeMockBank} from './fixtures/current-bank.mjs';
+import {verifyRetiredBank} from './verify-retired-bank.mjs';
+import {publishedCorpus} from './import-tasks.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createHash } from "node:crypto";
 import { createContentLoader, projectRoot } from "./content-source-loader.mjs";
-import { contentFingerprint } from "./content-review-evidence.mjs";
 import { examMigrationReport } from "./exam-migration-report.mjs";
 const load=createContentLoader(),old=createContentLoader({revision:"bb955610022931b4210e8f133c0a17137813ae76"});
 const source=load("src/lib/tasks.ts"),{getTaskView,getTaskOrigin}=load("src/lib/task-placement.ts");
@@ -14,23 +15,15 @@ const start=Date.parse("2026-10-27T12:00:00Z");
 
 test("all 30 active draft models: 825 consecutive slots, parts, formats, durations and exact primary totals",()=>{
   const report=examMigrationReport();assert.equal(report.directions.length,30);assert.equal(report.totals.positions,825);assert.equal(report.totals.officiallyChanged,6);
-  assert.equal(report.totals.newlyHeld,5);assert.equal(report.newTasks,0);
+  assert.equal(report.totals.newlyHeld,0);assert.equal(report.newTasks,0);
   for(const d of report.directions){assert.ok(d.version.includes("2027-draft"));assert.ok(d.durationMinutes||d.sessions.length);assert.equal(d.status,"2027-draft-numbered-plan-reviewed-not-full-rubric-certification");}
   const p=current();assert.equal(p.numbers.length,20);assert.equal(p.maxPrimaryScore,33);assert.equal(p.durationMinutes,235);
   assert.deepEqual(p.numbers.map(n=>n.part),[...Array(13).fill(1),...Array(7).fill(2)]);
   assert.deepEqual(p.numbers.map(n=>n.maxPrimaryScore),[...Array(13).fill(1),2,3,2,2,3,4,4]);
 });
-test("all authored task bodies, IDs, order, answer keys and 124 immutable shards match the previous release",()=>{
-  assert.equal(source.practiceBank.length,1816);
-  const previous=old("src/lib/tasks.ts").practiceBank;
-  assert.deepEqual(source.practiceBank.map(t=>t.id),previous.map(t=>t.id));
-  source.practiceBank.forEach((t,i)=>assert.equal(contentFingerprint(t),contentFingerprint(previous[i]),t.id));
-  const index=load("src/lib/task-package-index.ts").taskPackageIndex;
-  const priorIndex=old("src/lib/task-package-index.ts").taskPackageIndex;
-  assert.deepEqual(index.slice(0,priorIndex.length),priorIndex);
-  assert.equal(priorIndex.length,124);let count=0;
-  for(const p of priorIndex){const bytes=readFileSync(resolve(projectRoot,"public/task-packages",p.file));assert.equal(createHash("sha256").update(bytes).digest("hex"),p.sha256);count+=JSON.parse(bytes).length;}
-  assert.equal(count,151);
+test("retirement preserves exactly the authorized payloads and excludes former shards",()=>{
+  assert.equal(verifyRetiredBank().preserved,363);
+  assert.equal(source.practiceBank.length,0);
 });
 test("profile placement uses skills: extrema→9, functions→12; extended finance never masquerades as short №13",()=>{
   for(const t of source.tasks.filter(t=>t.level==="profile"&&t.examNumber!==null)){
@@ -63,43 +56,48 @@ test("XP/journal retain the original identity and deduplicate checks despite pre
     assert.deepEqual(parseLearningState(JSON.stringify(b.state)),b.state);
   }
 });
-test("numbered drafts migrate by stable ID once; archived finance drafts remain accessible but not current practice",()=>{
-  const {parseStoredPractice,serializeStoredPractice}=load("src/lib/practice-storage.ts"),{emptyTaskState,findRecentPracticeSession}=load("src/lib/practice.ts");
+test("retired numbered drafts survive storage migration without reopening removed tasks",()=>{
+  const storage=load('src/lib/practice-storage.ts'),p=load('src/lib/practice.ts');
+  const placements=load('src/lib/content/placements-2027.ts').placements2027;
   for(const number of [6,12,16,19]){
-    const t=source.tasks.find(t=>t.level==="profile"&&t.examNumber===number),view=getTaskView(t);
-    const selection={exam:"ЕГЭ",subjectId:"math",level:"profile",mode:"number",examNumber:number,part:t.part};
-    const draft={...emptyTaskState(),answer:t.answerRule.type==="self"?"":"-",selfWork:"Сохранённое решение",selfDraftScore:1};
-    const session={id:`saved-${number}`,selection,taskIds:[t.id],lastTaskId:t.id,lastPosition:0,states:{}};
-    const parsed=parseStoredPractice(JSON.stringify({version:2,catalog:selection,sessions:{[session.id]:session},activeId:session.id,taskStates:{[t.id]:draft}}));
-    assert.equal(parsed.sessions[session.id].lastTaskId,t.id);assert.equal(parsed.taskStates[t.id].answer,draft.answer);
-    if(number===16){assert.equal(parsed.sessions[session.id].historicalContext,true);assert.equal(parsed.taskStates[t.id].selfWork,draft.selfWork);assert.equal(findRecentPracticeSession(parsed.sessions,selection),undefined);}
-    else {assert.equal(parsed.sessions[session.id].selection.examNumber,view.examNumber);assert.equal(parsed.catalog.examNumber,view.examNumber);}
-    assert.deepEqual(parseStoredPractice(serializeStoredPractice(parsed)),parsed);
+    const entry=Object.entries(placements).find(([,v])=>v.sourceVersion==='ege-math-profile-2026'&&v.sourceNumber===number);assert.ok(entry);
+    const [id]=entry,selection={exam:'ЕГЭ',subjectId:'math',level:'profile',mode:'number',examNumber:number};
+    const draft={...p.emptyTaskState(),answer:'-',selfWork:'Сохранённое решение',selfDraftScore:1};
+    const session={id:`saved-${number}`,selection,taskIds:[id],lastTaskId:id,lastPosition:0,states:{}};
+    let saved={version:2,catalog:selection,sessions:{[session.id]:session},activeId:session.id,taskStates:{[id]:draft}};
+    for(let i=0;i<3;i++){
+      saved=storage.parseStoredPractice(storage.serializeStoredPractice(saved));
+      assert.deepEqual(saved.taskStates[id],draft);assert.deepEqual(saved.sessions[session.id].taskIds,[]);
+      assert.equal(p.findRecentPracticeSession(saved.sessions,selection),undefined);
+    }
   }
 });
 test("historical 19-question attempt preserves IDs, deadline, answers and self-score after active migration",()=>{
   const d=exams.getLegacyExamDefinition({examType:"ЕГЭ",subjectId:"math",level:"profile"});
-  let session=engine.createMockSession("historical-profile",d,source.tasks,[],start,1);
+  const fixtureBank=completeMockBank([d]);
+  let session=engine.createMockSession("historical-profile",d,fixtureBank,[],start,1);
   session=engine.updateMockAnswer(session,session.taskIds[0],"3",start+100);
-  const restored=engine.parseMockState(JSON.stringify({version:1,activeId:session.id,sessions:[session]}),source.tasks,exams.historicalExamDefinitions).sessions[0];
+  const restored=engine.parseMockState(JSON.stringify({version:1,activeId:session.id,sessions:[session]}),fixtureBank,exams.historicalExamDefinitions).sessions[0];
   assert.deepEqual(restored.taskIds,session.taskIds);assert.equal(restored.taskIds.length,19);assert.equal(restored.deadline,session.deadline);assert.deepEqual(restored.answers,session.answers);
-  const finished=engine.finishMockSession(restored,source.tasks,start+1000);
-  const extended=source.tasks.find(t=>t.id===finished.taskIds[15]);
+  const finished=engine.finishMockSession(restored,fixtureBank,start+1000);
+  const extended=fixtureBank.find(t=>t.id===finished.taskIds[15]);
   const graded=engine.setMockSelfScore({...finished,revealedTaskIds:[extended.id]},extended,1);
-  const reloaded=engine.parseMockState(JSON.stringify({version:1,activeId:graded.id,sessions:[graded]}),source.tasks,exams.historicalExamDefinitions).sessions[0];
+  const reloaded=engine.parseMockState(JSON.stringify({version:1,activeId:graded.id,sessions:[graded]}),fixtureBank,exams.historicalExamDefinitions).sessions[0];
   assert.deepEqual(reloaded.selfScores,graded.selfScores);assert.equal(reloaded.examVersionId,d.versionId);
 });
-test("current base has five complete 21-task/180-minute variants; incomplete profile/OGE cannot start as full 2027 exams",()=>{
-  const base=current("base"),variants=engine.getMockVariants(base,source.tasks);
-  assert.equal(variants.length,5);
-  const session=engine.createMockSession("current-base",base,source.tasks,[],start,1);
+test("incomplete live banks cannot start full variants; a full base fixture preserves duration and reload",()=>{
+  const live=publishedCorpus();
+  for(const d of [current('base'),current(),current(null,'ОГЭ')]){
+    assert.equal(engine.getMockCoverage(d,live).canStart,false);assert.deepEqual(engine.getMockVariants(d,live),[]);
+    assert.throws(()=>engine.createMockSession('incomplete',d,live,[],start));
+  }
+  const base=current('base'),fixtureBank=completeMockBank([base]);
+  const variants=engine.getMockVariants(base,fixtureBank);assert.equal(variants.length,5);
+  const session=engine.createMockSession('synthetic-base',base,fixtureBank,[],start,1);
   assert.equal(session.taskIds.length,21);assert.equal(session.durationMinutes,180);
-  const view=source.getPracticeBankView();assert.deepEqual(session.taskIds.map(id=>view.find(t=>t.id===id).examNumber),Array.from({length:21},(_,i)=>i+1));
-  const restored=engine.parseMockState(JSON.stringify({version:1,activeId:session.id,sessions:[session]}),source.tasks,exams.historicalExamDefinitions).sessions[0];assert.deepEqual(restored,session);
-  let answered=session;for(const id of session.taskIds)answered=engine.updateMockAnswer(answered,id,view.find(t=>t.id===id).answerRule.value,start+1);
-  const finished=engine.finishMockSession(answered,source.tasks,start+100);
-  assert.equal(engine.mockScoreSummary(finished,source.tasks).total,21);
-  for(const d of [current(),current(null,"ОГЭ")]){assert.equal(engine.getMockCoverage(d,source.tasks).canStart,false);assert.equal(engine.getMockVariants(d,source.tasks).length,0);assert.throws(()=>engine.createMockSession("incomplete",d,source.tasks,[],start));}
+  const restored=engine.parseMockState(JSON.stringify({version:1,activeId:session.id,sessions:[session]}),fixtureBank,exams.historicalExamDefinitions).sessions[0];assert.deepEqual(restored,session);
+  let answered=session;for(const id of session.taskIds)answered=engine.updateMockAnswer(answered,id,fixtureBank.find(t=>t.id===id).answerDisplay,start+1);
+  assert.equal(engine.mockScoreSummary(engine.finishMockSession(answered,fixtureBank,start+100),fixtureBank).total,21);
 });
 test("theory keeps bookmark/material IDs and bodies but moves number bindings; no fake random-variable article",()=>{
   const theory=load("src/lib/theory.ts"),prior=old("src/lib/theory.ts");
@@ -109,32 +107,30 @@ test("theory keeps bookmark/material IDs and bodies but moves number bindings; n
   }
   assert.equal(theory.getPublishedTheoryTopics().some(t=>t.level==="profile"&&t.examNumbers?.includes(6)),false);
 });
-test("bookmarks to newly held finance survive; they do not become current recommendation candidates",()=>{
-  const {resolveBookmark,isAvailableTask}=load("src/lib/study-tools.ts");
-  const task=source.tasks.find(t=>t.level==="profile"&&t.examNumber===16),view=getTaskView(task);
-  assert.equal(isAvailableTask(view),false);
-  assert.equal(resolveBookmark({kind:"task",itemId:task.id,examType:"ЕГЭ"},{tasks:[view],topics:[]}).id,task.id);
-  const {createPracticeSession}=load("src/lib/practice.ts");
-  assert.deepEqual(createPracticeSession("archived-open",{exam:"ЕГЭ",subjectId:"math",level:"profile",mode:"topic",topicId:task.topicId},task.id).taskIds,[task.id]);
+test("retired finance bookmarks remain stored but cannot resolve or become practice candidates",()=>{
+  const tools=load('src/lib/study-tools.ts');
+  const placements=load('src/lib/content/placements-2027.ts').placements2027;
+  const [id]=Object.entries(placements).find(([,v])=>v.sourceVersion==='ege-math-profile-2026'&&v.sourceNumber===16);
+  const bookmark={key:`task:${id}`,kind:'task',itemId:id,examType:'ЕГЭ',createdAt:'2026-10-27T12:00:00.000Z'};
+  const catalog={tasks:[],topics:[]};let state={version:2,bookmarks:[bookmark]};
+  for(let i=0;i<3;i++){state=tools.parseStudyToolsState(JSON.stringify(state),catalog);assert.deepEqual(state.bookmarks,[bookmark]);assert.equal(tools.resolveBookmark(bookmark,catalog),undefined);}
+  assert.equal(source.getPracticeTaskIds({examType:'ЕГЭ',subjectId:'math',level:'profile'}).includes(id),false);
 });
 test("new 2027 metadata is supported; unreviewed legacy IDs cannot bypass the crosswalk",()=>{
   const {getMetadataPlacement}=load("src/lib/task-placement.ts");
   assert.equal(getMetadataPlacement({id:"unreviewed-legacy",subjectId:"math",examNumber:16}).available,false);
   assert.deepEqual(getMetadataPlacement({id:"future-reviewed-2027",subjectId:"math",examNumber:6,examYear:2027,examVersionId:"ege-math-profile-2027-draft"}),{number:6,available:true});
 });
-test("lazy loading selects relocated package by current number and still validates the original immutable bytes",async()=>{
-  const fresh=createContentLoader(),bank=fresh("src/lib/tasks.ts"),{ensureTaskPackages}=fresh("src/lib/task-packages.ts");
-  const original=globalThis.fetch,requests=[];
-  globalThis.fetch=async url=>{requests.push(url);return new Response(readFileSync(resolve(projectRoot,"public",String(url).replace(/^\//,"")),"utf8"));};
-  try {
-    const filter={examType:"ЕГЭ",subjectId:"informatics",examNumber:13};
-    const count=bank.getPracticeTaskCount(filter);await ensureTaskPackages(filter);
-    const raw=bank.practiceBank.find(t=>t.id==="multi-subject-20261026-25");assert.ok(raw);assert.equal(raw.examNumber,23);
-    assert.equal(bank.getPracticeTasks(filter).find(t=>t.id===raw.id).examNumber,13);assert.equal(bank.getPracticeTasks({...filter,examNumber:23}).some(t=>t.id===raw.id),false);
-    assert.equal(bank.getPracticeTaskCount(filter),count);assert.equal(bank.getPracticeTasks(filter).length,count);const before=requests.length;await ensureTaskPackages(filter);assert.equal(requests.length,before);
-    const firstMathRequest=requests.length;await ensureTaskPackages({examType:"ЕГЭ",subjectId:"math",level:"profile",examNumber:7});
-    const profilePackages=fresh("src/lib/task-package-index.ts").taskPackageIndex.filter(p=>requests.slice(firstMathRequest).some(url=>String(url).endsWith(p.file)));
-    assert.ok(profilePackages.length>0);assert.ok(profilePackages.every(p=>p.tasks.every(t=>t.subjectId==="math"&&t.level==="profile")));
-    assert.ok(bank.getPracticeTasks({examType:"ЕГЭ",subjectId:"math",level:"profile",examNumber:7}).some(t=>t.originExam?.examNumber===6));
-  }finally{globalThis.fetch=original;}
+test("lazy loading excludes removed directions and loads retained current-number packages once",async()=>{
+ const fresh=createContentLoader(),bank=fresh('src/lib/tasks.ts'),packages=fresh('src/lib/task-packages.ts');
+ const original=globalThis.fetch,requests=[];
+ globalThis.fetch=async url=>{requests.push(String(url));return new Response(readFileSync(resolve(projectRoot,'public',String(url).replace(/^\//,'')),'utf8'));};
+ try{
+  await packages.ensureTaskPackages({examType:'ЕГЭ',subjectId:'informatics',examNumber:13});assert.deepEqual(requests,[]);
+  const filter={examType:'ОГЭ',subjectId:'math',examNumber:10},count=bank.getPracticeTaskCount(filter);
+  assert.equal(count,83);await packages.ensureTaskPackages(filter);
+  assert.equal(bank.getPracticeTasks(filter).length,count);
+  assert.ok(requests.length>0);assert.ok(requests.every(url=>url.includes('-n10-')));
+  const fetched=requests.length;await packages.ensureTaskPackages(filter);assert.equal(requests.length,fetched);
+ }finally{globalThis.fetch=original;}
 });

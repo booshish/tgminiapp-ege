@@ -1,3 +1,4 @@
+import {completeMockBank,registerSynthetic,syntheticTask} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createContentLoader } from "./content-source-loader.mjs";
@@ -194,8 +195,8 @@ test("номерные варианты покрывают каждый номе
   }
 });
 
-test("реальный банк предлагает пять полных вариантов без повторения задач между номерами вариантов", () => {
-  const { tasks: realBank } = load("src/lib/tasks.ts");
+test("синтетический полный банк предлагает пять вариантов без повторения задач между номерами вариантов", () => {
+  const realBank=registerSynthetic(load,completeMockBank(definitions));
   for (const definition of definitions) {
     const variants = getMockVariants(definition, realBank);
     assert.equal(variants.length, 5, definition.id);
@@ -313,7 +314,7 @@ test("повреждённые длительности, небезопасны�
 });
 
 test("повтор полного номерного варианта не начисляет XP или серию повторно ни в одном экзамене", () => {
-  const { tasks: realBank } = load("src/lib/tasks.ts");
+  const realBank=registerSynthetic(load,completeMockBank(definitions));
   const { appendCheckedAnswer } = load("src/lib/learning-mutations.ts");
   const { emptyLearningState, parseLearningState } = load("src/lib/learning-events.ts");
   const { emptyGameState, getGameSummary } = load("src/lib/gamification.ts");
@@ -383,7 +384,8 @@ test("новые номерные варианты требуют десятич
 });
 
 test("последовательность цифр в ОГЭ №19 проверяется как строка без числовой нормализации", () => {
-  const { tasks: realBank, checkTaskAnswer } = load("src/lib/tasks.ts");
+  const { checkTaskAnswer } = load('src/lib/tasks.ts');
+  const realBank=[syntheticTask('fixture-digit-sequence',{examNumber:19,answerRule:{type:'number',value:'13'},answerFormat:'number',examEntryFormat:'digit-sequence'})];
   const task = realBank.find((entry) => entry.examType[0] === "ОГЭ" && entry.examNumber === 19 && entry.examEntryFormat === "digit-sequence");
   assert.ok(task);
   const expected = task.answerRule.value;

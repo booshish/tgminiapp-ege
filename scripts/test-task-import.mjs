@@ -1,3 +1,4 @@
+import {hydrateCurrentBank} from './fixtures/current-bank.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
@@ -7,7 +8,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { createContentLoader, projectRoot } from "./content-source-loader.mjs";
 import { importTasks, structuralIssues } from "./import-tasks.mjs";
 import { contentFingerprint } from "./content-review-evidence.mjs";
-const { practiceBank } = createContentLoader()("src/lib/tasks.ts");
+const practiceBank = await hydrateCurrentBank(createContentLoader());
 const base = practiceBank.find((t) => t.answerRule.type === "number");
 function fixture(i) {
   const t = structuredClone(base);

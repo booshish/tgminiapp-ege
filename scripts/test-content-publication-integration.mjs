@@ -1,3 +1,4 @@
+import {publishedCorpus} from './import-tasks.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -20,7 +21,7 @@ test("public content records explicit provenance; seed rejects unknown, draft an
     (task) => { task.publication.validation.evidence = ["scripts/../../package.json"]; },
     (task) => { task.publication.validation.status = "requires-expert-review"; },
   ]) {
-    const tasks = structuredClone(content.tasks);
+    const tasks = structuredClone(publishedCorpus());
     mutate(tasks[0]);
     assert.throws(() => exportSeed({ ...content, tasks }), /Seed blocked/);
   }
@@ -54,19 +55,19 @@ test("draft staging does not waive unknown rights or allow guessed exam fields",
   }
 });
 
-test("foundation enrichments keep historical task IDs, article IDs and give 16 additional examples and 16 control questions", () => {
+test("retirement preserves articles, examples and control questions while historic task IDs stay absent", () => {
   const baseline = JSON.parse(readFileSync(new URL("../docs/math-expansion-baseline.json", import.meta.url), "utf8"));
-  assert.equal(content.tasks.length, 881);
+  assert.equal(content.tasks.length, 0);
   assert.equal(content.theoryTopics.length, 73);
   assert.equal(content.theoryTopics.filter((topic) => topic.level !== "base").reduce((sum, topic) => sum + topic.examples.length, 0), 120);
   const enriched = content.theoryTopics.filter((topic) => topic.learningChecks);
   assert.equal(enriched.length, 8);
   assert.equal(enriched.reduce((sum, topic) => sum + topic.learningChecks.checks.length, 0), 16);
   assert.equal(baseline.revision.startsWith("ca6389a"), true);
-  assert.equal(new Set(content.tasks.map((task) => task.id)).size, 881);
+  assert.equal(new Set(publishedCorpus().map((task) => task.id)).size, 363);
   const before = loadContent({ revision: baseline.revision });
-  assert.deepEqual(content.tasks.slice(0, 448).map((task) => task.id), before.tasks.map((task) => task.id));
-  assert.deepEqual(content.tasks.slice(0, 448).map((task) => task.answerRule), before.tasks.map((task) => task.answerRule));
+  for(const task of before.tasks) assert.equal(publishedCorpus().some(t=>t.id===task.id),false);
+  assert.deepEqual(content.tasks, []);
   assert.deepEqual(content.theoryTopics.slice(0, 52).map((topic) => [topic.id, topic.materialId]), before.theoryTopics.map((topic) => [topic.id, topic.materialId]));
   for (const oldTopic of before.theoryTopics) {
     const topic = content.theoryTopics.find((item) => item.id === oldTopic.id);

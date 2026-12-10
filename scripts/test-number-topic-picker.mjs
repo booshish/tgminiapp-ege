@@ -5,7 +5,7 @@ import { createContentLoader } from "./content-source-loader.mjs";
 const load = createContentLoader();
 const taxonomy = load("src/lib/task-taxonomy.ts");
 const tasks = load("src/lib/tasks.ts");
-const selected = { examType: "ЕГЭ", subjectId: "math", level: "profile", examNumber: 9 };
+const selected = { examType: "ОГЭ", subjectId: "math", examNumber: 10 };
 
 test("theme options expose only populated reviewed classifications, with exact metadata counts", () => {
   const options = taxonomy.getNumberTaxonomyOptions(selected);
@@ -41,7 +41,7 @@ test("topic/subtopic/source facets compose and All themes preserves only provena
 test("unreviewed and empty positions keep the general bank without invented detailed categories", () => {
   const russian = { examType: "ЕГЭ", subjectId: "russian", examNumber: 4 };
   const unreviewed = taxonomy.getNumberTaxonomyOptions(russian);
-  assert.ok(unreviewed.total > 0);
+  assert.equal(unreviewed.total, 0);
   assert.equal(unreviewed.matching, tasks.getPracticeTaskCount(russian));
   assert.equal(unreviewed.needsReview, unreviewed.total);
   assert.deepEqual([unreviewed.topics, unreviewed.subtopics, unreviewed.subtypes], [[], [], []]);

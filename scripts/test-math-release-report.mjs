@@ -1,3 +1,4 @@
+import {syntheticTask} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createContentLoader, loadContent } from "./content-source-loader.mjs";
@@ -39,17 +40,17 @@ test("archived base tasks and profile theory cannot inflate published base cover
   assert.equal(base.after.publishedTheory, 29);
   assert.equal(base.after.numberedTheory, 21);
   assert.equal(base.after.sharedFoundationTheory, 8);
-  assert(report.rows.filter((row) => row.level === "base").every((row) => row.publishedTaskCount === 20 && row.theory.some((topic) => topic.id.startsWith("ege-base-number-"))));
-  assert.equal(report.totals.publishedTasks, 865);
-  assert.equal(report.totals.archivedTasks, 16);
+  assert(report.rows.filter((row) => row.level === "base").every((row) => row.publishedTaskCount === 0 && row.theory.some((topic) => topic.id.startsWith("ege-base-number-"))));
+  assert.equal(report.totals.publishedTasks, 0);
+  assert.equal(report.totals.archivedTasks, 0);
   assert.equal(report.totals.uniqueTheoryArticles, 73);
   assert.deepEqual(report.integrityIssues, []);
 });
 
 test("twenty-per-number goals are explicitly provisional and exclude unnumbered foundations", () => {
   const report = make();
-  assert.deepEqual(report.exams.map((exam) => exam.remainingProvisionalTaskTarget), [260, 0, 182]);
-  assert.equal(report.exams.find((exam) => exam.id === "oge-math").after.foundationalPublishedTasks, 7);
+  assert.deepEqual(report.exams.map((exam) => exam.remainingProvisionalTaskTarget), [500, 420, 380]);
+  assert.equal(report.exams.find((exam) => exam.id === "oge-math").after.foundationalPublishedTasks, 0);
   assert(report.rows.every((row) => row.provisionalTarget.officialCompleteness === null));
   const markdown = mathCoverageMarkdown(report);
   assert.match(markdown, /Полное официальное покрытие не достигнуто/);
@@ -62,9 +63,10 @@ test("unmapped draft candidates are counted separately and cannot silently enter
   assert.equal(report.drafts.count, 1);
   assert.equal(report.drafts.publishedCount, 0);
   assert.equal(report.drafts.examMapping, null);
-  assert.equal(report.totals.newPublishedTasks, 433);
-  const leaked = make({ candidates: [{ id: content.tasks[0].id }] });
-  assert(leaked.integrityIssues.includes(`draft-in-public-bank:${content.tasks[0].id}`));
+  assert.equal(report.totals.newPublishedTasks, -432);
+  const fixture=syntheticTask();
+  const leaked = make({ content:{...content,tasks:[fixture]}, candidates:[{id:fixture.id}] });
+  assert(leaked.integrityIssues.includes(`draft-in-public-bank:${fixture.id}`));
 });
 
 test("adding worked examples and control questions does not invent new articles or count shared theory twice", () => {

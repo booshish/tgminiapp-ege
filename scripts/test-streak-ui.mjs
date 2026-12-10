@@ -1,3 +1,4 @@
+import {syntheticTask,registerSynthetic} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement } from "react";
@@ -11,10 +12,10 @@ const { CatalogScreen } = load("src/components/screens/catalog-screen.tsx");
 const { emptyLearningState, parseLearningState } = load("src/lib/learning-events.ts");
 const { appendCheckedAnswer } = load("src/lib/learning-mutations.ts");
 const { getGameSummary } = load("src/lib/gamification.ts");
-const { tasks } = load("src/lib/tasks.ts");
+const tasks = registerSynthetic(load,[syntheticTask('fixture-streak-one'),syntheticTask('fixture-streak-two')]);
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 const noop = () => {};
-const first = tasks.find((task) => task.id === "triangle-sine");
+const first = tasks.find((task) => task.id === "fixture-streak-one");
 const second = tasks.find((task) => task.part === 1 && task.id !== first.id && task.answerRule.type === "number");
 const answer = (state, task, id) => appendCheckedAnswer(state, task, task.answerRule.value, true, id, false, "2026-10-21T12:00:00.000Z").state;
 

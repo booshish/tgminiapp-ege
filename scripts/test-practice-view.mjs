@@ -1,14 +1,16 @@
+import {hydrateCurrentBank, syntheticTask, registerSynthetic} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createContentLoader,projectRoot } from "./content-source-loader.mjs";
 Date.now=()=>Date.parse('2026-10-28T12:02:00.000Z');
-const load=createContentLoader(),view=load("src/lib/practice-view.ts"),bank=load("src/lib/tasks.ts"),practice=load("src/lib/practice.ts");
+const load=createContentLoader(),view=load("src/lib/practice-view.ts"),practice=load("src/lib/practice.ts");
 const {emptyLearningState}=load("src/lib/learning-events.ts"),{emptyGameState,recordSelfAssessment}=load("src/lib/gamification.ts");
 const {appendCheckedAnswer}=load("src/lib/learning-mutations.ts"),{getTaskXPScoringRule}=load("src/lib/exam-scores.ts");
 const fresh=()=>({...emptyLearningState,events:[],legacyRecords:[],game:emptyGameState()});
-const task=bank.tasks.find(t=>t.id==="triangle-sine");
+await hydrateCurrentBank(load);
+const task=registerSynthetic(load,[syntheticTask('fixture-view')])[0];
 
 test("viewing, skipping, drafts and wrong answers do not complete tasks or mutate learning/XP",()=>{
   const state=fresh(),before=JSON.stringify(state);
@@ -31,7 +33,7 @@ test("undated legacy results remain in history but are available for repetition"
   assert.equal(view.practiceStatus(view.practiceStatuses(fresh(),{[task.id]:forged}),task.id).completed,false);
 });
 test("partial self-assessment does not invent a successful timestamp",()=>{
-  const self=load("src/lib/task-placement.ts").getTaskOrigin(bank.getPracticeBankView().find(t=>t.answerRule.type==="self"&&getTaskXPScoringRule(t)));
+  const self=load("src/lib/task-placement.ts").getTaskOrigin(registerSynthetic(load,[syntheticTask('fixture-view-self',{examNumber:20,part:2,answerFormat:'extended',answerRule:{type:'self'},scoring:{status:'project-config',maxPrimaryScore:2}})])[0]);
   assert.ok(self);
   const draft={...practice.emptyTaskState(),selfWork:"Мой черновик",selfDraftScore:1,selfSolutionVisible:true};
   assert.equal(view.practiceStatus(view.practiceStatuses(fresh(),{[self.id]:draft}),self.id).completed,false);
@@ -65,8 +67,8 @@ test("saved candidate lists do not preload every condition; real v1/v2 drafts, a
 });
 test("metadata candidates, session order and reload remain stable while only the requested immutable shards load",async()=>{
   const freshLoad=createContentLoader(),b=freshLoad("src/lib/tasks.ts"),p=freshLoad("src/lib/practice.ts"),storage=freshLoad("src/lib/practice-storage.ts"),packages=freshLoad("src/lib/task-packages.ts");
-  const selected=p.normalizeCatalogSelection({exam:"ЕГЭ",subjectId:"math",level:"profile",mode:"number",examNumber:13});
-  const ids=p.practiceTaskIds(selected),first=ids.slice(0,12);
+  const selected=p.normalizeCatalogSelection({exam:"ОГЭ",subjectId:"math",mode:"number",examNumber:10});
+  const ids=p.practiceTaskIds(selected),first=ids.filter(id=>id.includes("count-ratio")).slice(0,3);
   assert.equal(ids.length,b.getPracticeTaskCount({...selected,examType:selected.exam}));
   assert.ok(ids.length>12);
   const session=p.createPracticeSession("metadata-view",selected);

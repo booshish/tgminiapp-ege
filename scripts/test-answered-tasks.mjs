@@ -1,10 +1,11 @@
+import {hydrateCurrentBank} from './fixtures/current-bank.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createContentLoader} from './content-source-loader.mjs';
 const load=createContentLoader();
 const {emptyLearningState,parseLearningState}=load('src/lib/learning-events.ts');
 const {appendCheckedAnswer,appendPracticeSkip}=load('src/lib/learning-mutations.ts');
-const {practiceBank}=load('src/lib/tasks.ts');
+const practiceBank=await hydrateCurrentBank(load);
 const {answeredResults,pendingPracticeIds,answeredGroups}=load('src/lib/answered-tasks.ts');
 const tasks=practiceBank.filter(t=>t.part===1&&t.answerRule.type==='number'&&t.examNumber).slice(0,3);
 const base=Date.parse('2026-12-08T12:00:00.000Z');Date.now=()=>base;

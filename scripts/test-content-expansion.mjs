@@ -17,8 +17,8 @@ const { getPublicationDecision, } = load("src/lib/content-publication.ts");
 const nonMath = practiceBank.filter(task => task.subjectId !== "math" && task.subjectId !== "russian");
 
 test("subject release keeps mathematics intact and validates every new resource and review fingerprint", () => {
-  assert.equal(tasks.length, 881); assert.equal(theoryTopics.length, 73);
-  assert.equal(nonMath.length, 35); assert.equal(subjectTheoryTopics.length, 35);
+  assert.equal(tasks.length, 0); assert.equal(theoryTopics.length, 73);
+  assert.equal(nonMath.length, 0); assert.equal(subjectTheoryTopics.length, 35);
   assert.equal(allTheoryTopics.length, 108);
   const manifest = JSON.parse(readFileSync(new URL("../docs/subject-content-review.json", import.meta.url), "utf8"));
   assert.deepEqual(contentReviewIssues({ tasks: nonMath, theoryTopics: subjectTheoryTopics }, manifest), []);
@@ -35,7 +35,7 @@ test("subject release keeps mathematics intact and validates every new resource 
     assert.equal(topic.requirementsReference.status, "draft-copy-reviewed");
     assert.equal(getTheoryTopic(topic.id).materialId, topic.materialId);
     const pool = getPracticeTasks({ examType: topic.examType[0], subjectId: topic.subjectId, examNumber: topic.examNumbers[0] });
-    assert(pool.some(task => task.topicId === topic.id), topic.id);
+    assert.deepEqual(pool, [], `${topic.id}: retired subject tasks stay absent while theory remains`);
   }
 });
 

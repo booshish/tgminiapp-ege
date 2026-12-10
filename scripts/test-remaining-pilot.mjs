@@ -12,13 +12,13 @@ import { structuralIssues } from "./import-tasks.mjs";
 import { createContentLoader } from "./content-source-loader.mjs";
 import { contentFingerprint } from "./content-review-evidence.mjs";
 
-test("84 real original seeds span seventeen new directions; no unverified literary/audio/map/essay substitutes",()=>{
+test("84 original seed controls remain mathematically valid and retired IDs cannot be reimported",()=>{
   const tasks=buildRemainingTasks(),load=createContentLoader(),{checkTaskAnswer}=load("src/lib/tasks.ts"),{getPublicationDecision}=load("src/lib/content-publication.ts");
   assert.equal(tasks.length,84);const groups=Map.groupBy(tasks,t=>`${t.examType[0]}-${t.subjectId}`);assert.equal(groups.size,17);
   for(const [key,items] of groups)assert.equal(items.length,key==="ЕГЭ-geography"?4:5);
   assert.equal(new Set(tasks.map(t=>t.id)).size,84);
   for(const [i,t] of tasks.entries()){
-    assert.deepEqual(structuralIssues(t),[],t.id);assert.equal(checkTaskAnswer(t.answerDisplay,t.answerRule).correct,true,t.id);
+    assert.deepEqual(structuralIssues(t),["retired-task-id"],t.id);assert.equal(checkTaskAnswer(t.answerDisplay,t.answerRule).correct,true,t.id);
     assert.equal(getPublicationDecision(t.publication).allowed,true,t.id);
     assert.equal(checkTaskAnswer("неверный ответ 9999999",t.answerRule).correct,false,t.id);
     assert.ok(t.requirementsReference.pdfPage>0);assert.equal(t.examYear,2027);assert.equal(t.answerFormat==="extended",false);
@@ -44,19 +44,19 @@ test("reference-based humanities and language controls do not masquerade as an i
   for(const item of languages)assert.throws(()=>verifyLanguage({...item,answer:"invalid"}));
   for(const task of buildRemainingTasks())assert.equal(task.publication.validation.status,"automated-reviewed");
 });
-test("all published shard hashes and IDs remain intact, with frozen previous 67 tasks",()=>{
+test("retained shard hashes match metadata and retired 67-task cohort stays absent",()=>{
   const {taskPackageIndex}=createContentLoader()("src/lib/task-package-index.ts");
   const all=taskPackageIndex.flatMap(p=>{
     const body=readFileSync(new URL(`../public/task-packages/${p.file}`,import.meta.url),"utf8");assert.equal(createHash("sha256").update(body).digest("hex"),p.sha256);
     const tasks=JSON.parse(body);assert.deepEqual(tasks.map(t=>t.id),p.tasks.map(t=>t.id));return tasks;
   });
   assert.equal(new Set(all.map(t=>t.id)).size,all.length);
-  assert.equal(all.filter(t=>/^(oge-informatics-pilot-|multi-subject-20261026-|science-stage-a-)/.test(t.id)).length,67);
+  assert.equal(all.filter(t=>/^(oge-informatics-pilot-|multi-subject-20261026-|science-stage-a-)/.test(t.id)).length,0);
   // Before release, generated tasks are tested above. After release, every byte is checked.
   const released=all.filter(t=>t.id.startsWith("remaining-20261027-"));
   if(released.length){assert.equal(released.length,84);for(const t of buildRemainingTasks())assert.equal(contentFingerprint(all.find(p=>p.id===t.id)),contentFingerprint(t));}
 });
-test("new packages load only the selected number; all new subjects preserve attempts, bookmarks and existing task order",async()=>{
+test("retired subject packages never load, while historical attempts and saved IDs survive reload",async()=>{
   const load=createContentLoader(),bank=load("src/lib/tasks.ts"),{ensureTaskPackages}=load("src/lib/task-packages.ts"),{isAvailableTask}=load("src/lib/study-tools.ts");
   const {emptyLearningState,parseLearningState}=load("src/lib/learning-events.ts"),{appendCheckedAnswer}=load("src/lib/learning-mutations.ts");
   const tasks=buildRemainingTasks(),before=bank.practiceBank.map(t=>t.id),originalFetch=globalThis.fetch,requests=[];
@@ -66,11 +66,13 @@ test("new packages load only the selected number; all new subjects preserve atte
     for(const group of Map.groupBy(tasks,t=>`${t.examType[0]}-${t.subjectId}`).values()){
       const first=group[0],count=requests.length;
       await ensureTaskPackages({examType:first.examType[0],subjectId:first.subjectId,examNumber:first.examNumber});
-      assert.ok(requests.length>count);assert.ok(requests.slice(count).every(url=>url.includes(`-n${first.examNumber}-`)));
-      const task=bank.getPracticeTasks({examType:first.examType[0],subjectId:first.subjectId,examNumber:first.examNumber}).find(t=>t.id===first.id);assert.ok(task?.id);assert.equal(isAvailableTask(task),true);
+      assert.equal(requests.length,count);
+      assert.deepEqual(bank.getPracticeTasks({examType:first.examType[0],subjectId:first.subjectId,examNumber:first.examNumber}),[]);
+      const task=first;assert.equal(isAvailableTask(task),true);
+      assert.equal(load("src/lib/task-bank-availability.ts").isTaskAvailableToUser(task),false);
       state=appendCheckedAnswer(state,task,task.answerDisplay,true,`new-direction-${task.id}`).state;
       const restored=parseLearningState(JSON.stringify(state));assert.deepEqual(restored.events,state.events);assert.deepEqual(restored.game,state.game);
-      const bookmarks=JSON.parse(JSON.stringify({ids:[task.id]}));assert.equal(bank.practiceBank.find(t=>t.id===bookmarks.ids[0]).id,task.id);
+      const bookmarks=JSON.parse(JSON.stringify({ids:[task.id]}));assert.equal(bookmarks.ids[0],task.id);assert.equal(bank.practiceBank.find(t=>t.id===bookmarks.ids[0]),undefined);
     }
     assert.deepEqual(bank.practiceBank.slice(0,before.length).map(t=>t.id),before);
     assert.equal(state.events.length,17);

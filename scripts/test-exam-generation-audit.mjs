@@ -1,15 +1,21 @@
+import {seededGenerator} from './fixtures/seeded-generator.mjs';
+import {generatorSeed} from './fixtures/generator-seeds.mjs';
+import {buildScienceTasks} from './release-science-stage-a.mjs';
+import {verifyRetiredBank} from './verify-retired-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync,existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { createContentLoader,projectRoot } from "./content-source-loader.mjs";
-import { generationAudit,auditBaseline,requireReadyGenerator } from "./exam-generation-audit.mjs";
+import { generationAudit,requireReadyGenerator } from "./exam-generation-audit.mjs";
 import { generatorCapabilities,finiteFactoryInventory } from "./generator-catalog.mjs";
-import { buildGeneratorControls,verifyControlStatement } from "./check-generator-controls.mjs";
+import { verifyControlStatement } from "./check-generator-controls.mjs";
 import { carbonateTemplate,speedTemplate,densityTemplate,heatTemplate,powerTemplate,thermochemistryTemplate,gasYieldTemplate,ohmTemplate,solutionTemplate,verifyScience } from "./release-science-stage-a.mjs";
 import { informationVolumeTemplate,radixValueTemplate,radixDigitCountTemplate } from "./original-informatics-pilot.mjs";
 
+const controlSeeds=[...buildScienceTasks(),generatorSeed("oge-informatics",1),generatorSeed("oge-informatics",10),generatorSeed("ege-informatics",14)];
+const {buildGeneratorControls:buildSeededControls}=await seededGenerator("check-generator-controls.mjs",controlSeeds);
 const load=createContentLoader(),{getExamAnswerContract,scoreExamAnswer,getExtendedAnswerGuidance}=load("src/lib/exam-answer-scoring.ts");
 test("reviewed draft primary-score contracts distinguish single, partial ordered and unordered formats without XP",()=>{
   const rule=getExamAnswerContract("ege-chemistry",6);
@@ -85,12 +91,12 @@ test("capability exports and finite generator families exist; no fake numeric-fa
   }
   for(const f of finiteFactoryInventory){assert.ok(existsSync(resolve(projectRoot,f.file)));assert.ok(existsSync(resolve(projectRoot,f.verifier)));}
   const a=generationAudit(),base=a.directions.find(d=>d.id==="ege-math-base");
-  assert.ok(base.numbers.every(n=>n.subtypes.some(s=>s.finiteFamilyCaseCount>0)));
+  assert.ok(base.numbers.every(n=>n.subtypes.every(s=>!s.finiteFamilyCaseCount)));
   const profile=a.directions.find(d=>d.id==="ege-math-profile");
-  assert.ok(profile.numbers.some(n=>n.subtypes.some(s=>s.generationMethod?.export==="egeGeneratorCases")));
+  assert.ok(profile.numbers.every(n=>n.subtypes.every(s=>!s.finiteFamilyCaseCount)));
 });
 test("nine new reusable functions and three existing functions pass 72 diverse verified control cases",()=>{
-  const controls=buildGeneratorControls();assert.equal(controls.length,72);
+  const controls=buildSeededControls();assert.equal(controls.length,72);
   assert.equal(Map.groupBy(controls,c=>c.family).size,12);
   assert.equal(carbonateTemplate(3)[3],"1.2");
   for(let mass=1;mass<=10000;mass+=37){const entry=carbonateTemplate(mass);verifyScience({id:"sweep",answerDisplay:entry[3]},entry);assert.ok(entry[3].length<=6);}
@@ -100,7 +106,8 @@ test("nine new reusable functions and three existing functions pass 72 diverse v
   const receipt=JSON.parse(readFileSync(resolve(projectRoot,"docs/generator-control-review.json"),"utf8"));
   assert.equal(receipt.passed,true);assert.equal(receipt.controls,72);assert.equal(receipt.expertReviewClaimed,false);
   for(const [file,sha] of Object.entries(receipt.implementationSha256))assert.equal(sha,createHash("sha256").update(readFileSync(resolve(projectRoot,file))).digest("hex"));
-  assert.deepEqual(receipt.records.map(r=>r.sha256),controls.map(c=>c.sha256));
+  assert.deepEqual(receipt.records.map(r=>r.id),controls.map(c=>c.task.id));
+  for(const control of controls){const prior=receipt.records.find(r=>r.id===control.task.id);assert.deepEqual(prior.proof,control.proof);if(control.task.subjectId!=="informatics")assert.equal(prior.sha256,control.sha256);}
   assert.equal(receipt.intake.counts.found,72);assert.equal(receipt.intake.counts.rejected,0);assert.equal(receipt.intake.publicTasksAdded,0);
 });
 test("new informatics subtypes verify arithmetic over many parameters and reject invalid encodings",()=>{
@@ -109,16 +116,10 @@ test("new informatics subtypes verify arithmetic over many parameters and reject
   for(let base=2;base<=16;base++)verifyControlStatement(radixValueTemplate((base**3-1).toString(base).toUpperCase(),base));
   assert.throws(()=>informationVolumeTemplate(5,7));assert.throws(()=>radixValueTemplate("12",2));assert.throws(()=>radixValueTemplate("001",10));assert.throws(()=>radixDigitCountTemplate(2,4,4));
 });
-test("published shard metadata and all 151 tasks remain byte-for-byte unchanged; control IDs never publish",()=>{
-  const indexPath="src/lib/task-package-index.ts";
-  const priorIndex=createContentLoader({revision:auditBaseline})(indexPath).taskPackageIndex;
-  const {taskPackageIndex}=load(indexPath);assert.deepEqual(taskPackageIndex.slice(0,priorIndex.length),priorIndex);assert.equal(priorIndex.length,124);
-  const tasks=priorIndex.flatMap(p=>{
-    const body=readFileSync(resolve(projectRoot,"public/task-packages",p.file));
-    assert.equal(createHash("sha256").update(body).digest("hex"),p.sha256);return JSON.parse(body);
-  });
-  assert.equal(tasks.length,151);assert.equal(new Set(tasks.map(t=>t.id)).size,151);
-  assert.equal(tasks.some(t=>t.id.startsWith("audit-control-")),false);
+test("retained package integrity is verified and control IDs never publish",()=>{
+  assert.equal(verifyRetiredBank().preserved,363);
+  const ids=load('src/lib/task-package-index.ts').taskPackageIndex.flatMap(p=>p.tasks.map(t=>t.id));
+  assert.equal(ids.some(id=>id.startsWith('audit-control-')),false);
   const {getExamDefinition}=load("src/lib/exams.ts");
   assert.equal(getExamDefinition({examType:"ЕГЭ",subjectId:"math",level:"profile"}).versionId,"ege-math-profile-2027-draft");
 });

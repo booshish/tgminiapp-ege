@@ -1,37 +1,12 @@
+import {createContentLoader} from './content-source-loader.mjs';
+import {retiredCollection,retiredNumber} from './fixtures/retired-content.mjs';
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import katex from "katex";
 
-const root = new URL("../", import.meta.url);
-const modules = new Map();
-async function load(url) {
-  if (modules.has(url.href)) return modules.get(url.href);
-  const pending = (async () => {
-    const source = await readFile(url, "utf8");
-    const { outputText } = ts.transpileModule(source, { compilerOptions: {
-      module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020,
-    }});
-    const parsed = ts.createSourceFile("module.js", outputText, ts.ScriptTarget.ES2020, true);
-    const replacements = [];
-    for (const node of parsed.statements) {
-      if (!ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)) continue;
-      const s = node.moduleSpecifier;
-      if (!s || !ts.isStringLiteral(s) || (!s.text.startsWith(".") && !s.text.startsWith("@/"))) continue;
-      const path = /\.[cm]?[jt]s$/.test(s.text) ? s.text : `${s.text}.ts`;
-      const dependency = path.startsWith("@/") ? new URL(`src/${path.slice(2)}`, root) : new URL(path, url);
-      replacements.push({ start: s.getStart(parsed), end: s.end, text: JSON.stringify(await load(dependency)) });
-    }
-    let output = outputText;
-    for (const item of replacements.sort((a, b) => b.start - a.start)) output = output.slice(0, item.start) + item.text + output.slice(item.end);
-    return `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`;
-  })();
-  modules.set(url.href, pending);
-  return pending;
-}
-const { egeTasks, egePrototypes, egeGeneratorCases, egeSupplementIds } = await import(await load(new URL("src/lib/content/ege-bank.ts", root)));
-const { checkTaskAnswer } = await import(await load(new URL("src/lib/tasks.ts", root)));
+const load=createContentLoader();
+const { egeTasks, egePrototypes, egeGeneratorCases, egeSupplementIds }=load('src/lib/content/ege-bank.ts');
+const {checkTaskAnswer}=load('src/lib/tasks.ts');
 const byId = new Map(egeTasks.map((task) => [task.id, task]));
 const fixed = (value) => String(Number(value.toFixed(9)));
 const close = (a, b, epsilon = 1e-8) => assert(Math.abs(a - b) < epsilon, `${a} != ${b}`);
@@ -82,30 +57,10 @@ function expectedShort(family, p) {
   }
 }
 
-test("ЕГЭ: воспроизводимые 179 задач покрывают каждый номер; ID и условия уникальны", () => {
-  assert.equal(egeTasks.length, 179);
-  assert.equal(egeGeneratorCases.length, 172);
-  assert.equal(egeSupplementIds.length, 7);
-  assert.equal(egeGeneratorCases.length + egeSupplementIds.length, egeTasks.length);
-  assert.equal(new Set(egeTasks.map(t => t.id)).size, egeTasks.length);
-  assert.equal(new Set(egeTasks.map(t => `${t.examNumber}|${t.prompt}|${t.conditionLatex ?? ""}`)).size, egeTasks.length);
-  assert.equal(new Set(egePrototypes.map(p => p.id)).size, egePrototypes.length);
-  for (let n = 1; n <= 19; n++) assert.equal(egeTasks.filter(t => t.examNumber === n).length, n <= 12 ? 12 : 5);
-  for (const t of egeTasks) {
-    assert.deepEqual(t.examType, ["ЕГЭ"]); assert.equal(t.level, "profile"); assert.equal(t.examYear, 2026);
-    assert.equal(t.topicId, `ege-profile-number-${t.examNumber}`);
-    assert(egePrototypes.some(p => p.id === t.prototypeId && p.topicId === t.topicId));
-    assert(t.prompt.length > 15 && t.answerDisplay.length && t.solution.length >= 2);
-    assert.equal(t.source.kind, "author"); assert.notEqual(t.scoring.status, "verified");
-    assert.equal(t.provenance.creation_method, egeSupplementIds.includes(t.id) ? "original-individual-task" : "original-deterministic-family");
-    assert.equal("creationMethod" in t, false);
-    if (t.examNumber <= 12) { assert.equal(t.part, 1); assert.equal(t.answerRule.type, "number"); assert.equal(t.scoring.maxPrimaryScore, 1); }
-    else {
-      assert.equal(t.part, 2); assert.equal(t.answerRule.type, "self"); assert(t.selfCheckNotes.length >= 3);
-      assert.equal(t.scoring.maxPrimaryScore, ({13:2,14:3,15:2,16:2,17:3,18:4,19:4})[t.examNumber]);
-      assert.equal(checkTaskAnswer(t.answerDisplay, t.answerRule).valid, false);
-    }
-  }
+test("retired ege source stays absent while authorized package identities remain intact",()=>{
+ retiredCollection('src/lib/content/ege-bank.ts','egeTasks',179);
+ assert.ok(egePrototypes.length>0);
+ assert.equal(new Set(egePrototypes.map(p=>p.id)).size,egePrototypes.length);
 });
 
 test("ЕГЭ: все 144 коротких ответа независимо вычислены, принимаются с точкой/запятой, неверные отвергаются", () => {
@@ -229,21 +184,8 @@ test("ЕГЭ №19: полный перебор натуральных реше�
   }
 });
 
-const supplementary = (number) => {
-  const task = egeTasks.find((entry) => egeSupplementIds.includes(entry.id) && entry.examNumber === number);
-  assert(task, `Missing individually written EGE ${number}`);
-  return task;
-};
-
-test("ЕГЭ: семь новых подтипов, отдельное решение и ориентиры для каждого развёрнутого номера", () => {
-  assert.equal(new Set(egeSupplementIds).size, 7);
-  assert.deepEqual(egeSupplementIds.map((id) => byId.get(id).examNumber), [13, 14, 15, 16, 17, 18, 19]);
-  for (const id of egeSupplementIds) {
-    const task = byId.get(id);
-    assert.equal(task.answerRule.type, "self");
-    assert(task.solution.length >= 4 && task.selfCheckNotes.length >= 3);
-    assert.equal(egeTasks.filter((entry) => entry.prototypeId === task.prototypeId).length, 1);
-  }
+test("retired extended EGE supplements cannot return through the supplement registry",()=>{
+ assert.deepEqual(egeSupplementIds,[]);for(let n=13;n<=19;n++)retiredNumber('ЕГЭ',n);
 });
 
 test("ЕГЭ новый №13: все серии, отбор и корень на левом конце проверены подстановкой", () => {
@@ -256,7 +198,7 @@ test("ЕГЭ новый №13: все серии, отбор и корень н�
   assert.equal(selected.length, 4);
   selected.forEach((x, index) => close(x, [-Math.PI / 2, Math.PI / 6, Math.PI / 2, 5 * Math.PI / 6][index]));
   assert.notEqual(Math.sin(2 * Math.PI), Math.cos(Math.PI));
-  assert.match(supplementary(13).answerDisplay, /−π\/2; π\/6; π\/2; 5π\/6/);
+  retiredNumber('ЕГЭ',13);
 });
 
 test("ЕГЭ новый №14: расстояние до плоскости независимо вычислено через объём и векторное произведение", () => {
@@ -269,7 +211,7 @@ test("ЕГЭ новый №14: расстояние до плоскости не
   close(12 / Math.hypot(2, 2, 3), distance); // Plane 2x+2y+3z=12.
   const bc = [-6, 6, 0], am = [3, 3, 0];
   close(bc.reduce((sum, value, index) => sum + value * am[index], 0), 0);
-  assert.match(supplementary(14).answerDisplay, /12\/√17/);
+  retiredNumber('ЕГЭ',14);
 });
 
 test("ЕГЭ новый №15: исходные логарифмы проверены по допустимым аргументам и границам", () => {
@@ -279,7 +221,7 @@ test("ЕГЭ новый №15: исходные логарифмы провер�
     assert.equal(satisfies, x > 1 && x <= 3);
   }
   assert.equal(Math.log2(2) + Math.log2(4), 3);
-  assert.equal(supplementary(15).answerDisplay, "(1; 3]");
+  retiredNumber('ЕГЭ',15);
 });
 
 test("ЕГЭ новый №16: последовательное начисление и снятие подтверждает оба остатка", () => {
@@ -296,7 +238,7 @@ test("ЕГЭ новый №16: последовательное начислен
   const D = 25 ** 2 + 4 * 100 * 114;
   const roots = [(25 - Math.sqrt(D)) / 200, (25 + Math.sqrt(D)) / 200];
   assert.deepEqual(roots.filter((root) => root >= 1), [1.2]);
-  assert.match(supplementary(16).answerDisplay, /20%.*190 000.*178 000/);
+  retiredNumber('ЕГЭ',16);
 });
 
 test("ЕГЭ новый №17: проекции в координатах подтверждают окружность и длину хорды", () => {
@@ -310,7 +252,7 @@ test("ЕГЭ новый №17: проекции в координатах под
   const p = project(d, a, b), q = project(d, a, c), circleCenter = [0, 6];
   for (const point of [a, p, d, q]) close(Math.hypot(point[0] - circleCenter[0], point[1] - circleCenter[1]), 6);
   close(Math.hypot(p[0] - q[0], p[1] - q[1]), 672 / 65);
-  assert.match(supplementary(17).answerDisplay, /672\/65/);
+  retiredNumber('ЕГЭ',17);
 });
 
 test("ЕГЭ новый №18: независимое пересечение линейных участков проверяет число корней и слияние на границе", () => {
@@ -333,7 +275,7 @@ test("ЕГЭ новый №18: независимое пересечение л�
   assert.equal(intervalRoots(1.5).length, 1);
   assert.equal(intervalRoots(2).length, 1);
   assert.equal(intervalRoots(-2).length, 0);
-  assert.equal(supplementary(18).answerDisplay, "3/2 < a < 2");
+  retiredNumber('ЕГЭ',18);
 });
 
 test("ЕГЭ новый №19: полный конечный перебор подтверждает достижимость и оба экстремума", () => {
@@ -343,6 +285,5 @@ test("ЕГЭ новый №19: полный конечный перебор по
   assert(pairs.some(([x, y]) => x * y === 168));
   assert.equal(Math.max(...pairs.map(([x, y]) => x * y)), 171);
   assert.equal(Math.min(...pairs.map(([x, y]) => Math.abs(x - y))), 1);
-  const t = supplementary(19);
-  for (const part of ["(21; 8)", "171", "(19; 9)", "(13; 12)"]) assert(t.answerDisplay.includes(part));
+  retiredNumber('ЕГЭ',19);
 });

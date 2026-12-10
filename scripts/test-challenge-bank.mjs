@@ -1,53 +1,19 @@
+import {createContentLoader} from './content-source-loader.mjs';
+import {retiredCollection} from './fixtures/retired-content.mjs';
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import katex from "katex";
 
-const root = new URL("../", import.meta.url);
-const modules = new Map();
-async function load(url) {
-  if (modules.has(url.href)) return modules.get(url.href);
-  const pending = (async () => {
-    const source = await readFile(url, "utf8");
-    const { outputText } = ts.transpileModule(source, { compilerOptions: {
-      module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020,
-    }});
-    const parsed = ts.createSourceFile("module.js", outputText, ts.ScriptTarget.ES2020, true);
-    const replacements = [];
-    for (const node of parsed.statements) {
-      if (!ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)) continue;
-      const s = node.moduleSpecifier;
-      if (!s || !ts.isStringLiteral(s) || (!s.text.startsWith(".") && !s.text.startsWith("@/"))) continue;
-      const path = /\.[cm]?[jt]s$/.test(s.text) ? s.text : `${s.text}.ts`;
-      const dependency = path.startsWith("@/") ? new URL(`src/${path.slice(2)}`, root) : new URL(path, url);
-      replacements.push({ start: s.getStart(parsed), end: s.end, text: JSON.stringify(await load(dependency)) });
-    }
-    let output = outputText;
-    for (const item of replacements.sort((a, b) => b.start - a.start)) output = output.slice(0, item.start) + item.text + output.slice(item.end);
-    return `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`;
-  })();
-  modules.set(url.href, pending);
-  return pending;
-}
-const { challengeTasks, challengePrototypes, challengeGeneratorCases } = await import(await load(new URL("src/lib/content/challenge-bank.ts", root)));
-const { checkTaskAnswer } = await import(await load(new URL("src/lib/tasks.ts", root)));
+const load=createContentLoader();
+const { challengeTasks, challengePrototypes, challengeGeneratorCases }=load('src/lib/content/challenge-bank.ts');
+const {checkTaskAnswer}=load('src/lib/tasks.ts');
 const byId = new Map(challengeTasks.map(t=>[t.id,t]));
 const fixed=(value)=>String(Number(value.toFixed(9)));
 
-test("Усложнённые задания: 12 стабильных уникальных вариантов, 4 существующие темы и тот же максимум 1 XP",()=>{
-  assert.equal(challengeTasks.length,12);
-  assert.equal(challengePrototypes.length,4);
-  assert.equal(new Set(challengeTasks.map(t=>t.id)).size,12);
-  assert.equal(new Set(challengeTasks.map(t=>t.prompt+t.conditionLatex)).size,12);
-  for(const prototype of challengePrototypes) assert.equal(challengeTasks.filter(t=>t.prototypeId===prototype.id).length,3);
-  for(const t of challengeTasks){
-    assert.equal(t.part,1);assert.equal(t.difficulty,"advanced");assert.equal(t.scoring.maxPrimaryScore,1);
-    assert.equal(t.answerRule.type,"number");assert.equal(t.source.kind,"author");
-    assert.match(t.source.label,/без калибровки/);
-    assert(t.solution.length>=3);
-    assert.equal(t.topicId,`${t.examType[0]==="ОГЭ"?"oge":"ege-profile"}-number-${t.examNumber}`);
-  }
+test("retired challenge source stays absent while authorized package identities remain intact",()=>{
+ retiredCollection('src/lib/content/challenge-bank.ts','challengeTasks',12);
+ assert.equal(challengePrototypes.length,4);
+ assert.equal(new Set(challengePrototypes.map(p=>p.id)).size,4);
 });
 
 test("Сложные дроби: независимое рациональное вычисление и проверка неправильного порядка действий",()=>{

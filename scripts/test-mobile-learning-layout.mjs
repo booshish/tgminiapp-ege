@@ -1,3 +1,4 @@
+import {syntheticTask} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement } from "react";
@@ -12,7 +13,6 @@ const { TaskScreen } = load("src/components/task-screen.tsx");
 const { StudyApp } = load("src/components/study-app.tsx");
 const { emptyLearningState } = load("src/lib/learning-events.ts");
 const { emptyTaskState } = load("src/lib/practice.ts");
-const { tasks } = load("src/lib/tasks.ts");
 const noop = () => {};
 function render(Component, props, phone = true) {
   layout.usePhoneLayout = () => phone;
@@ -66,7 +66,7 @@ test("phone theory search precedes exam choices without changing the tablet hier
 });
 
 test("phone task keeps solutions private until requested and moves navigation below the opened answer", () => {
-  const task = tasks.find((item) => item.id === "ege-profile-triangle-twelve-nine");
+  const task = syntheticTask('fixture-mobile-task',{examType:['ЕГЭ'],level:'profile',examVersionId:'ege-math-profile-2026',examNumber:1});
   assert.ok(task);
   const props = { task, exam: "ЕГЭ", levelLabel: "Профиль", examNumber: 1, topicTitle: "Геометрия", value: emptyTaskState(), onChange: noop, onAnswer: noop, onSolutionViewed: noop, onNext: noop, canNext: true, onPrevious: noop, canPrevious: false, onBack: noop, maxPrimaryScore: 1 };
   const fresh = render(TaskScreen, props);

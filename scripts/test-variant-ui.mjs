@@ -1,3 +1,4 @@
+import {completeMockBank,registerSynthetic} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement } from "react";
@@ -12,7 +13,8 @@ const { MockExamScreen } = load("src/components/screens/mock-exam-screen.tsx");
 const { emptyLearningState } = load("src/lib/learning-events.ts");
 const { getGameSummary } = load("src/lib/gamification.ts");
 const { legacyExamDefinitions:examDefinitions } = load("src/lib/exams.ts");
-const { tasks, getPracticeTaskCount } = load("src/lib/tasks.ts");
+const { getPracticeTaskCount } = load("src/lib/tasks.ts");
+const tasks=registerSynthetic(load,completeMockBank(examDefinitions.filter(d=>d.available)));
 const engine = load("src/lib/mock-exam.ts");
 const noop = () => {};
 const game = getGameSummary(emptyLearningState.game);
@@ -122,6 +124,7 @@ test("variant list preserves earlier unfinished attempts when a new attempt exis
 
 test("re-enabled bank renders the preserved exam mode with one shared controller and rejects an unknown subject route", () => {
   const appLoad = createComponentLoader();
+  registerSynthetic(appLoad,tasks);
   // Isolated loader simulates the documented availability switch, not a content rewrite.
   appLoad("src/lib/task-bank-availability.ts").taskBankAvailable = true;
   const navigation = appLoad("src/hooks/use-study-navigation.ts");

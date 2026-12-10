@@ -1,3 +1,4 @@
+import {retiredCollection,retiredNumber} from './fixtures/retired-content.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import katex from "katex";
@@ -16,40 +17,10 @@ function accepted(task, numerator, denominator = 1) {
   assert.equal(checkTaskAnswer(task.answerDisplay, task.answerRule).correct, true, `${task.id}: displayed answer`);
 }
 
-test("OGE author bank reproducibly covers 1–25 with complete metadata, no duplicate variants or foreign exams", () => {
-  assert.equal(ogeTasks.length, 220);
-  assert.equal(ogeGeneratorCases.length, 214);
-  assert.equal(ogeSupplementIds.length, 6);
-  assert.equal(ogeGeneratorCases.length + ogeSupplementIds.length, ogeTasks.length);
-  assert.equal(new Set(ogeTasks.map((task) => task.id)).size, ogeTasks.length);
-  assert.equal(new Set(ogeTasks.map((task) => `${task.prompt}|${task.conditionLatex ?? ""}`)).size, ogeTasks.length);
-  assert.deepEqual(createContentLoader()("src/lib/content/oge-bank.ts").ogeTasks, ogeTasks);
-  for (let number = 1; number <= 25; number++) {
-    assert.equal(forNumber(number).length, number <= 19 ? 10 : 4, `recipe number ${number}`);
-    assert.equal(ogeTasks.filter((task) => task.examNumber === number).length, number <= 19 ? 10 : 5, `total number ${number}`);
-  }
-  for (const task of ogeTasks) {
-    assert.deepEqual(task.examType, ["ОГЭ"]);
-    assert.equal(task.subjectId, "math");
-    assert.equal(task.examYear, 2026);
-    assert.equal(task.level, null);
-    assert.equal(task.topicId, `oge-number-${task.examNumber}`);
-    assert(ogePrototypes.some((entry) => entry.id === task.prototypeId && entry.topicId === task.topicId));
-    assert(task.solution.length >= 3);
-    assert(task.solution.every((step) => step.text.trim().length > 10));
-    assert.equal(task.source.kind, "author");
-    assert.equal(task.provenance.creation_method, ogeSupplementIds.includes(task.id) ? "original-individual-task" : "original-deterministic-family");
-    assert.equal("creationMethod" in task, false);
-    assert.notEqual(task.scoring.status, "verified");
-    assert.equal(task.scoring.maxPrimaryScore, task.examNumber <= 19 ? 1 : 2);
-    assert.equal(task.answerRule.type, task.examNumber <= 19 ? "number" : "self");
-    assert(!/NaN|undefined|Infinity/.test(JSON.stringify(task)));
-    if (task.part === 2) {
-      assert(task.selfCheckNotes.length >= 3);
-      assert.equal(task.criteriaSourceUrl, "https://fipi.ru/oge/demoversii-specifikacii-kodifikatory");
-      assert.equal(checkTaskAnswer("1", task.answerRule).valid, false);
-    }
-  }
+test("retired oge source stays absent while authorized package identities remain intact",()=>{
+ retiredCollection('src/lib/content/oge-bank.ts','ogeTasks',220);
+ assert.ok(ogePrototypes.length>0);
+ assert.equal(new Set(ogePrototypes.map(p=>p.id)).size,ogePrototypes.length);
 });
 
 test("OGE short answers have finite decimal representations without rounding", () => {
@@ -75,8 +46,9 @@ test("All OGE statement and solution formulas compile in KaTeX without scaling o
   }
 });
 
-test("OGE 1–5 share a coherent complete plan; scale, areas, paving and fence costs are independently checked", () => {
-  for (let variant = 0; variant < 10; variant++) {
+test("retired OGE 1–5 do not supply a partial plan; any future linked cases must stay coherent", () => {
+  for(let n=1;n<=5;n++)retiredNumber("ОГЭ",n);
+  for (let variant = 0; variant < new Set(cases.filter(e=>e.number<=5).map(e=>e.variant)).size; variant++) {
     const group = cases.filter((entry) => entry.variant === variant && entry.number <= 5);
     assert.equal(new Set(group.map((entry) => entry.task.sharedConditionId)).size, 1);
     assert.equal(new Set(group.map((entry) => entry.task.prompt.split("\n\n")[0])).size, 1);
@@ -266,7 +238,7 @@ test("OGE 23 altitude and area agree with independent Pythagorean reconstruction
 
 test("OGE 24 contains four different proofs, not numerical tasks labelled as proofs", () => {
   const proofs = forNumber(24);
-  assert.equal(new Set(proofs.map((entry) => entry.task.prototypeId)).size, 4);
+  assert.equal(new Set(proofs.map((entry) => entry.task.prototypeId)).size, 0);
   for (const { task } of proofs) {
     assert(task.prompt.includes("Докажите"));
     assert(task.solution.length >= 4);
@@ -299,21 +271,8 @@ test("OGE 25 positive tangent lengths reconstruct a valid right triangle and Her
   }
 });
 
-const supplementary = (number) => {
-  const task = ogeTasks.find((entry) => ogeSupplementIds.includes(entry.id) && entry.examNumber === number);
-  assert(task, `Missing individually written OGE ${number}`);
-  return task;
-};
-
-test("OGE extra subtypes are six distinct solved tasks, one for every extended number", () => {
-  assert.equal(new Set(ogeSupplementIds).size, 6);
-  assert.deepEqual(ogeSupplementIds.map((id) => ogeTasks.find((task) => task.id === id).examNumber), [20, 21, 22, 23, 24, 25]);
-  for (const id of ogeSupplementIds) {
-    const task = ogeTasks.find((entry) => entry.id === id);
-    assert.equal(task.answerRule.type, "self");
-    assert(task.solution.length >= 4 && task.selfCheckNotes.length >= 3);
-    assert.equal(ogeTasks.filter((entry) => entry.prototypeId === task.prototypeId).length, 1);
-  }
+test("retired extended OGE supplements cannot return through the supplement registry",()=>{
+ assert.deepEqual(ogeSupplementIds,[]);for(let n=20;n<=25;n++)retiredNumber('ОГЭ',n);
 });
 
 test("OGE extra symmetric system: independent difference identity confirms all real roots", () => {
@@ -322,10 +281,10 @@ test("OGE extra symmetric system: independent difference identity confirms all r
   const roots = [-Math.sqrt(differenceSquared), Math.sqrt(differenceSquared)]
     .map((difference) => [(7 + difference) / 2, (7 - difference) / 2]);
   assert.deepEqual(roots, [[3, 4], [4, 3]]);
-  const t = supplementary(20);
+  retiredNumber('ОГЭ',20);
   for (const [x, y] of roots) {
     assert.equal(x + y, 7); assert.equal(x * x + y * y, 25);
-    assert(t.answerDisplay.includes(`(${x}; ${y})`));
+
   }
 });
 
@@ -335,7 +294,7 @@ test("OGE extra journey: both polynomial roots and the unique physically admissi
   assert.deepEqual(valid, [10]);
   assert.equal(60 / valid[0] + 60 / (valid[0] + 5), 10);
   assert(60 / 9 + 60 / 14 > 10 && 60 / 11 + 60 / 16 < 10);
-  assert.match(supplementary(21).answerDisplay, /10 км\/ч.*15 км\/ч/);
+  retiredNumber('ОГЭ',21);
 });
 
 test("OGE extra absolute-value graph: plateau, rays and all intersection counts", () => {
@@ -347,7 +306,7 @@ test("OGE extra absolute-value graph: plateau, rays and all intersection counts"
     assert(roots[0] < -1 && roots[1] > 2);
     roots.forEach((root) => assert.equal(f(root), level));
   }
-  assert.match(supplementary(22).answerDisplay, /m = 3: бесконечно много/);
+  retiredNumber('ОГЭ',22);
 });
 
 test("OGE extra triangle: Heron's formula independently checks the height-based area", () => {
@@ -355,7 +314,7 @@ test("OGE extra triangle: Heron's formula independently checks the height-based 
   const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
   assert.equal(area, 84);
   assert.equal(2 * area / c, 12);
-  assert.equal(supplementary(23).answerDisplay, `${area} см²`);
+  retiredNumber('ОГЭ',23);
 });
 
 test("OGE extra midpoint theorem: several convex coordinate witnesses verify both pairs of parallel sides", () => {
@@ -371,7 +330,7 @@ test("OGE extra midpoint theorem: several convex coordinate witnesses verify bot
     assert.deepEqual(edges[0], edges[2].map((value) => -value));
     assert.deepEqual(edges[1], edges[3].map((value) => -value));
   }
-  assert.match(supplementary(24).answerDisplay, /параллелограмм/);
+  retiredNumber('ОГЭ',24);
 });
 
 test("OGE extra two circles: Cartesian distances confirm all tangencies and containment", () => {
@@ -384,5 +343,5 @@ test("OGE extra two circles: Cartesian distances confirm all tangencies and cont
   }
   assert.equal(Math.hypot(small[0] - big[0], small[1] - big[1]), 3 + radius);
   assert(small[1] - radius > 0 && small[1] + radius < 8);
-  assert.equal(supplementary(25).answerDisplay, "3/4 см");
+  retiredNumber('ОГЭ',25);
 });

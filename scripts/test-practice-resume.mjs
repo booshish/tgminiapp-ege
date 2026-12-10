@@ -1,3 +1,4 @@
+import {hydrateCurrentBank} from './fixtures/current-bank.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createContentLoader } from "./content-source-loader.mjs";
@@ -6,20 +7,21 @@ const { createPracticeSession, normalizeCatalogSelection, practiceContextKey, fi
   rememberPracticePosition, getSessionTaskId, emptyTaskState } = load("src/lib/practice.ts");
 const { parseStoredPractice, serializeStoredPractice, isReadablePracticeStorage } = load("src/lib/practice-storage.ts");
 const { parseStudyRoute } = load("src/lib/navigation.ts");
-const { tasks } = load("src/lib/tasks.ts");
+const tasks = await hydrateCurrentBank(load);
 const selected = (exam, number) => normalizeCatalogSelection({ exam, subjectId: "math", mode: "number", examNumber: number });
 const opened = (id, exam, number, position, order) => {
   const session = createPracticeSession(id, selected(exam, number));
+  if(exam === "ЕГЭ") session.taskIds = ["synthetic-ege-a","synthetic-ege-b","synthetic-ege-c","synthetic-ege-d"];
   return rememberPracticePosition(session, session.taskIds[position], order);
 };
 const store = (sessions, activeId, extra = {}) => ({ version: 2, catalog: selected("ОГЭ", 7), sessions,
   activeId, taskStates: {}, ...extra });
 
-test("resume keeps independent number 7/12 and OGE/EGE positions; a changed subject cannot resume math", () => {
-  const a = opened("oge7", "ОГЭ", 7, 2, 4), b = opened("oge12", "ОГЭ", 12, 1, 5), c = opened("ege7", "ЕГЭ", 7, 3, 6);
+test("resume keeps independent number 7/8 and synthetic EGE positions; a changed subject cannot resume math", () => {
+  const a = opened("oge7", "ОГЭ", 7, 2, 4), b = opened("oge12", "ОГЭ", 8, 1, 5), c = opened("ege7", "ЕГЭ", 7, 3, 6);
   const sessions = { a, b, c };
   assert.equal(findRecentPracticeSession(sessions, selected("ОГЭ", 7), true, c.id).id, a.id);
-  assert.equal(findRecentPracticeSession(sessions, selected("ОГЭ", 12), true, c.id).id, b.id);
+  assert.equal(findRecentPracticeSession(sessions, selected("ОГЭ", 8), true, c.id).id, b.id);
   assert.equal(findRecentPracticeSession(sessions, selected("ОГЭ", 7), false, c.id).id, b.id);
   assert.equal(findRecentPracticeSession(sessions, selected("ЕГЭ", 7), false, a.id).id, c.id);
   assert.equal(findRecentPracticeSession(sessions, { ...selected("ОГЭ", 7), subjectId: "physics" }), undefined);
@@ -53,7 +55,7 @@ test("v2 reload preserves the last stable ID even if stored array order changes"
 });
 
 test("removed task IDs fall back inside the same exam/number; new bank items append without clearing drafts", () => {
-  const session = opened("deleted", "ОГЭ", 12, 2, 4);
+  const session = opened("deleted", "ОГЭ", 8, 2, 4);
   session.taskIds.splice(2, 0, "removed-author-task");
   session.lastTaskId = "removed-author-task";
   session.lastPosition = 2;
@@ -63,7 +65,7 @@ test("removed task IDs fall back inside the same exam/number; new bank items app
   const returned = restored.sessions[session.id];
   assert.ok(getSessionTaskId(returned));
   assert.ok(!returned.taskIds.includes("removed-author-task"));
-  assert.equal(tasks.find((task) => task.id === getSessionTaskId(returned)).examNumber, 12);
+  assert.equal(tasks.find((task) => task.id === getSessionTaskId(returned)).examNumber, 8);
   assert.equal(restored.taskStates[goodId].answer, "-");
   assert.equal(restored.taskStates[goodId].attempt, null);
 });
@@ -90,7 +92,7 @@ test("v1 migration uses active draft and unions viewed-solution flag across old 
 });
 
 test("legacy migration derives stable cursor from its own saved order and preserves validated check ID", () => {
-  const session = createPracticeSession("legacy", selected("ОГЭ", 9));
+  const session = createPracticeSession("legacy", selected("ОГЭ", 10));
   const task = tasks.find((candidate) => candidate.id === session.taskIds[1]);
   session.lastPosition = 1;
   session.states[task.id] = { ...emptyTaskState(), answer: task.answerDisplay,
