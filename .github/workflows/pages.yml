@@ -72,16 +72,82 @@ jobs:
           include-hidden-files: true
 
   deploy:
-    name: Обновить сайт
+    name: Опубликовать через gh-pages
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: write
+      actions: read
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Опубликовать сайт
-        id: deployment
-        uses: actions/deploy-pages@v5
+      # This job only updates the configured source. The native Pages workflow
+      # deploys from gh-pages and enforces the existing environment policy.
+      - name: Получить разрешённую ветку публикации
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Перенести проверенный артефакт в gh-pages
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/pages-config.json"
+          jq -e '.build_type == "legacy" and .source.branch == "gh-pages" and .source.path == "/"' "$RUNNER_TEMP/pages-config.json"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/pages-artifact"
+          mkdir "$RUNNER_TEMP/pages-export"
+          tar -xf "$RUNNER_TEMP/pages-artifact/artifact.tar" -C "$RUNNER_TEMP/pages-export"
+          test -f "$RUNNER_TEMP/pages-export/index.html"
+          test -f "$RUNNER_TEMP/pages-export/.nojekyll"
+          artifact_sha=$(sha256sum "$RUNNER_TEMP/pages-artifact/artifact.tar" | cut -d ' ' -f 1)
+          jq -n --arg source "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg artifact "$artifact_sha" \
+            '{source_commit:$source,workflow_run_id:$run,artifact_sha256:$artifact}' > "$RUNNER_TEMP/pages-export/build-info.json"
+          git -C pages rm -r --ignore-unmatch .
+          cp -a "$RUNNER_TEMP/pages-export/." pages/
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages add --all
+          if ! git -C pages diff --cached --quiet; then
+            git -C pages commit -m "Publish $GITHUB_SHA from Actions $GITHUB_RUN_ID"
+            git -C pages push origin HEAD:gh-pages
+          fi
+          echo "commit=$(git -C pages rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "url=$(jq -r '.html_url' "$RUNNER_TEMP/pages-config.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Запустить штатную публикацию Pages и проверить сайт
+        shell: bash
+        env:
+          PAGES_COMMIT: ${{ steps.publish.outputs.commit }}
+          PAGE_URL: ${{ steps.publish.outputs.url }}
+        run: |
+          set -euo pipefail
+          # A GITHUB_TOKEN push alone does not trigger a branch-source Pages
+          # build. Explicitly request the native build of the configured branch.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in $(seq 1 40); do
+            gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" > "$RUNNER_TEMP/pages-build.json"
+            commit=$(jq -r '.commit' "$RUNNER_TEMP/pages-build.json")
+            status=$(jq -r '.status' "$RUNNER_TEMP/pages-build.json")
+            if [ "$commit" = "$PAGES_COMMIT" ]; then
+              if [ "$status" = 'errored' ]; then
+                cat "$RUNNER_TEMP/pages-build.json"
+                exit 1
+              fi
+              if [ "$status" = 'built' ] && \
+                curl -fsS --max-time 20 "${PAGE_URL}build-info.json?deploy=$PAGES_COMMIT" -o "$RUNNER_TEMP/published-build-info.json" && \
+                cmp -s "$RUNNER_TEMP/pages-export/build-info.json" "$RUNNER_TEMP/published-build-info.json" && \
+                curl -fsS --max-time 20 "${PAGE_URL}?deploy=$PAGES_COMMIT" -o "$RUNNER_TEMP/published-index.html" && \
+                cmp -s "$RUNNER_TEMP/pages-export/index.html" "$RUNNER_TEMP/published-index.html"; then
+                echo "Pages published $PAGES_COMMIT from source $GITHUB_SHA; live HTML and build metadata match the checked artifact."
+                cat "$RUNNER_TEMP/published-build-info.json"
+                echo "Published [$GITHUB_SHA]($PAGE_URL) through gh-pages commit $PAGES_COMMIT." >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 15
+          done
+          echo 'Pages publication or live artifact verification did not finish in time.' >&2
+          exit 1
