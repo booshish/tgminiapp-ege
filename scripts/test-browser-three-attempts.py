@@ -19,7 +19,6 @@ with sync_playwright() as p:
         ctx=browser.new_context(viewport={'width':width,'height':1000},has_touch=True)
         page=ctx.new_page();page.on('pageerror',lambda e: errors.append(str(e)))
         open_task(page,ids[0])
-        page.get_by_label('Скрыть решённые',exact=True).uncheck()
         for n in range(tries-1):
             submit(page,str(91+n));expect(page.locator('.task-verdict-incorrect')).to_be_visible()
             page.reload(wait_until='networkidle');expect(page.locator('#task-answer')).to_be_visible()
@@ -50,7 +49,7 @@ with sync_playwright() as p:
     expect(page.get_by_role('button',name='Проверить ответ',exact=True)).to_have_count(0)
     assert len([e for e in state(page)['events'] if e['taskId']==ids[1]])==3
     expect(page.get_by_role('progressbar',name='Шкала серии решённых задач').first).to_have_attribute('aria-valuenow','0')
-    expect(page.get_by_role('button',name='Восстановить серию',exact=True)).to_be_visible()
+    expect(page.get_by_role('button',name='Восстановить общую серию',exact=True)).to_be_visible()
     for width in [320,390,820,1440]:
         page.set_viewport_size({'width':width,'height':1000})
         for theme in ['light','dark']:
@@ -63,25 +62,27 @@ with sync_playwright() as p:
     page.reload(wait_until='networkidle');expect(page.locator('#task-answer')).to_have_attribute('readonly','')
     assert len([e for e in state(page)['events'] if e['taskId']==ids[1]])==3
     checks.append('three_errors_terminal_across_feed_back_reload_and_all_sizes_themes')
-    page.get_by_role('button',name='Восстановить серию',exact=True).click()
-    expect(page.get_by_text('Серия восстановлена.',exact=True)).to_be_visible()
+    page.get_by_role('button',name='Восстановить общую серию',exact=True).click()
+    expect(page.get_by_text('Общая серия восстановлена.',exact=True)).to_be_visible()
     expect(page.get_by_role('progressbar',name='Шкала серии решённых задач').first).to_have_attribute('aria-valuenow','1')
-    assert len(state(page)['game']['streakRecoveries'])==1
-    page.reload(wait_until='networkidle');expect(page.get_by_role('button',name='Восстановить серию',exact=True)).to_have_count(0)
-    assert len(state(page)['game']['streakRecoveries'])==1
+    assert len(state(page)['game']['overallStreakRecoveries'])==1
+    assert state(page)['game']['overallStreakRecoveryPeriod']['used']==1
+    page.reload(wait_until='networkidle');expect(page.get_by_role('button',name='Восстановить общую серию',exact=True)).to_have_count(0)
+    assert len(state(page)['game']['overallStreakRecoveries'])==1
     open_task(page,ids[2]);page.locator('#task-answer').fill('черновик до пропуска')
     awards=state(page)['game']['xpEvents']
     page.get_by_role('button',name='Пропустить / Следующее',exact=True).click()
     expect(page.locator('#task-answer')).to_have_attribute('readonly','')
     assert state(page)['events'][-1]['skipped'] is True
     assert state(page)['game']['xpEvents']==awards
-    page.evaluate('Date.now=()=>Date.parse("2099-01-01T00:00:00Z")')
-    page.get_by_role('button',name='Восстановить серию',exact=True).click()
-    expect(page.get_by_text('Восстановление доступно один раз в 7 суток.',exact=False)).to_be_visible()
-    assert len(state(page)['game']['streakRecoveries'])==1
-    page.reload(wait_until='networkidle');expect(page.locator('#task-answer')).to_have_value('черновик до пропуска')
+    page.get_by_role('button',name='Восстановить общую серию',exact=True).click()
+    expect(page.get_by_text('Общая серия восстановлена.',exact=True)).to_be_visible()
+    assert len(state(page)['game']['overallStreakRecoveries'])==2
+    expect(page.get_by_text('Восстановления общей серии: 2 из 3 за период',exact=True)).to_be_visible()
+    page.reload(wait_until='networkidle');open_task(page,ids[2]);expect(page.locator('#task-answer')).to_have_value('черновик до пропуска')
     expect(page.locator('#task-answer')).to_have_attribute('readonly','')
-    checks.append('skip_error_preserves_draft_XP_and_weekly_quota_ignores_local_clock_2099')
+    assert len(state(page)['game']['overallStreakRecoveries'])==2
+    checks.append('skip_error_preserves_draft_XP_and_overall_quota_survives_reload')
     assert not errors,errors
     ctx.close();browser.close()
 print(json.dumps({'checks':checks,'pageErrors':errors,'realSafari':False},ensure_ascii=False))

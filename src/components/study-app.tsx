@@ -46,7 +46,7 @@ import { usePracticeSession } from "@/hooks/use-practice-session";
 import { PracticeWorkspace } from "@/components/practice-workspace";
 import {lastSuccessfulSolution,repetitionPeriod} from "@/lib/task-repetition";
 import {practiceAttemptStatus} from "@/lib/practice-attempts";
-import {restorationOffer} from "@/lib/streak-restoration";
+import {overallRestorationOffer,overallRestorationStatus,trustedStreakTime} from "@/lib/streak-restoration";
 import { taxonomyFilterKeys } from "@/lib/task-taxonomy";
 import { useCatalogScroll } from "@/hooks/use-catalog-scroll";
 import { useBreakReminder } from "@/hooks/use-break-reminder";
@@ -139,6 +139,7 @@ export function StudyApp() {
   const [editing, setEditing] = useState(false);
   const [sidebarReady, setSidebarReady] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [trustedStreakClock,setTrustedStreakClock]=useState<{serverTime:number;sampledAt:number}|null>(null);
   const game = getGameSummary(state.game, now);
   const menuDialog = useRef<HTMLDialogElement>(null);
   const closeMoreMenu = useCallback(() => {
@@ -220,11 +221,15 @@ export function StudyApp() {
   }, [offerVisible, reserveOfferDuringEdit, phoneLayout, concentrating, ready]);
   const activeView = route.view === "answered" || route.view === "tasks" || route.view === "mock" || (route.view === "favorites" && route.bookmarkKind === "task") ? "catalog" : route.view === "review" ? "trainer" : route.view;
   const { currentTask, session } = practice;
-  const recovery=useMemo(()=>restorationOffer(state.game),[state.game]);
+  const recovery=useMemo(()=>overallRestorationOffer(state.game),[state.game]);
+  const trustedQuotaTime=trustedStreakClock
+    ? trustedStreakClock.serverTime+(performance.now()-trustedStreakClock.sampledAt)
+    : now.getTime();
+  const recoveryQuota=useMemo(()=>overallRestorationStatus(state.game,trustedQuotaTime),[state.game,trustedQuotaTime]);
   const currentAttemptStatus=useMemo(()=>currentTask?practiceAttemptStatus(state,currentTask.id,now.getTime()):undefined,[state,currentTask,now]);
   const [recoveryMessage,setRecoveryMessage]=useState("");
   const [recovering,setRecovering]=useState(false);
-  const recoveryPanel=<>{recovery&&<section className="empty-state" aria-label="Восстановление серии"><p>Серия из {recovery.value} решённых заданий прервалась. Можно восстановить её один раз в 7 суток. Ошибка или пропуск останется в истории.</p><button className="button button-secondary" disabled={recovering} onClick={async()=>{if(recovering)return;setRecovering(true);try{await recoverStreak(recovery.lossId);setRecoveryMessage("Серия восстановлена.");}catch(e){setRecoveryMessage(e instanceof Error?e.message:"Восстановление недоступно.");}finally{setRecovering(false);}}}>Восстановить серию</button></section>}{recoveryMessage&&<p role="status">{recoveryMessage}</p>}</>;
+  const recoveryPanel=<><p className="streak-recovery-status">Восстановления общей серии: {recoveryQuota.used} из {recoveryQuota.limit} за период</p>{recoveryQuota.remaining===0&&recoveryQuota.resetsAt&&<p className="streak-recovery-status">Лимит обновится {new Date(recoveryQuota.resetsAt).toLocaleString("ru-RU")}.</p>}{recovery&&<section className="empty-state" aria-label="Восстановление общей серии"><p>Общую серию из {recovery.value} решённых заданий можно восстановить. Ошибка или пропуск останется в истории.</p><button className="button button-secondary" disabled={recovering||Boolean(trustedStreakClock&&recoveryQuota.remaining===0)} onClick={async()=>{if(recovering)return;setRecovering(true);try{await recoverStreak(recovery.lossId);setRecoveryMessage("Общая серия восстановлена.");}catch(e){setRecoveryMessage(e instanceof Error?e.message:"Восстановление недоступно.");}finally{setRecovering(false);}}}>Восстановить общую серию</button></section>}{recoveryMessage&&<p role="status">{recoveryMessage}</p>}</>;
   const openMockAttempt = mock.open;
   const currentIndex = currentTask
     ? tasks.findIndex((task) => task.id === currentTask.id)
@@ -292,6 +297,27 @@ export function StudyApp() {
       window.clearInterval(timer);
       window.removeEventListener("focus", update);
       document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const syncTrustedTime = async () => {
+      try {
+        const serverTime = await trustedStreakTime();
+        if (active) setTrustedStreakClock({ serverTime, sampledAt: performance.now() });
+      } catch {
+        if (active) setTrustedStreakClock(null);
+      }
+    };
+    const onVisible = () => { if (document.visibilityState === "visible") void syncTrustedTime(); };
+    void syncTrustedTime();
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 

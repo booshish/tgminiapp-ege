@@ -20,7 +20,7 @@ import {
 import { getTaskXPScoringRule } from "@/lib/exam-scores";
 import type { Exam } from "@/lib/navigation";
 import { appendCheckedAnswer, appendMockSolutionExposure,appendPracticeSkip } from "@/lib/learning-mutations";
-import {restoreStreak,trustedStreakTime} from "@/lib/streak-restoration";
+import {restoreOverallStreak,trustedStreakTime} from "@/lib/streak-restoration";
 import {practiceAttemptStatus} from "@/lib/practice-attempts";
 import { getTaskOrigin } from "@/lib/task-placement";
 
@@ -220,7 +220,7 @@ export function useDemoProgress(enabled = true) {
   const recoverStreak=useCallback(async(lossId:string)=>{
     if(!navigator.locks)throw Error("Для безопасного восстановления обновите браузер.");
     const time=await trustedStreakTime();
-    await navigator.locks.request("tochka-learning-transaction",()=>updateState(previous=>({...previous,game:restoreStreak(previous.game,lossId,time)}),true));
+    await navigator.locks.request("tochka-learning-transaction",()=>updateState(previous=>({...previous,game:restoreOverallStreak(previous.game,lossId,time)}),true));
   },[updateState]);
   const recordSolutionExposed = useCallback(
     (task: Task, mockSessionId: string) => {

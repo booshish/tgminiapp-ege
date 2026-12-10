@@ -43,7 +43,7 @@ with sync_playwright() as p:
   page.goto(base+'/#tasks?exam=ОГЭ&subject=math&mode=number&number=10&task='+id,wait_until='networkidle')
   for n in range(3):send(str(91+n));expect(page.locator('.task-verdict-incorrect')).to_be_visible()
   expect(scale).to_have_attribute('aria-valuenow','0');expect(page.locator('#task-answer')).to_have_attribute('readonly','')
-  page.get_by_role('button',name='Восстановить серию',exact=True).click();expect(page.get_by_text('Серия восстановлена.',exact=True)).to_be_visible();expect(scale).to_have_attribute('aria-valuenow','3')
+  page.get_by_role('button',name='Восстановить общую серию',exact=True).click();expect(page.get_by_text('Общая серия восстановлена.',exact=True)).to_be_visible();expect(scale).to_have_attribute('aria-valuenow','3')
   saved=state();page.reload(wait_until='networkidle');assert state()['game']==saved['game'];expect(scale).to_have_attribute('aria-valuenow','3')
   skipid='oge-math-n10-count-ratio-20261209-02'
   page.goto(base+'/#tasks?exam=ОГЭ&subject=math&mode=number&number=10&task='+skipid,wait_until='networkidle')

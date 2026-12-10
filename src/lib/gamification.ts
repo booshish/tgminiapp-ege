@@ -1,6 +1,6 @@
 import { gameConfig, getGameLevel, getGameRank } from "./game-config";
 import type { XPScoringRule } from "./scoring-types";
-import {streakProjection,parseStreakRecoveries,type StreakRecovery} from "./streak-restoration";
+import {streakProjection,parseStreakRecoveries,parseSubjectRecoveries,parseOverallRecoveries,parseOverallStreakRecoveryPeriod,type StreakRecovery,type OverallStreakRecoveryPeriod} from "./streak-restoration";
 
 export type { XPScoringRule } from "./scoring-types";
 /** Compatibility name for previously stored, officially reviewed rule snapshots. */
@@ -68,7 +68,19 @@ export type GameCheck = {
   correct: boolean;
   createdAt: string;
 };
-export type GameState = { version: 2; xpEvents: XPEvent[]; checks: GameCheck[]; streakRecoveries?:StreakRecovery[] };
+export type GameState = {
+  version: 2;
+  xpEvents: XPEvent[];
+  checks: GameCheck[];
+  /** Legacy/shared recovery journal retained for backward compatibility. */
+  streakRecoveries?: StreakRecovery[];
+  /** New subject-only operations, independent of the overall streak quota. */
+  subjectStreakRecoveries?: StreakRecovery[];
+  /** New operations that recover only the overall streak. */
+  overallStreakRecoveries?: StreakRecovery[];
+  /** Cached current quota window, validated against the recovery journal on load. */
+  overallStreakRecoveryPeriod?: OverallStreakRecoveryPeriod;
+};
 export type GameLevel = ReturnType<typeof getGameLevel>;
 export type SubjectGameSummary = {
   subjectId: string;
@@ -418,13 +430,26 @@ export function parseGameState(value: unknown, learningEvents: readonly GameLear
     acceptedAwards.add(event.id);
   }
   if(Array.isArray(candidate.streakRecoveries))game.streakRecoveries=parseStreakRecoveries(candidate.streakRecoveries,checks);
+  const legacyRecoveries=game.streakRecoveries??[];
+  if(Array.isArray(candidate.subjectStreakRecoveries))
+    game.subjectStreakRecoveries=parseSubjectRecoveries(candidate.subjectStreakRecoveries,checks,legacyRecoveries);
+  if(Array.isArray(candidate.overallStreakRecoveries))
+    game.overallStreakRecoveries=parseOverallRecoveries(candidate.overallStreakRecoveries,checks,legacyRecoveries);
+  if(Array.isArray(candidate.overallStreakRecoveries)||Array.isArray(candidate.streakRecoveries)) {
+    const period=parseOverallStreakRecoveryPeriod(
+      candidate.overallStreakRecoveryPeriod,game.overallStreakRecoveries??[],legacyRecoveries,
+    );
+    if(period)game.overallStreakRecoveryPeriod=period;
+  }
   return game;
 }
 
 export function getGameSummary(game: GameState, now = new Date()): GameSummary {
   const today = localDayKey(now);
   const subjectIds = new Set(["math", ...game.checks.map((event) => event.subjectId), ...game.xpEvents.map((event) => event.subjectId)]);
-  const {winStreak,subjectStreaks}=streakProjection(game.checks,game.streakRecoveries);
+  const {winStreak,subjectStreaks}=streakProjection(
+    game.checks,game.streakRecoveries,game.overallStreakRecoveries,game.subjectStreakRecoveries,
+  );
   const subjects = [...subjectIds].map((subjectId) => {
     const awards = game.xpEvents.filter((event) => event.subjectId === subjectId);
     const totalXP = Math.max(0, awards.reduce((sum, event) => sum + event.xp, 0));
