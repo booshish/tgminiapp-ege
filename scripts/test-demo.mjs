@@ -1478,7 +1478,7 @@ test("Самооценки и исправления XP сохраняются �
 
 test("Сохранённые авторские ответы принимаются, близкие неверные ответы отвергаются",()=>{
  for(const task of actualTasks){assertCheck(task.answerDisplay,task.answerRule,true,true);assertCheck('999999',task.answerRule,true,false);}
- assert.equal(actualTasks.length,363);
+ assert.equal(actualTasks.length,443);
 });
 
 test("Хранилище практики переживает перезагрузку с ID проверки, черновиком и открытым разбором", () => {

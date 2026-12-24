@@ -1,0 +1,672 @@
+[
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-01",
+    "roots": [
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-02",
+    "roots": [
+      "-3"
+    ],
+    "exact": "-3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-03",
+    "roots": [
+      "2"
+    ],
+    "exact": "2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-04",
+    "roots": [
+      "4"
+    ],
+    "exact": "4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-05",
+    "roots": [
+      "-6"
+    ],
+    "exact": "-6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-06",
+    "roots": [
+      "-7"
+    ],
+    "exact": "-7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-07",
+    "roots": [
+      "8"
+    ],
+    "exact": "8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-08",
+    "roots": [
+      "-5"
+    ],
+    "exact": "-5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-09",
+    "roots": [
+      "9"
+    ],
+    "exact": "9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-simple-20261224-10",
+    "roots": [
+      "-4"
+    ],
+    "exact": "-4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-01",
+    "roots": [
+      "8"
+    ],
+    "exact": "8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-02",
+    "roots": [
+      "6"
+    ],
+    "exact": "6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-03",
+    "roots": [
+      "4"
+    ],
+    "exact": "4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-04",
+    "roots": [
+      "10"
+    ],
+    "exact": "10",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-05",
+    "roots": [
+      "-6"
+    ],
+    "exact": "-6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-06",
+    "roots": [
+      "16"
+    ],
+    "exact": "16",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-07",
+    "roots": [
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-08",
+    "roots": [
+      "-3"
+    ],
+    "exact": "-3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-09",
+    "roots": [
+      "12"
+    ],
+    "exact": "12",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-10",
+    "roots": [
+      "-8"
+    ],
+    "exact": "-8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-01",
+    "roots": [
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-02",
+    "roots": [
+      "-3"
+    ],
+    "exact": "-3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-03",
+    "roots": [
+      "4"
+    ],
+    "exact": "4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-04",
+    "roots": [
+      "7"
+    ],
+    "exact": "7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-05",
+    "roots": [
+      "-1"
+    ],
+    "exact": "-1",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-06",
+    "roots": [
+      "-6"
+    ],
+    "exact": "-6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-07",
+    "roots": [
+      "8"
+    ],
+    "exact": "8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-08",
+    "roots": [
+      "9"
+    ],
+    "exact": "9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-09",
+    "roots": [
+      "-8"
+    ],
+    "exact": "-8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-linear-brackets-20261224-10",
+    "roots": [
+      "10"
+    ],
+    "exact": "10",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-01",
+    "roots": [
+      "-9"
+    ],
+    "exact": "-9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-02",
+    "roots": [
+      "-7"
+    ],
+    "exact": "-7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-03",
+    "roots": [
+      "-5"
+    ],
+    "exact": "-5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-04",
+    "roots": [
+      "-3"
+    ],
+    "exact": "-3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-05",
+    "roots": [
+      "-1"
+    ],
+    "exact": "-1",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-06",
+    "roots": [
+      "1"
+    ],
+    "exact": "1",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-07",
+    "roots": [
+      "3"
+    ],
+    "exact": "3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-08",
+    "roots": [
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-09",
+    "roots": [
+      "7"
+    ],
+    "exact": "7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-equality-of-squares-20261224-10",
+    "roots": [
+      "9"
+    ],
+    "exact": "9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-01",
+    "roots": [
+      "-9",
+      "2"
+    ],
+    "exact": "-9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-02",
+    "roots": [
+      "-8",
+      "3"
+    ],
+    "exact": "3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-03",
+    "roots": [
+      "-7",
+      "4"
+    ],
+    "exact": "-7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-04",
+    "roots": [
+      "-6",
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-05",
+    "roots": [
+      "-5",
+      "7"
+    ],
+    "exact": "-5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-06",
+    "roots": [
+      "-4",
+      "8"
+    ],
+    "exact": "8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-07",
+    "roots": [
+      "-3",
+      "9"
+    ],
+    "exact": "-3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-08",
+    "roots": [
+      "-2",
+      "10"
+    ],
+    "exact": "10",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-09",
+    "roots": [
+      "-1",
+      "11"
+    ],
+    "exact": "-1",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-full-quadratic-20261224-10",
+    "roots": [
+      "1",
+      "12"
+    ],
+    "exact": "12",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-01",
+    "roots": [
+      "-3/2",
+      "3/2"
+    ],
+    "exact": "-3/2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-02",
+    "roots": [
+      "-4",
+      "4"
+    ],
+    "exact": "4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-03",
+    "roots": [
+      "-5/2",
+      "5/2"
+    ],
+    "exact": "-5/2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-04",
+    "roots": [
+      "-6",
+      "6"
+    ],
+    "exact": "6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-05",
+    "roots": [
+      "-7/2",
+      "7/2"
+    ],
+    "exact": "-7/2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-06",
+    "roots": [
+      "-8",
+      "8"
+    ],
+    "exact": "8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-07",
+    "roots": [
+      "-9/2",
+      "9/2"
+    ],
+    "exact": "-9/2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-08",
+    "roots": [
+      "-10",
+      "10"
+    ],
+    "exact": "10",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-09",
+    "roots": [
+      "-11/2",
+      "11/2"
+    ],
+    "exact": "-11/2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-pure-quadratic-20261224-10",
+    "roots": [
+      "-12",
+      "12"
+    ],
+    "exact": "12",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-01",
+    "roots": [
+      "-6",
+      "0"
+    ],
+    "exact": "-6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-02",
+    "roots": [
+      "-5",
+      "0"
+    ],
+    "exact": "-5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-03",
+    "roots": [
+      "0",
+      "4"
+    ],
+    "exact": "4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-04",
+    "roots": [
+      "0",
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-05",
+    "roots": [
+      "0",
+      "6"
+    ],
+    "exact": "6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-06",
+    "roots": [
+      "-8",
+      "2"
+    ],
+    "exact": "-8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-07",
+    "roots": [
+      "-7",
+      "3"
+    ],
+    "exact": "3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-08",
+    "roots": [
+      "-4",
+      "9"
+    ],
+    "exact": "-4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-09",
+    "roots": [
+      "-3",
+      "10"
+    ],
+    "exact": "10",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-zero-product-20261224-10",
+    "roots": [
+      "-2",
+      "11"
+    ],
+    "exact": "-2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-01",
+    "roots": [
+      "-8"
+    ],
+    "exact": "-8",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-02",
+    "roots": [
+      "-6"
+    ],
+    "exact": "-6",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-03",
+    "roots": [
+      "-4"
+    ],
+    "exact": "-4",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-04",
+    "roots": [
+      "-2"
+    ],
+    "exact": "-2",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-05",
+    "roots": [
+      "1"
+    ],
+    "exact": "1",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-06",
+    "roots": [
+      "3"
+    ],
+    "exact": "3",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-07",
+    "roots": [
+      "5"
+    ],
+    "exact": "5",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-08",
+    "roots": [
+      "7"
+    ],
+    "exact": "7",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-09",
+    "roots": [
+      "9"
+    ],
+    "exact": "9",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  },
+  {
+    "id": "oge-math-oge36-n9-variable-denominator-20261224-10",
+    "roots": [
+      "11"
+    ],
+    "exact": "11",
+    "method": "exact-rational-coefficient-solver-and-independent-rendered-equation-substitution"
+  }
+]

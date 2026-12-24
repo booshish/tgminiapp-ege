@@ -87,7 +87,7 @@ test("OGE part two renders the ordinary answer screen and preserves checked answ
 test("all retired sources stay absent and every protected authored payload remains byte-for-byte intact",async()=>{
   assert.deepEqual(verifyRetiredBank(),{removed:6279,bundled:1816,lazy:4463,packagesRemoved:202,preserved:363});
   const current=createContentLoader();const bank=await hydrateCurrentBank(current);
-  assert.equal(bank.length,363);assert.ok(bank.every(t=>t.subjectId==="math"));
+  assert.equal(bank.length,443);assert.ok(bank.every(t=>t.subjectId==="math"));
   assertRetiredRussian(current);
 });
 

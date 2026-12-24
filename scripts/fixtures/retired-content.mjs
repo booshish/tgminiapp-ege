@@ -12,5 +12,5 @@ export function retiredCollection(file,exportName,formerCount){
 }
 export function retiredNumber(exam,number){
  const load=createContentLoader(),filter={examType:exam,subjectId:'math',examNumber:number,...(exam==='ЕГЭ'?{level:'profile'}:{})};
- assert.deepEqual(load('src/lib/tasks.ts').getPracticeTaskIds(filter),[]);
+ const retired=new Set(inventory.proposedRetiredIds);assert.ok(load('src/lib/tasks.ts').getPracticeTaskIds(filter).every(id=>!retired.has(id)));
 }

@@ -1,0 +1,726 @@
+{
+  "date": "2026-12-24",
+  "kind": "original-training-not-official-exam",
+  "reviews": [
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-01",
+      "sha256": "0d56328f75cbd3bc3dc790cc8f17b468c1ac0e450df4668dc811d570fb8289ff",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-02",
+      "sha256": "f0d331d15b5e4d004c69e2a4a7ee89fcc9719397fa064098a4a15df2876069c4",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-03",
+      "sha256": "17137ba165232fd06ca64305227efda7c73557d6db91886dc38af5495fa06639",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-04",
+      "sha256": "ceb93e39529364b5b4ed6f28a3b5c8126c0a47aca5489c72330fa6fb12572f80",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-05",
+      "sha256": "3d0ba73c17ea72fd7f3c75df6fe6ee5ac86812308b8c965360af2e112769e2d9",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-06",
+      "sha256": "4e316d8b98037614e669efdda206affc5c94014cdce3433668ef3f65ab4d96e6",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-07",
+      "sha256": "a789d62084f5eba793b2e5fb5a49a7dca8aaec71a6fe77f431bea9aa0ff5e710",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-08",
+      "sha256": "b0bbc9c70c3176bf2c5088703fdaee7b484f2a53f311fb7a6fad3b9c637357f9",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-09",
+      "sha256": "f05c919180649b8fa00249380dcaa3dc544ff82562eca7825685b16b9ea0f4bc",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-simple-20261224-10",
+      "sha256": "ca112494c3deea30b2a49862e314138b9abf1274408e7661c20bb1a8ec5e1f45",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-01",
+      "sha256": "039a9f03b20f5171c4c763e3c508c5c38b3e6df7e31e71b27eb06fc3a0b8f444",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-02",
+      "sha256": "011d57a175f5b0b49485836bac9db5217d0e6bbe779e1ca71d1a1c6e2dc7d7cb",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-03",
+      "sha256": "8f511e3b2d2cc93001106a8c0290a871d02a664fc2952b0569d8b4e2310c2c79",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-04",
+      "sha256": "34f28a1e47346e9a6c27fcb8d41addba127827258ae2d38cf8f22f61072d20af",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-05",
+      "sha256": "fc5a2511bc60a1baff13ea11ee40c11d4ccf949b9ad89cd6707513dc519e8913",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-06",
+      "sha256": "ca7f4ca98e9d5e45d822b009a86cf6ecab707575a6a2a81227a0e20eca7fd397",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-07",
+      "sha256": "f8877947874f723bd37d2700cd9e8c20f994278f15ef3884bd7e7f2e03e72136",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-08",
+      "sha256": "df7770928743c6f75ea01ba01aecef9707c11f6cfa54b664166968773d236b45",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-09",
+      "sha256": "778e465fd26bf7aeb07751c884c1d7d801983010bad1d38a38f74552385b9c9c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-10",
+      "sha256": "018c0f35b737da6cbe34a00b9b72c6fdf5790930183ba0cb1c65992137aa7bb5",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-01",
+      "sha256": "c02f556cbdb86db06e56818ccdf75a2091edb3157afd677357f49d700f993028",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-02",
+      "sha256": "a13b11f96ec4a4958e9057f9202ffc3a5d0d14a0fc2277fd895612270a173866",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-03",
+      "sha256": "9add4019dd0ab2d097514188b01b35b8758e3d6a5845736e20f1274df16a6ddf",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-04",
+      "sha256": "138dce14d1ff8b3626f34bcbaa1fd2301d5919159b88d16098fda928fe1a1455",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-05",
+      "sha256": "62c4a8fe94ed4e22c891f42226324434868511114d9285e833c2617ee804951c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-06",
+      "sha256": "3854960842d8367bfb0a7b8138b9cce73055a2291c416ef6a8b4c0101be1093e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-07",
+      "sha256": "68d4e53e52517dcbab399835a5617849e0a41b0933f237738c319d8dbcb01ff3",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-08",
+      "sha256": "491a3f52e6de28ca56747ee31ce2d25107157040803de0d1ebdbec7650e75541",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-09",
+      "sha256": "7200b06c6af179285e78ccb5d63b1246b07c1fd3eb1bf49585f145ba2a1f77ec",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-linear-brackets-20261224-10",
+      "sha256": "3b76943d74f08f6dfe77cccc23a538980a0822e26122da9c678c282406bf5ec1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-01",
+      "sha256": "d285a8a8d5b36cd17cd9a78a36f2be45f79853ec8a4975c8bb9227508137d193",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-02",
+      "sha256": "727c4e6147134a76ee3a84adb30b6bf4af7b47febdc6c75492442b58edf21a25",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-03",
+      "sha256": "2874c8cdc93453104516198c54a8562d6d4b4e011b774a80b2a5bb123de9403e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-04",
+      "sha256": "53f9dad6faf513d54d152d05ccddf561af7ff1b7aa133830a47dd50215147b01",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-05",
+      "sha256": "f4d4f3c773c39871a07997b0c485df162fce7717aff491c5f41944f6d68b2de8",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-06",
+      "sha256": "0e850e49c092421f48e9f8c71a454904de44f16d4ebc595dc15e9e73a1a1bdc3",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-07",
+      "sha256": "27d3b385499cf5da171c8b31702383082cf59cb27eb31409cac0590c4bbb7ac1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-08",
+      "sha256": "3f64acd3cd0aa967aa23d93b352957ab4072b54ebb175355f7a07a2cfaaf2b26",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-09",
+      "sha256": "74793015798f55a1e4d6401062de7c612c03e1f4af977346146a95a7c3de2596",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-equality-of-squares-20261224-10",
+      "sha256": "c55b4797909a998018f5d718e54d4b0ebe33403953eb1184932f55e4827effb8",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-01",
+      "sha256": "ee2fd6ae9c3f7a30577c15d9763ddc75ea9cfd9626f45e0e49561235c19ae03d",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-02",
+      "sha256": "8ac8b8666e71e3a4e8c6fc121931afca668e733fa4b5cd2a03da9eebb8cdbeb6",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-03",
+      "sha256": "2d8cc9b69b545d64a4a1a19c6fc58afbbda34361494393bb5ce98d5149d4e7e2",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-04",
+      "sha256": "90dd2b83f9df92ac879fa2fbad509b0b614ea31c9bfab878253c34f415964f95",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-05",
+      "sha256": "2d02bbd5359549d3947427129c1203fc9e526fedd04ba710916c0ce6cba0ad34",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-06",
+      "sha256": "0aac976c573fe27e73fa695966f2ceb52be57bce933e7fb7081cd6ae90fd4bae",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-07",
+      "sha256": "16719b4373ffb4bef527890bd95b4f2b9ceb75d47b4546202dd65ba9ce66ac4a",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-08",
+      "sha256": "35b911a80fe1ae6aad4bc753e6cb1cb1910a305052aaba1fb2cae26154b26f70",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-09",
+      "sha256": "bab383c4987856980f22e843ffb3899b40942a56debad179c5936afb74c247cb",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-full-quadratic-20261224-10",
+      "sha256": "f3c8c3cacf4e9e53ff47e73f67a7108102022aea3951200f62dc10c8796dfe51",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-01",
+      "sha256": "36282595c86f0410fe057bda536a7bb0f6e51f5254c118412bb5fa972f71894e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-02",
+      "sha256": "24ffbba6690083fe96de88e8c84e8496700a056d11683cd2d1011072ca9a6b17",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-03",
+      "sha256": "22c0b01de9a40e5d34094e7238d14d8aaea67609bad700644a917aef4eb060fc",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-04",
+      "sha256": "7081c99b264f890551796b77fa1ef7736bfb97e54059c82be37396669cdf935c",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-05",
+      "sha256": "f1c30c305e5ae75761b6fa08a018227674e5126966080a2c4090884b36649cf1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-06",
+      "sha256": "44b9989bb62049906a1d0681b4c94fca16a12bd8be9059dd5eb6d2d6da13827e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-07",
+      "sha256": "4c70c47ff23b2ab37cac9932f624cb2c2f0c19f00e0eccf54342208ceabc7929",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-08",
+      "sha256": "83af72ebdaab37c2e62f4e25ef4a230240f3a9e87f2e3e4dbe651725b5732b49",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-09",
+      "sha256": "ad6ed09b70688e0441b65b24bab604d72254844f8a537a906b53c31fed68d304",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-pure-quadratic-20261224-10",
+      "sha256": "afb1e39bf76e37394442f61d7bb06e4e386751a6c35f5f0823523607fa276f01",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-01",
+      "sha256": "3f56ada3bbf9b10ec2ee31979d71ab8b11f29831a48fb3f3d34271eb9b74c2bf",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-02",
+      "sha256": "2f5987c806151c395f9b446d410be2ad3c24d10d54af75d5bbce986084bd8c62",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-03",
+      "sha256": "fc123dc8fd51f4a06094b7e695f53b4fa4f43eafc13466e409d9545ebd3f4e9b",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-04",
+      "sha256": "03fba90947d9ebcabee72771810317e68761f922bfccef89ee9d85690d1ddadb",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-05",
+      "sha256": "86db61ef71d63f5a22d045b16dca26a5f12b7454d89d0a7493847381ceb448da",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-06",
+      "sha256": "c03dbbd6f54578e82f39f2876317b50c1731106812e67977e3091f9f4708bed1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-07",
+      "sha256": "b1fb27b794e908fba8fac7909a487b515849f2c4d7fdce339f45732ba5bcdd91",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-08",
+      "sha256": "5e7e7720b3d50374eb74b077d17af2e8e2642345f0fc7aca1a34657293995e81",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-09",
+      "sha256": "7db2198e05e4a5494ae50d1596161bc33be097bf74c73103f7b50021082d57fb",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-zero-product-20261224-10",
+      "sha256": "282a77b03d4f9d6347e98381e2fc67577e0f3fb4764e6f2af1648ec349a1a3a1",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-01",
+      "sha256": "15bf6862757a0b5996946a3604f2845a79351699fde1d227b640f017a009a4a9",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-02",
+      "sha256": "dbfb6d84556c73676ab674a2aa9b6cde00f49edb7a70bc65c005405ad8ff9492",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-03",
+      "sha256": "ee02a1bd23960de0ea7ff5fec37232d6210723e08a2aee4e0e815ee680099b68",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-04",
+      "sha256": "8f540be760258c924d04c36e32ff17ec5bda94c56e92301c4c5bd1d2accf7e04",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-05",
+      "sha256": "fef0288e23bcf52dfdfc819bb37c2b82336d4f9ddd1e3087e334bfd6ea82b234",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-06",
+      "sha256": "6d07d81b998427e1ad575bcec75d6e47adf729de72007e8662c6eb18d1feeb0e",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-07",
+      "sha256": "2bd6d8363c3c3edd689944b169425c4cbcb5139e8d056d2f4f90ce722b5c5ef0",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-08",
+      "sha256": "0146e7d1725128462a23331a3ca9785a235013040c42374d3616ac39ac269399",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-09",
+      "sha256": "10a8122bd66c82823f64f5cba6bea9fb2aa38cc3cf6fe229ded85fbc57a36e14",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    },
+    {
+      "id": "oge-math-oge36-n9-variable-denominator-20261224-10",
+      "sha256": "7f03771e28eae9381481c87af73bc256d391484608324da9a62b1d83ea43fd32",
+      "method": "independent-computation",
+      "evidence": [
+        "scripts/verify-oge9-author-batch.py",
+        "docs/oge9-author-batch-checks.json"
+      ]
+    }
+  ]
+}

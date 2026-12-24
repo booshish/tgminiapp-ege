@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {linearSpecs} from './oge9-linear-batch.mjs';
+import {quadraticSpecs} from './oge9-quadratic-batch.mjs';
+import {releasePilot} from './release-task-pilot.mjs';
+const date='2026-12-24';
+export function generateBatch(){const counts=new Map();return [...linearSpecs(),...quadraticSpecs()].map(s=>{
+ const n=(counts.get(s.kind)??0)+1;counts.set(s.kind,n);const id=`oge-math-oge36-n9-${s.kind}-20261224-${String(n).padStart(2,'0')}`;
+ return {id,editorialPrototypeId:s.editorialPrototypeId,subjectId:'math',examType:['ОГЭ'],level:null,examVersionId:'oge-math-2027-draft',examYear:2027,examNumber:9,part:1,topicId:'oge-math-n9',prototypeId:'oge-math-n9-original',title:`Уравнение: вариант ${n}`,prompt:s.prompt,conditionLatex:s.conditionLatex,answerDisplay:s.answerDisplay,answerRule:{type:'number',value:s.answerDisplay.replace(',','.')},answerFormat:'number',difficulty:'standard',source:{kind:'author',label:'Авторское задание «Точки»',revision:1},provenance:{source_type:'original',license:null,permission:'created-for-project',author:'Точка · авторские материалы проекта',source_url:null,creation_method:'original-individual-task',rights_status:'project-authorship-declared'},scoring:{status:'pending-official-verification',maxPrimaryScore:1},solution:[...s.solution,{text:`Ответ: ${s.answerDisplay}.`}],batchParameters:s.batchParameters,publication:{id,releaseStatus:'ready',provenance:{sourceIds:['tochka-project-original'],authorship:'project-original',sourceFiles:['scripts/oge9-author-batch.mjs','scripts/oge9-linear-batch.mjs','scripts/oge9-quadratic-batch.mjs'],attribution:['Авторский материал проекта «Точка»'],structuralReferenceIds:['fipi-oge-structure']},validation:{status:'automated-reviewed',checkedAt:date,evidence:['scripts/verify-oge9-author-batch.py','docs/oge9-author-batch-checks.json']}}};});}
+export function verifyBatch(tasks){const r=spawnSync('python',['scripts/verify-oge9-author-batch.py'],{input:JSON.stringify(tasks),encoding:'utf8'});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
+if(process.argv.includes('--release')){const tasks=generateBatch(),checks=verifyBatch(tasks);writeFileSync('docs/oge9-author-batch-checks.json',JSON.stringify(checks,null,2)+'\n');await releasePilot({tasks,batchId:'oge9-author-80-20261224',reviewFile:'docs/oge9-author-batch-review.json',reviewedAt:date,evidence:['scripts/verify-oge9-author-batch.py','docs/oge9-author-batch-checks.json']});}

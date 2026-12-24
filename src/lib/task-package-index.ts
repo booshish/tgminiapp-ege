@@ -4749,5 +4749,1051 @@ export const taskPackageIndex: {file: string; sha256: string; tasks: (Pick<Task,
         "examYear": 2027
       }
     ]
+  },
+  {
+    "file": "oge-math-2027-draft-n9-10ec231949be3a0c.json",
+    "sha256": "10ec231949be3a0cf3101386e18d1aa5c733f8be3f5af18c6110cf8625b3accb",
+    "tasks": [
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-simple-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-fraction-coefficients-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-linear-brackets-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-equality-of-squares-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-full-quadratic-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-pure-quadratic-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-zero-product-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-01",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-02",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-03",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-04",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-05",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-06",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-07",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-08",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-09",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      },
+      {
+        "id": "oge-math-oge36-n9-variable-denominator-20261224-10",
+        "subjectId": "math",
+        "examType": [
+          "ОГЭ"
+        ],
+        "level": null,
+        "examNumber": 9,
+        "topicId": "oge-math-n9",
+        "prototypeId": "oge-math-n9-original",
+        "examVersionId": "oge-math-2027-draft",
+        "examYear": 2027
+      }
+    ]
   }
 ];

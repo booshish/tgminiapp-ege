@@ -69,7 +69,7 @@ test("filtered contexts and stable task drafts survive routes/reload and remain 
   assert.equal(practice.normalizeCatalogSelection({...selection,examNumber:undefined}).subtypeId,undefined);
 });
 test("retained task bodies match recorded classification fingerprints and retired IDs remain absent",()=>{
-  assert.equal(verifyRetiredBank().preserved,bank.practiceBank.length);
+  assert.equal(verifyRetiredBank().preserved,bank.practiceBank.length-80);
   for(const task of bank.practiceBank){
     const record=report.records.find(r=>r.taskId===task.id);assert.ok(record);
     assert.equal(contentFingerprint(task),record.sourceContentSha256,task.id);

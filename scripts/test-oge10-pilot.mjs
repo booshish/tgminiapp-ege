@@ -31,7 +31,7 @@ test('public practice and taxonomy retain the pilot alongside the new eighty, wh
   const filter={examType:'ОГЭ',subjectId:'math',examNumber:10,publicOnly:true};
   assert.equal(availability.taskBankAvailable,false);
   assert.deepEqual(bank.getPracticeTaskIds(filter),visibleIds);
-  assert.equal(bank.getPracticeTaskCount({...filter,examNumber:9}),0);
+  assert.equal(bank.getPracticeTaskCount({...filter,examNumber:9}),80);
   assert.equal(bank.getPracticeTaskCount({...filter,examType:'ЕГЭ',level:'profile'}),0);
   const options=load('src/lib/task-taxonomy.ts').getNumberTaxonomyOptions(filter);
   assert.equal(options.total,83);assert.equal(options.matching,83);
@@ -55,7 +55,7 @@ test('retirement preserves all 83 OGE10 payloads and removes only inventoried hi
   const inventory=JSON.parse(readFileSync('docs/task-bank-removal-inventory-20261209.json','utf8'));
   const receipt=JSON.parse(readFileSync('docs/task-bank-retirement-receipt.json','utf8'));
   const corpus=publishedCorpus();
-  assert.equal(corpus.length,363);
+  assert.equal(corpus.length,443);
   assert.equal(corpus.filter(t=>visibleIds.includes(t.id)).length,83);
   for(const record of receipt.preserved)assert.equal(contentFingerprint(corpus.find(t=>t.id===record.id)),record.sha256);
   assert.ok(corpus.every(t=>!inventory.proposedRetiredIds.includes(t.id)));

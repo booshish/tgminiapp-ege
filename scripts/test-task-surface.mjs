@@ -7,8 +7,8 @@ import {publishedCorpus} from './import-tasks.mjs';
 const load=createComponentLoader(),{TaskCondition}=load('src/components/task-condition.tsx'),{TaskScreen}=load('src/components/task-screen.tsx');
 const bank=publishedCorpus(),noop=()=>{};
 const render=(C,props)=>renderToStaticMarkup(createElement(C,props));
-test('all 363 conditions render inside one condition panel; the duplicate radical annotation is absent',()=>{
- assert.equal(bank.length,363);
+test('all 443 conditions render inside one condition panel; the duplicate radical annotation is absent',()=>{
+ assert.equal(bank.length,443);
  for(const task of bank){const html=render(TaskCondition,{task});assert.match(html,/class="task-condition-panel"/);assert.equal((html.match(/class="task-condition-panel"/g)??[]).length,1);assert.ok(!html.includes('class="task-formula"'));assert.ok(!html.includes('katex-error'));}
  const root=bank.find(t=>t.id==='oge-math-oge36-n7-radical-interval-20261209-01');
  assert.ok(root.prompt.includes('√13'));assert.equal(root.conditionLatex,undefined);

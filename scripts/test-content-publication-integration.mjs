@@ -64,7 +64,7 @@ test("retirement preserves articles, examples and control questions while histor
   assert.equal(enriched.length, 8);
   assert.equal(enriched.reduce((sum, topic) => sum + topic.learningChecks.checks.length, 0), 16);
   assert.equal(baseline.revision.startsWith("ca6389a"), true);
-  assert.equal(new Set(publishedCorpus().map((task) => task.id)).size, 363);
+  assert.equal(new Set(publishedCorpus().map((task) => task.id)).size, 443);
   const before = loadContent({ revision: baseline.revision });
   for(const task of before.tasks) assert.equal(publishedCorpus().some(t=>t.id===task.id),false);
   assert.deepEqual(content.tasks, []);

@@ -24,7 +24,7 @@ test('bounded coverage controls retain complete conditions, independent verifier
 });
 
 test('historical coverage release stays retired while authorized payloads and receipt invariants survive',()=>{
- const current=createContentLoader(),corpus=publishedCorpus();assert.equal(verifyRetiredBank().preserved,corpus.length);
+ const current=createContentLoader(),corpus=publishedCorpus();assert.equal(verifyRetiredBank().preserved,corpus.length-80);
  const report=JSON.parse(readFileSync('docs/coverage-cycle-release.json','utf8'));
  for(const id of report.approvedIds){assert.equal(corpus.some(t=>t.id===id),false);assert.equal(current('src/lib/retired-task-ids.ts').isRetiredTaskId(id),true);}
  assert.equal(report.profileAdded,0);assert.equal(report.stagingOnly,0);

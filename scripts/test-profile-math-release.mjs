@@ -43,7 +43,7 @@ test('all profile families retain valid control metadata while live profile cove
 
 });
 test('retirement preserves authorized payloads and excludes inventoried historical shards',()=>{
-  assert.equal(verifyRetiredBank().preserved,all.length);
+  assert.equal(verifyRetiredBank().preserved,all.length-80);
 });
 test('exact READY subtype orders use the existing capability registry; unreviewed extended criteria cannot unlock mocks',()=>{
   const audit=generationAudit();
