@@ -12,6 +12,12 @@
       "pages": 61,
       "bytes": 11258173,
       "sha256": "3705b1ba85f47e8d5fda2fbd9c6a0b57b1c6eb256c76944123f54de99dff5eaf"
+    },
+    {
+      "file": "OGE-2027_36var-4.pdf",
+      "pages": 61,
+      "bytes": 11770400,
+      "sha256": "7e2e3d75230ea0cdd965d5f2e254a549879b0f16825cd5aff6b34661e57ca0ff"
     }
   ]
 }
